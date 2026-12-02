@@ -19,6 +19,7 @@ spec:
         app: hermes
       annotations:
         configmap.reloader.stakater.com/reload: "hermes-config"
+        secret.reloader.stakater.com/reload: "hermes-secret"
     spec:
       # s6-overlay requires starting as root to initialize /run before dropping
       # privileges to HERMES_UID/HERMES_GID (10000:10000).
@@ -27,31 +28,29 @@ spec:
       initContainers:
         - name: init-dashboard-auth
           image: nousresearch/hermes-agent:v0.23.5
+          envFrom:
+            - secretRef:
+                name: hermes-secret
           command:
             - python3
             - -c
             - |
-              import os, secrets, string, yaml
+              import os, yaml
               from plugins.dashboard_auth.basic import hash_password
 
               cfg_path = "/opt/data/config.yaml"
-              pw_path = "/opt/data/.dashboard-password"
               cfg = {}
               if os.path.exists(cfg_path):
                   with open(cfg_path) as f:
                       cfg = yaml.safe_load(f) or {}
 
               dash = cfg.setdefault("dashboard", {})
-              if "basic_auth" not in dash:
-                  pw = "".join(secrets.choice(string.ascii_letters + string.digits) for _ in range(24))
-                  with open(pw_path, "w") as f:
-                      f.write(pw + "\n")
-                  dash["basic_auth"] = {
-                      "username": "admin",
-                      "password_hash": hash_password(pw),
-                  }
-                  with open(cfg_path, "w") as f:
-                      yaml.safe_dump(cfg, f, sort_keys=False)
+              dash["basic_auth"] = {
+                  "username": os.environ["HERMES_DASHBOARD_USER"],
+                  "password_hash": hash_password(os.environ["HERMES_DASHBOARD_PASSWORD"]),
+              }
+              with open(cfg_path, "w") as f:
+                  yaml.safe_dump(cfg, f, sort_keys=False)
           volumeMounts:
             - name: data
               mountPath: /opt/data
