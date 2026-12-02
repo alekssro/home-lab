@@ -39,7 +39,7 @@ spec:
               mountPath: /opt/data
       containers:
         - name: hermes-gateway
-          image: nousresearch/hermes-agent:latest
+          image: nousresearch/hermes-agent:v0.23.5
           imagePullPolicy: IfNotPresent
           args: ["gateway", "run"]
           ports:
@@ -59,7 +59,7 @@ spec:
             - name: data
               mountPath: /opt/data
         - name: hermes-dashboard
-          image: nousresearch/hermes-agent:latest
+          image: nousresearch/hermes-agent:v0.23.5
           imagePullPolicy: IfNotPresent
           args: ["dashboard", "--host", "0.0.0.0", "--port", "9119", "--no-open", "--insecure"]
           ports:
