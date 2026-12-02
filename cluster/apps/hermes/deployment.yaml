@@ -49,18 +49,6 @@ spec:
           envFrom:
             - configMapRef:
                 name: hermes-config
-          readinessProbe:
-            tcpSocket:
-              port: gateway
-            initialDelaySeconds: 10
-            periodSeconds: 10
-            failureThreshold: 3
-          livenessProbe:
-            tcpSocket:
-              port: gateway
-            initialDelaySeconds: 30
-            periodSeconds: 30
-            failureThreshold: 3
           resources:
             requests:
               cpu: "100m"
@@ -81,6 +69,12 @@ spec:
           envFrom:
             - configMapRef:
                 name: hermes-config
+          startupProbe:
+            httpGet:
+              path: /
+              port: dashboard
+            periodSeconds: 5
+            failureThreshold: 24
           readinessProbe:
             httpGet:
               path: /
