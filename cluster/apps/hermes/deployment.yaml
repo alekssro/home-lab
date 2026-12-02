@@ -35,8 +35,7 @@ spec:
             - sh
             - -c
             - |
-              PY=$(head -n1 "$(command -v hermes)" | sed 's/^#!//')
-              "$PY" - <<'EOF'
+              python3 - <<'EOF'
               import os, yaml
               from plugins.dashboard_auth.basic import hash_password
 
