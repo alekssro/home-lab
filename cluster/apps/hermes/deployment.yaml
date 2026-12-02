@@ -20,10 +20,9 @@ spec:
       annotations:
         configmap.reloader.stakater.com/reload: "hermes-config"
     spec:
+      # s6-overlay requires starting as root to initialize /run before dropping
+      # privileges to HERMES_UID/HERMES_GID (10000:10000).
       securityContext:
-        runAsNonRoot: true
-        runAsUser: 10000
-        runAsGroup: 10000
         fsGroup: 10000
       containers:
         - name: hermes-gateway
@@ -37,10 +36,6 @@ spec:
           envFrom:
             - configMapRef:
                 name: hermes-config
-          securityContext:
-            allowPrivilegeEscalation: false
-            capabilities:
-              drop: ["ALL"]
           readinessProbe:
             tcpSocket:
               port: gateway
@@ -73,10 +68,6 @@ spec:
           envFrom:
             - configMapRef:
                 name: hermes-config
-          securityContext:
-            allowPrivilegeEscalation: false
-            capabilities:
-              drop: ["ALL"]
           readinessProbe:
             httpGet:
               path: /
