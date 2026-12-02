@@ -32,9 +32,11 @@ spec:
             - secretRef:
                 name: hermes-secret
           command:
-            - python3
+            - sh
             - -c
             - |
+              PY=$(head -n1 "$(command -v hermes)" | sed 's/^#!//')
+              "$PY" - <<'EOF'
               import os, yaml
               from plugins.dashboard_auth.basic import hash_password
 
@@ -51,6 +53,7 @@ spec:
               }
               with open(cfg_path, "w") as f:
                   yaml.safe_dump(cfg, f, sort_keys=False)
+              EOF
           volumeMounts:
             - name: data
               mountPath: /opt/data
