@@ -5,7 +5,7 @@ metadata:
   name: hermes
   namespace: hermes
 spec:
-  replicas: 1
+  replicas: 0
   strategy:
     # Hermes stores its state on a ReadWriteOnce PVC, so the old pod must
     # terminate before a new one mounts the volume.
@@ -74,9 +74,9 @@ spec:
           resources:
             requests:
               cpu: "100m"
-              memory: "256Mi"
+              memory: "512Mi"
             limits:
-              memory: "1Gi"
+              memory: "512Mi"
           volumeMounts:
             - name: data
               mountPath: /opt/data
@@ -114,9 +114,9 @@ spec:
           resources:
             requests:
               cpu: "50m"
-              memory: "128Mi"
+              memory: "256Mi"
             limits:
-              memory: "512Mi"
+              memory: "256Mi"
           volumeMounts:
             - name: data
               mountPath: /opt/data
