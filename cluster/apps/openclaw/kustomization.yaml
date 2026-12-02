@@ -5,8 +5,6 @@ namespace: openclaw
 resources:
   - namespace.yaml
   - secret.yaml
-  - service-ai-server.yaml
-  - ingress-ai-server.yaml
   - echo
   # - kubepilot
   # - domobot

@@ -23,6 +23,8 @@ resources:
   - frigate
   - media-server
   # - openclaw
+  - ollama
+  - hermes
   - open-webui
   # - kanbn
   - monitoring

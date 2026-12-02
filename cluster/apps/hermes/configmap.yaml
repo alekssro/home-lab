@@ -1,0 +1,16 @@
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: hermes-config
+  namespace: hermes
+data:
+  HERMES_UID: "10000"
+  HERMES_GID: "10000"
+  HERMES_HOME: "/opt/data"
+  HERMES_DASHBOARD_HOST: "0.0.0.0"
+  HERMES_DASHBOARD_PORT: "9119"
+  # Point to the shared Ollama service in the `ollama` namespace.
+  OLLAMA_BASE_URL: "http://ollama.ollama.svc.cluster.local:11434"
+  OPENAI_BASE_URL: "http://ollama.ollama.svc.cluster.local:11434/v1"
+  OPENAI_API_KEY: "ollama"
