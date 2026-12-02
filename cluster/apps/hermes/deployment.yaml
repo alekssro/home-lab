@@ -24,6 +24,19 @@ spec:
       # privileges to HERMES_UID/HERMES_GID (10000:10000).
       securityContext:
         fsGroup: 10000
+      initContainers:
+        - name: init-dashboard-token
+          image: busybox:1.37
+          command:
+            - sh
+            - -c
+            - |
+              if [ ! -f /opt/data/.dashboard-token ]; then
+                tr -dc 'A-Za-z0-9' < /dev/urandom | head -c 48 > /opt/data/.dashboard-token
+              fi
+          volumeMounts:
+            - name: data
+              mountPath: /opt/data
       containers:
         - name: hermes-gateway
           image: nousresearch/hermes-agent:latest
