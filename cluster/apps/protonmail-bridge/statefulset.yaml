@@ -37,9 +37,13 @@ spec:
           volumeMounts:
             - name: data
               mountPath: /root
+            - name: updates
+              mountPath: /root/.local/share/protonmail/bridge-v3/updates
       nodeSelector:
         kubernetes.io/arch: amd64
       volumes:
         - name: data
           persistentVolumeClaim:
             claimName: protonmail-bridge-data
+        - name: updates
+          emptyDir: {}
