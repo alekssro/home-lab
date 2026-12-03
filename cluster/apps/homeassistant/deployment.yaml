@@ -58,6 +58,9 @@ spec:
             - mountPath: "/config/SERVICE_ACCOUNT.JSON"
               name: home-assistant-secret
               subPath: SERVICE_ACCOUNT.JSON
+            - mountPath: "/config/secrets.yaml"
+              name: home-assistant-secret
+              subPath: secrets.yaml
             - mountPath: "/var/run/dbus"
               name: dbus
         - name: dash-capture

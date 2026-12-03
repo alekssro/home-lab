@@ -18,6 +18,16 @@ data:
     scene: !include scenes.yaml
     template: !include templates.yaml
 
+    rest_command:
+      update_eink_screen:
+        url: "https://api.switch-bot.com/v1.1/devices/B0E9FEE7E368/commands"
+        method: POST
+        content_type: "application/json"
+        headers:
+          Authorization: !secret switchbot_api_token
+        payload: >
+          {"command": "customPage", "commandType": "command", "parameter": {{ message | to_json }}}
+
     shell_command:
       generar_captura_epaper: "curl -s http://192.168.68.96:8099/capture"
 
