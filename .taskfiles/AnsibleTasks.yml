@@ -39,7 +39,7 @@ tasks:
     desc: Configure Ollama and Whisper on the AI box
     dir: provision/ansible
     cmds:
-      - ansible-playbook -i {{.ANSIBLE_INVENTORY_DIR}}/hosts.yml {{.ANSIBLE_PLAYBOOK_DIR}}/ai-services.yml
+      - ansible-playbook -i {{.ANSIBLE_INVENTORY_DIR}}/hosts.yml {{.ANSIBLE_PLAYBOOK_DIR}}/ai-services.yml --ask-become-pass
 
   nuke:
     desc: Uninstall Kubernetes on the nodes
