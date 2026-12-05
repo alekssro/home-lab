@@ -1,0 +1,14 @@
+[Unit]
+Description=Wyoming Whisper speech-to-text service
+Requires=docker.service
+After=docker.service
+
+[Service]
+Restart=always
+RestartSec=10
+ExecStartPre=-/usr/bin/docker rm -f wyoming-whisper
+ExecStart=/usr/bin/docker run --rm --name wyoming-whisper --publish {{ ansible_host }}:{{ whisper_bind_port }}:10300 --volume /var/lib/wyoming-whisper:/data {{ whisper_image }} --model {{ whisper_model }} --language {{ whisper_language }}
+ExecStop=/usr/bin/docker stop --time 10 wyoming-whisper
+
+[Install]
+WantedBy=multi-user.target
