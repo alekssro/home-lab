@@ -40,7 +40,43 @@
         fail_msg: >-
           NVIDIA GPU {{ ai_gpu_index }} is not available on the AI box.
 
+    - name: Add NVIDIA Container Toolkit signing key
+      ansible.builtin.get_url:
+        url: https://nvidia.github.io/libnvidia-container/gpgkey
+        dest: /usr/share/keyrings/nvidia-container-toolkit.asc
+        mode: "0644"
+
+    - name: Add NVIDIA Container Toolkit package repository
+      ansible.builtin.deb822_repository:
+        name: nvidia-container-toolkit
+        types: deb
+        uris: https://nvidia.github.io/libnvidia-container/stable/deb/amd64
+        suites: /
+        architectures: amd64
+        signed_by: /usr/share/keyrings/nvidia-container-toolkit.asc
+        install_python_debian: true
+        state: present
+
+    - name: Install NVIDIA Container Toolkit
+      ansible.builtin.apt:
+        name: nvidia-container-toolkit
+        state: present
+        update_cache: true
+
     - name: Check Docker NVIDIA runtime configuration
+      ansible.builtin.command: docker info
+      register: docker_info
+      changed_when: false
+
+    - name: Configure NVIDIA Container Toolkit for Docker
+      ansible.builtin.command: nvidia-ctk runtime configure --runtime=docker
+      when: "'nvidia' not in docker_info.stdout"
+      notify: Restart Docker
+
+    - name: Apply Docker NVIDIA runtime configuration
+      ansible.builtin.meta: flush_handlers
+
+    - name: Recheck Docker NVIDIA runtime configuration
       ansible.builtin.command: docker info
       register: docker_info
       changed_when: false
@@ -215,6 +251,11 @@
         daemon_reload: true
 
   handlers:
+    - name: Restart Docker
+      ansible.builtin.systemd_service:
+        name: docker
+        state: restarted
+
     - name: Restart Ollama
       ansible.builtin.systemd_service:
         name: ollama
