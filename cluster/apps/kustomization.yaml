@@ -17,6 +17,7 @@ resources:
   - uptime-kuma
   - alekssro-web
   - homeassistant
+  - piper
   - whisper
   # - homarr
   # - dawarich

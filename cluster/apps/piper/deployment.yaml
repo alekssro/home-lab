@@ -1,0 +1,65 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: piper
+  namespace: piper
+  labels:
+    app: piper
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: piper
+  template:
+    metadata:
+      labels:
+        app: piper
+    spec:
+      hostNetwork: true
+      containers:
+        - name: piper
+          image: rhasspy/wyoming-piper:2.5.5
+          args:
+            - --uri
+            - tcp://0.0.0.0:10200
+            - --voice
+            - es_ES-sharvard-medium
+            - --data-dir
+            - /data
+            - --download-dir
+            - /data
+          ports:
+            - containerPort: 10200
+              name: wyoming
+              protocol: TCP
+          resources:
+            requests:
+              cpu: 50m
+              memory: 256Mi
+            limits:
+              memory: 256Mi
+          startupProbe:
+            tcpSocket:
+              port: 10200
+            periodSeconds: 10
+            failureThreshold: 30
+          readinessProbe:
+            tcpSocket:
+              port: 10200
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket:
+              port: 10200
+            periodSeconds: 30
+          volumeMounts:
+            - mountPath: /data
+              name: piper-data
+      nodeSelector:
+        kubernetes.io/hostname: nuc7pjyhn-rookie
+      volumes:
+        - name: piper-data
+          persistentVolumeClaim:
+            claimName: piper-data
