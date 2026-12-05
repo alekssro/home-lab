@@ -1,0 +1,6 @@
+---
+ollama_bind_port: 11434
+whisper_bind_port: 10300
+whisper_image: rhasspy/wyoming-whisper:2.2.0
+whisper_model: small-int8
+whisper_language: es

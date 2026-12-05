@@ -1,0 +1,97 @@
+---
+- name: Configure AI services
+  hosts: ai
+  become: true
+  gather_facts: true
+  tasks:
+    - name: Verify the AI box runs Ubuntu
+      ansible.builtin.assert:
+        that:
+          - ansible_distribution == "Ubuntu"
+        fail_msg: This playbook currently supports Ubuntu hosts only.
+
+    - name: Install Docker
+      ansible.builtin.apt:
+        name: docker.io
+        state: present
+        update_cache: true
+
+    - name: Start and enable Docker
+      ansible.builtin.systemd_service:
+        name: docker
+        state: started
+        enabled: true
+
+    - name: Check whether Ollama is installed
+      ansible.builtin.shell: command -v ollama
+      register: ollama_binary
+      changed_when: false
+      failed_when: false
+
+    - name: Download the official Ollama installer
+      ansible.builtin.get_url:
+        url: https://ollama.com/install.sh
+        dest: /tmp/ollama-install.sh
+        mode: "0755"
+      when: ollama_binary.rc != 0
+
+    - name: Install Ollama
+      ansible.builtin.command: /bin/sh /tmp/ollama-install.sh
+      when: ollama_binary.rc != 0
+
+    - name: Create Ollama systemd override directory
+      ansible.builtin.file:
+        path: /etc/systemd/system/ollama.service.d
+        state: directory
+        mode: "0755"
+
+    - name: Configure Ollama to listen on the AI box address
+      ansible.builtin.copy:
+        content: |
+          [Service]
+          Environment="OLLAMA_HOST={{ ansible_host }}:{{ ollama_bind_port }}"
+        dest: /etc/systemd/system/ollama.service.d/override.conf
+        mode: "0644"
+      notify: Restart Ollama
+
+    - name: Start and enable Ollama
+      ansible.builtin.systemd_service:
+        name: ollama
+        state: started
+        enabled: true
+        daemon_reload: true
+
+    - name: Create Whisper model cache directory
+      ansible.builtin.file:
+        path: /var/lib/wyoming-whisper
+        state: directory
+        owner: root
+        group: root
+        mode: "0755"
+
+    - name: Install Wyoming Whisper systemd unit
+      ansible.builtin.template:
+        src: templates/wyoming-whisper.service.j2
+        dest: /etc/systemd/system/wyoming-whisper.service
+        mode: "0644"
+      notify: Restart Wyoming Whisper
+
+    - name: Start and enable Wyoming Whisper
+      ansible.builtin.systemd_service:
+        name: wyoming-whisper
+        state: started
+        enabled: true
+        daemon_reload: true
+
+  handlers:
+    - name: Restart Ollama
+      ansible.builtin.systemd_service:
+        name: ollama
+        state: restarted
+        daemon_reload: true
+
+    - name: Restart Wyoming Whisper
+      ansible.builtin.systemd_service:
+        name: wyoming-whisper
+        state: restarted
+        daemon_reload: true
