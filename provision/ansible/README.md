@@ -1,8 +1,11 @@
 # AI services
 
 The AI host at `192.168.68.116` runs Ollama and Wyoming Whisper. Ollama is
-installed natively to use the host's NVIDIA driver. Whisper runs in Docker with
-the `small-int8` model configured for Spanish.
+installed natively to use the host's NVIDIA driver and runs as the dedicated
+`ollama` system user. Ansible manages its systemd unit so the service is
+available even when the binary was installed separately. The CLI is configured
+to connect to the AI host address rather than localhost. Whisper runs in Docker
+with the `small-int8` model configured for Spanish.
 
 Ensure `AI-BOX` is reachable over SSH and the SSH user has sudo access. Apply
 the playbook from the repository root:

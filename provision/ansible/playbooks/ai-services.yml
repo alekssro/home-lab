@@ -39,6 +39,46 @@
       ansible.builtin.command: /bin/sh /tmp/ollama-install.sh
       when: ollama_binary.rc != 0
 
+    - name: Locate Ollama executable
+      ansible.builtin.shell: command -v ollama
+      register: ollama_binary_path
+      changed_when: false
+
+    - name: Ensure Ollama system group exists
+      ansible.builtin.group:
+        name: ollama
+        system: true
+
+    - name: Ensure Ollama system user exists
+      ansible.builtin.user:
+        name: ollama
+        group: ollama
+        home: /usr/share/ollama
+        shell: /usr/sbin/nologin
+        system: true
+        create_home: true
+
+    - name: Gather system groups
+      ansible.builtin.getent:
+        database: group
+
+    - name: Add Ollama to GPU device groups when present
+      ansible.builtin.user:
+        name: ollama
+        groups: "{{ item }}"
+        append: true
+      loop:
+        - video
+        - render
+      when: item in ansible_facts.getent_group
+
+    - name: Install Ollama systemd unit
+      ansible.builtin.template:
+        src: templates/ollama.service.j2
+        dest: /etc/systemd/system/ollama.service
+        mode: "0644"
+      notify: Restart Ollama
+
     - name: Create Ollama systemd override directory
       ansible.builtin.file:
         path: /etc/systemd/system/ollama.service.d
@@ -49,6 +89,8 @@
       ansible.builtin.copy:
         content: |
           [Service]
+          User=ollama
+          Group=ollama
           Environment="OLLAMA_HOST={{ ansible_host }}:{{ ollama_bind_port }}"
         dest: /etc/systemd/system/ollama.service.d/override.conf
         mode: "0644"
@@ -60,6 +102,13 @@
         state: started
         enabled: true
         daemon_reload: true
+
+    - name: Configure Ollama CLI to connect to the AI box service
+      ansible.builtin.copy:
+        content: |
+          export OLLAMA_HOST="{{ ansible_host }}:{{ ollama_bind_port }}"
+        dest: /etc/profile.d/ollama.sh
+        mode: "0644"
 
     - name: Create Whisper model cache directory
       ansible.builtin.file:
