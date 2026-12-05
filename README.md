@@ -40,10 +40,6 @@ The following components are installed in the [k3s](https://k3s.io/) cluster. Mo
 
 _Additional applications include [filerun](https://filerun.com/), [heimdall](https://github.com/linuxserver/Heimdall), [error-pages](https://github.com/tarampampam/error-pages), [echo-server](https://github.com/Ealenn/Echo-Server), [system-upgrade-controller](https://github.com/rancher/system-upgrade-controller), [reflector](https://github.com/emberstack/kubernetes-reflector), and [reloader](https://github.com/stakater/Reloader)_
 
-### Speech-to-text
-
-Ollama and Wyoming Whisper run on the AI box at `192.168.68.116`. The Ansible playbook installs native Ollama (using the host's NVIDIA driver) and runs Whisper in Docker with the `small-int8` model configured for Spanish. Whisper caches the model on the host. Configure SSH and privilege escalation for `AI-BOX`, then run `task ansible:ai-services`. In-cluster clients can reach Whisper at `whisper.whisper.svc.cluster.local:10300` and Ollama at `ollama.ollama.svc.cluster.local:11434`.
-
 For provisioning, the following tools are used:
 
 - [Ubuntu](https://ubuntu.com/download/server) - Universal operating system that supports running all kinds of home related workloads in Kubernetes
