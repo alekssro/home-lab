@@ -110,6 +110,31 @@
         dest: /etc/profile.d/ollama.sh
         mode: "0644"
 
+    - name: Get installed Ollama models
+      ansible.builtin.uri:
+        url: "http://{{ ansible_host }}:{{ ollama_bind_port }}/api/tags"
+        method: GET
+        status_code: 200
+      register: ollama_installed_models
+      changed_when: false
+      retries: 12
+      delay: 5
+      until: ollama_installed_models.status | default(0) == 200
+      when: ollama_models | length > 0
+
+    - name: Pull configured Ollama models that are missing
+      ansible.builtin.command:
+        argv:
+          - ollama
+          - pull
+          - "{{ item }}"
+      loop: "{{ ollama_models }}"
+      when: >-
+        item not in
+        (ollama_installed_models.json.models | map(attribute='name') | list)
+      environment:
+        OLLAMA_HOST: "{{ ansible_host }}:{{ ollama_bind_port }}"
+
     - name: Create Whisper model cache directory
       ansible.builtin.file:
         path: /var/lib/wyoming-whisper

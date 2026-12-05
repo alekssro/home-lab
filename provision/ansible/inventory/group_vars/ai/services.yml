@@ -1,5 +1,10 @@
 ---
 ollama_bind_port: 11434
+ollama_models:
+  - qwen3.5:9B  # Daily Driver
+  - gemma4:12b  # Reasoning & Skills
+  - qwen3.5:4b    # Snappy Voice Control Fallback
+  - mimo-v2.6   # Code and Agent Workflows
 whisper_bind_port: 10300
 whisper_image: rhasspy/wyoming-whisper:2.2.0
 whisper_model: small-int8

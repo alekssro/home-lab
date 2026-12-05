@@ -7,6 +7,10 @@ available even when the binary was installed separately. The CLI is configured
 to connect to the AI host address rather than localhost. Whisper runs in Docker
 with the `small-int8` model configured for Spanish.
 
+To manage Ollama models, add exact `model:tag` names to `ollama_models` in
+`inventory/group_vars/ai/services.yml`. The playbook checks `/api/tags` and
+pulls only models that are not installed yet.
+
 Ensure `AI-BOX` is reachable over SSH and the SSH user has sudo access. Apply
 the playbook from the repository root:
 
