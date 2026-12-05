@@ -1,5 +1,4 @@
 ---
-ai_gpu_index: "1"
 ollama_bind_port: 11434
 ollama_keep_alive_model: qwen3.5:4b
 ollama_models:
@@ -7,6 +6,7 @@ ollama_models:
   - gemma4:12b  # Reasoning & Skills
   - qwen3.5:4b    # Snappy Voice Control Fallback
   - mimo-v2.6   # Code and Agent Workflows
+whisper_ai_gpu_index: "1"
 whisper_bind_port: 10300
 whisper_image: lscr.io/linuxserver/faster-whisper:gpu
 whisper_model: medium-int8

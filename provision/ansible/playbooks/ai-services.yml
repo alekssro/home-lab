@@ -36,9 +36,9 @@
     - name: Verify requested NVIDIA GPU is present
       ansible.builtin.assert:
         that:
-          - ai_gpu_index in nvidia_gpu_indexes.stdout_lines
+          - whisper_ai_gpu_index in nvidia_gpu_indexes.stdout_lines
         fail_msg: >-
-          NVIDIA GPU {{ ai_gpu_index }} is not available on the AI box.
+          NVIDIA GPU {{ whisper_ai_gpu_index }} is not available on the AI box.
 
     - name: Add NVIDIA Container Toolkit signing key
       ansible.builtin.get_url:
