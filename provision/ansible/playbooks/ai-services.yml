@@ -12,7 +12,9 @@
 
     - name: Install Docker
       ansible.builtin.apt:
-        name: docker.io
+        name:
+          - curl
+          - docker.io
         state: present
         update_cache: true
 
@@ -21,6 +23,35 @@
         name: docker
         state: started
         enabled: true
+
+    - name: Check NVIDIA GPU indexes
+      ansible.builtin.command:
+        argv:
+          - nvidia-smi
+          - --query-gpu=index
+          - --format=csv,noheader
+      register: nvidia_gpu_indexes
+      changed_when: false
+
+    - name: Verify requested NVIDIA GPU is present
+      ansible.builtin.assert:
+        that:
+          - ai_gpu_index in nvidia_gpu_indexes.stdout_lines
+        fail_msg: >-
+          NVIDIA GPU {{ ai_gpu_index }} is not available on the AI box.
+
+    - name: Check Docker NVIDIA runtime configuration
+      ansible.builtin.command: docker info
+      register: docker_info
+      changed_when: false
+
+    - name: Verify Docker supports NVIDIA GPU containers
+      ansible.builtin.assert:
+        that:
+          - "'nvidia' in docker_info.stdout"
+        fail_msg: >-
+          Configure the NVIDIA Container Toolkit for Docker before running
+          the GPU-enabled Whisper container.
 
     - name: Check whether Ollama is installed
       ansible.builtin.shell: command -v ollama
@@ -58,6 +89,15 @@
         system: true
         create_home: true
 
+    - name: Install Ollama model preload script
+      ansible.builtin.template:
+        src: templates/ollama-preload.sh.j2
+        dest: /usr/local/bin/ollama-preload
+        owner: root
+        group: root
+        mode: "0755"
+      notify: Restart Ollama
+
     - name: Gather system groups
       ansible.builtin.getent:
         database: group
@@ -79,29 +119,19 @@
         mode: "0644"
       notify: Restart Ollama
 
-    - name: Create Ollama systemd override directory
-      ansible.builtin.file:
-        path: /etc/systemd/system/ollama.service.d
-        state: directory
-        mode: "0755"
-
-    - name: Configure Ollama to listen on the AI box address
-      ansible.builtin.copy:
-        content: |
-          [Service]
-          User=ollama
-          Group=ollama
-          Environment="OLLAMA_HOST={{ ansible_host }}:{{ ollama_bind_port }}"
-        dest: /etc/systemd/system/ollama.service.d/override.conf
-        mode: "0644"
-      notify: Restart Ollama
-
     - name: Start and enable Ollama
       ansible.builtin.systemd_service:
         name: ollama
         state: started
         enabled: true
         daemon_reload: true
+
+    - name: Verify resident Ollama model is in the configured model list
+      ansible.builtin.assert:
+        that:
+          - ollama_keep_alive_model in ollama_models
+        fail_msg: >-
+          ollama_keep_alive_model must also be present in ollama_models.
 
     - name: Configure Ollama CLI to connect to the AI box service
       ansible.builtin.copy:
@@ -135,6 +165,23 @@
       environment:
         OLLAMA_HOST: "{{ ansible_host }}:{{ ollama_bind_port }}"
 
+    - name: Load the resident Ollama model
+      ansible.builtin.uri:
+        url: "http://{{ ansible_host }}:{{ ollama_bind_port }}/api/generate"
+        method: POST
+        body_format: json
+        body:
+          model: "{{ ollama_keep_alive_model }}"
+          prompt: ""
+          stream: false
+          keep_alive: -1
+        status_code: 200
+      register: ollama_preload_response
+      changed_when: false
+      retries: 12
+      delay: 5
+      until: ollama_preload_response.status | default(0) == 200
+
     - name: Create Whisper model cache directory
       ansible.builtin.file:
         path: /var/lib/wyoming-whisper
@@ -142,6 +189,16 @@
         owner: root
         group: root
         mode: "0755"
+
+    - name: Pull the Wyoming Whisper image
+      ansible.builtin.command:
+        argv:
+          - docker
+          - pull
+          - "{{ whisper_image }}"
+      register: whisper_image_pull
+      changed_when: "'Downloaded newer image' in whisper_image_pull.stdout"
+      notify: Restart Wyoming Whisper
 
     - name: Install Wyoming Whisper systemd unit
       ansible.builtin.template:

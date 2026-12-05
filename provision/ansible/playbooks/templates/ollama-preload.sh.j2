@@ -1,0 +1,19 @@
+#!/bin/sh
+set -eu
+
+status=$(/usr/bin/curl \
+  --silent \
+  --show-error \
+  --retry 30 \
+  --retry-connrefused \
+  --retry-delay 1 \
+  --output /dev/null \
+  --write-out '%{http_code}' \
+  --data '{"model":"{{ ollama_keep_alive_model }}","prompt":"","stream":false,"keep_alive":-1}' \
+  "http://{{ ansible_host }}:{{ ollama_bind_port }}/api/generate")
+
+case "$status" in
+  200) ;;
+  404) echo "Ollama model {{ ollama_keep_alive_model }} is not installed yet; skipping preload." ;;
+  *) echo "Ollama model preload failed with HTTP status $status." >&2; exit 1 ;;
+esac
