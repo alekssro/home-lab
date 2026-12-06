@@ -5,7 +5,7 @@ metadata:
   name: hermes
   namespace: hermes
 spec:
-  replicas: 0
+  replicas: 1
   strategy:
     # Hermes stores its state on a ReadWriteOnce PVC, so the old pod must
     # terminate before a new one mounts the volume.
@@ -120,6 +120,8 @@ spec:
           volumeMounts:
             - name: data
               mountPath: /opt/data
+      nodeSelector:
+        kubernetes.io/hostname: nuc7pjyhn-cripple
       volumes:
         - name: data
           persistentVolumeClaim:
