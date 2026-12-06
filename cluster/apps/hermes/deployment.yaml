@@ -96,7 +96,7 @@ spec:
               path: /
               port: dashboard
             periodSeconds: 5
-            failureThreshold: 24
+            failureThreshold: 60
           readinessProbe:
             httpGet:
               path: /
