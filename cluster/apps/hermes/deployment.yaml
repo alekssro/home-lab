@@ -86,7 +86,16 @@ spec:
         - name: hermes-dashboard
           image: nousresearch/hermes-agent:v0.23.5
           imagePullPolicy: IfNotPresent
-          args: ["dashboard", "--host", "0.0.0.0", "--port", "9119", "--no-open", "--insecure"]
+          args:
+            [
+              "dashboard",
+              "--host",
+              "0.0.0.0",
+              "--port",
+              "9119",
+              "--no-open",
+              "--insecure",
+            ]
           ports:
             - name: dashboard
               containerPort: 9119
@@ -123,9 +132,48 @@ spec:
           volumeMounts:
             - name: data
               mountPath: /opt/data
+        - name: wyoming-shim
+          image: python:3.13-slim-trixie
+          command:
+            - sh
+            - -c
+            - |
+              apt-get update && apt-get install -y --no-install-recommends ffmpeg && rm -rf /var/lib/apt/lists/* &&
+              pip install --no-cache-dir fastapi uvicorn python-multipart wyoming &&
+              uvicorn server:app --host 0.0.0.0 --port 8000 --app-dir /app
+          ports:
+            - name: stt-http
+              containerPort: 8000
+              protocol: TCP
+          env:
+            - name: WYOMING_WHISPER_URI
+              valueFrom:
+                configMapKeyRef:
+                  name: hermes-config
+                  key: WYOMING_WHISPER_URI
+            - name: WYOMING_WHISPER_LANG
+              valueFrom:
+                configMapKeyRef:
+                  name: hermes-config
+                  key: WYOMING_WHISPER_LANG
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              memory: "128Mi"
+          volumeMounts:
+            - name: stt-shim-code
+              mountPath: /app
       nodeSelector:
         kubernetes.io/hostname: nuc7pjyhn-cripple
       volumes:
         - name: data
           persistentVolumeClaim:
             claimName: hermes-data
+        - name: stt-shim-code
+          configMap:
+            name: hermes-config
+            items:
+              - key: server.py
+                path: server.py

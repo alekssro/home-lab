@@ -10,10 +10,85 @@ data:
   HERMES_HOME: "/opt/data"
   HERMES_DASHBOARD_HOST: "0.0.0.0"
   HERMES_DASHBOARD_PORT: "9119"
-  HERMES_LOCAL_STT_COMMAND: "/opt/hermes/.venv/bin/python /opt/data/bin/wyoming_stt.py"
-  WYOMING_WHISPER_URI: "http://whisper.whisper.svc.cluster.local:10300"
+  WYOMING_WHISPER_URI: "tcp://whisper.whisper.svc.cluster.local:10300"
   WYOMING_WHISPER_LANG: "es"
   # Point to the shared Ollama service in the `ollama` namespace.
   OLLAMA_BASE_URL: "http://ollama.ollama.svc.cluster.local:11434"
   OPENAI_BASE_URL: "http://ollama.ollama.svc.cluster.local:11434/v1"
   OPENAI_API_KEY: "ollama"
+  server.py: |
+    import asyncio
+    import os
+    import subprocess
+    import tempfile
+    from fastapi import FastAPI, File, Form, UploadFile
+    from fastapi.responses import JSONResponse
+    from wyoming.asr import Transcribe, Transcript
+    from wyoming.audio import AudioChunk, AudioStart, AudioStop
+    from wyoming.client import AsyncClient
+
+    app = FastAPI()
+
+    WYOMING_URI = os.environ.get("WYOMING_WHISPER_URI", "tcp://whisper.whisper.svc.cluster.local:10300")
+    DEFAULT_LANG = os.environ.get("WYOMING_WHISPER_LANG", "es")
+
+
+    def to_pcm_16k(input_path: str) -> bytes:
+        cmd = [
+            "ffmpeg",
+            "-nostdin",
+            "-loglevel",
+            "error",
+            "-i",
+            input_path,
+            "-ac",
+            "1",
+            "-ar",
+            "16000",
+            "-f",
+            "s16le",
+            "-",
+        ]
+        return subprocess.check_output(cmd)
+
+
+    async def wyoming_transcribe(pcm: bytes, language: str) -> str:
+        async with AsyncClient.from_uri(WYOMING_URI) as client:
+            await client.write_event(Transcribe(language=language).event())
+            await client.write_event(AudioStart(rate=16000, width=2, channels=1).event())
+
+            chunk_size = 4096
+            for i in range(0, len(pcm), chunk_size):
+                await client.write_event(
+                    AudioChunk(audio=pcm[i : i + chunk_size], rate=16000, width=2, channels=1).event()
+                )
+
+            await client.write_event(AudioStop().event())
+
+            while True:
+                event = await client.read_event()
+                if event is None:
+                    break
+                if Transcript.is_type(event.type):
+                    return Transcript.from_event(event).text.strip()
+        return ""
+
+
+    @app.post("/v1/audio/transcriptions")
+    async def audio_transcriptions(
+        file: UploadFile = File(...),
+        language: str = Form(default=DEFAULT_LANG),
+        model: str = Form(default="whisper-1"),
+    ):
+        suffix = os.path.splitext(file.filename or "audio.ogg")[1] or ".ogg"
+        with tempfile.NamedTemporaryFile(suffix=suffix, delete=False) as tmp:
+            tmp.write(await file.read())
+            tmp_path = tmp.name
+
+        try:
+            pcm = to_pcm_16k(tmp_path)
+            text = await wyoming_transcribe(pcm, language or DEFAULT_LANG)
+            return JSONResponse(content={"text": text})
+        finally:
+            if os.path.exists(tmp_path):
+                os.remove(tmp_path)
