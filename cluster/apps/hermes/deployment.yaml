@@ -21,6 +21,9 @@ spec:
         configmap.reloader.stakater.com/reload: "hermes-config"
         secret.reloader.stakater.com/reload: "hermes-secret"
     spec:
+      # Required so hermes-dashboard can see hermes-gateway's PID in /proc
+      # when checking the gateway PID/state file on /opt/data.
+      shareProcessNamespace: true
       # s6-overlay requires starting as root to initialize /run before dropping
       # privileges to HERMES_UID/HERMES_GID (10000:10000).
       securityContext:
@@ -76,7 +79,7 @@ spec:
               cpu: "100m"
               memory: "512Mi"
             limits:
-              memory: "512Mi"
+              memory: "1Gi"
           volumeMounts:
             - name: data
               mountPath: /opt/data
