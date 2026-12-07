@@ -10,6 +10,9 @@ data:
   HERMES_HOME: "/opt/data"
   HERMES_DASHBOARD_HOST: "0.0.0.0"
   HERMES_DASHBOARD_PORT: "9119"
+  HERMES_LOCAL_STT_COMMAND: "/opt/hermes/.venv/bin/python /opt/data/bin/wyoming_stt.py"
+  WYOMING_WHISPER_URI: "http://whisper.whisper.svc.cluster.local:10300"
+  WYOMING_WHISPER_LANG: "es"
   # Point to the shared Ollama service in the `ollama` namespace.
   OLLAMA_BASE_URL: "http://ollama.ollama.svc.cluster.local:11434"
   OPENAI_BASE_URL: "http://ollama.ollama.svc.cluster.local:11434/v1"
