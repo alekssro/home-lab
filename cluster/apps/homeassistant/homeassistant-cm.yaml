@@ -193,6 +193,7 @@ data:
       - name: "Ventilador Habitación"
         unique_id: "ventilador_habitacion"
         state: "{{ not is_state('input_select.fan_speed_ventilador_habitacion', 'Off') }}"
+        preset_modes: ["Low", "Medium", "High"]
         preset_mode: >
           {% if is_state('input_select.fan_speed_ventilador_habitacion', 'Off') %}
             None
@@ -247,6 +248,7 @@ data:
       - name: "Ventilador Porche Lado Cocina"
         unique_id: "ventilador_porche_lado_cocina"
         state: "{{ not is_state('input_select.fan_speed_ventilador_porche_lado_cocina', 'Off') }}"
+        preset_modes: ["Low", "Medium", "High"]
         preset_mode: >
           {% if is_state('input_select.fan_speed_ventilador_porche_lado_cocina', 'Off') %}
             None
@@ -301,6 +303,7 @@ data:
       - name: "Ventilador Porche Lado Salón"
         unique_id: "ventilador_porche_lado_salon"
         state: "{{ not is_state('input_select.fan_speed_ventilador_porche_lado_salon', 'Off') }}"
+        preset_modes: ["Low", "Medium", "High"]
         preset_mode: >
           {% if is_state('input_select.fan_speed_ventilador_porche_lado_salon', 'Off') %}
             None
@@ -355,6 +358,7 @@ data:
       - name: "Ventilador Salón"
         unique_id: "ventilador_salon"
         state: "{{ not is_state('input_select.fan_speed_ventilador_salon', 'Off') }}"
+        preset_modes: ["1", "2", "3", "4", "5"]
         percentage: >
           {% set speed = states('input_select.fan_speed_ventilador_salon') %}
           {% if speed == '1' %}
