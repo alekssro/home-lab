@@ -12,6 +12,8 @@ RestartSec=3
 Environment="HOME=/usr/share/ollama"
 Environment="OLLAMA_HOST={{ ansible_host }}:{{ ollama_bind_port }}"
 Environment="OLLAMA_FLASH_ATTENTION=1"
+Environment="OLLAMA_KEEP_ALIVE=-1"
+Environment="OLLAMA_MAX_LOADED_MODELS=1"
 Environment="OLLAMA_CONTEXT_LENGTH=32768"
 ExecStartPost=/usr/local/bin/ollama-preload
 

@@ -1,6 +1,6 @@
 ---
 ollama_bind_port: 11434
-ollama_keep_alive_model: qwen3.5:4b
+ollama_keep_alive_model: qwen3.5:9B
 ollama_models:
   - qwen3.5:9B  # Daily Driver
   - gemma4:12b  # Reasoning & Skills
