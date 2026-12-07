@@ -133,7 +133,7 @@ spec:
             - name: data
               mountPath: /opt/data
         - name: wyoming-shim
-          image: python:3.13-slim-trixie
+          image: python:3.13-slim
           command:
             - sh
             - -c
@@ -146,6 +146,8 @@ spec:
               containerPort: 8000
               protocol: TCP
           env:
+            - name: DEBIAN_FRONTEND
+              value: noninteractive
             - name: WYOMING_WHISPER_URI
               valueFrom:
                 configMapKeyRef:
