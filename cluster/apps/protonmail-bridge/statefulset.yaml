@@ -8,7 +8,7 @@ metadata:
     app.kubernetes.io/name: protonmail-bridge
 spec:
   serviceName: protonmail-bridge
-  replicas: 1
+  replicas: 0
   selector:
     matchLabels:
       app.kubernetes.io/name: protonmail-bridge
