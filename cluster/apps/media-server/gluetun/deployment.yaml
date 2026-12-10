@@ -78,7 +78,7 @@ spec:
               containerPort: 6789
             - name: prowlarr
               containerPort: 9696
-            - name: flaresolverr
+            - name: byparr
               containerPort: 8191
             - name: sonarr
               containerPort: 8989
@@ -202,8 +202,8 @@ spec:
           volumeMounts:
             - name: prowlarr-config
               mountPath: /config
-        - name: flaresolverr
-          image: flaresolverr/flaresolverr:v3.5.2
+        - name: byparr
+          image: ghcr.io/thephaseless/byparr:3.1.1
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
@@ -252,7 +252,7 @@ spec:
               cpu: "20m"
               memory: "256Mi"
             limits:
-              memory: "320Mi"
+              memory: "384Mi"
           volumeMounts:
             - name: radarr-config
               mountPath: /config
