@@ -1,0 +1,52 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: aurral
+  namespace: media-server
+  annotations:
+    reloader.stakater.com/auto: "true"
+  labels:
+    app: aurral
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: aurral
+  template:
+    metadata:
+      labels:
+        app: aurral
+    spec:
+      containers:
+        - name: aurral
+          image: ghcr.io/lklynet/aurral:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef:
+                name: media-config
+          ports:
+            - name: http
+              containerPort: 3001
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "256Mi"
+            limits:
+              memory: "512Mi"
+          volumeMounts:
+            - name: aurral-config
+              mountPath: /config
+            - name: media-data
+              mountPath: /data
+      nodeSelector:
+        kubernetes.io/hostname: nuc7pjyhn-cripple
+      volumes:
+        - name: aurral-config
+          persistentVolumeClaim:
+            claimName: aurral-config-pvc
+        - name: media-data
+          persistentVolumeClaim:
+            claimName: media-data-pvc
