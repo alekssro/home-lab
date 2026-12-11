@@ -8,7 +8,7 @@ resources:
   - gluetun
   - sonarr
   - radarr
-  - lidarr
+  # - lidarr
   - bazarr
   - jellyfin
   - seerr

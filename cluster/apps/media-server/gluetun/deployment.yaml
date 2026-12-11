@@ -92,8 +92,8 @@ spec:
               containerPort: 8989
             - name: radarr
               containerPort: 7878
-            - name: lidarr
-              containerPort: 8686
+            # - name: lidarr
+            #   containerPort: 8686
           env:
             - name: HEALTH_RESTART_VPN
               value: "false"
@@ -266,28 +266,28 @@ spec:
               mountPath: /config
             - name: data
               mountPath: /data
-        - name: lidarr
-          image: lscr.io/linuxserver/lidarr:3.1.6
-          imagePullPolicy: IfNotPresent
-          envFrom:
-            - configMapRef:
-                name: media-config
-            - secretRef:
-                name: lidarr-conf
-          ports:
-            - name: http
-              containerPort: 8686
-          resources:
-            requests:
-              cpu: "20m"
-              memory: "192Mi"
-            limits:
-              memory: "256Mi"
-          volumeMounts:
-            - name: lidarr-config
-              mountPath: /config
-            - name: data
-              mountPath: /data
+        # - name: lidarr
+        #   image: lscr.io/linuxserver/lidarr:3.1.6
+        #   imagePullPolicy: IfNotPresent
+        #   envFrom:
+        #     - configMapRef:
+        #         name: media-config
+        #     - secretRef:
+        #         name: lidarr-conf
+        #   ports:
+        #     - name: http
+        #       containerPort: 8686
+        #   resources:
+        #     requests:
+        #       cpu: "20m"
+        #       memory: "192Mi"
+        #     limits:
+        #       memory: "256Mi"
+        #   volumeMounts:
+        #     - name: lidarr-config
+        #       mountPath: /config
+        #     - name: data
+        #       mountPath: /data
       volumes:
         - name: gluetun-config
           persistentVolumeClaim:
@@ -323,8 +323,8 @@ spec:
         - name: radarr-config
           persistentVolumeClaim:
             claimName: radarr-config-pvc
-        - name: lidarr-config
-          persistentVolumeClaim:
-            claimName: lidarr-config-pvc
+        # - name: lidarr-config
+        #   persistentVolumeClaim:
+        #     claimName: lidarr-config-pvc
         - name: gluetun-tmp
           emptyDir: {}
