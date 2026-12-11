@@ -62,10 +62,10 @@ spec:
               mountPath: /config-nzbget
             - name: prowlarr-config
               mountPath: /config-prowlarr
-      containers:
         - name: gluetun
           image: qmcgaw/gluetun:v3.41.3
           imagePullPolicy: IfNotPresent
+          restartPolicy: Always # Run as Sidecar to ensure VPN is up before other containers start
           securityContext:
             capabilities:
               add:
@@ -77,6 +77,12 @@ spec:
                   - "/bin/sh"
                   - "-c"
                   - "(ip rule del table 51820; ip -6 rule del table 51820) || true"
+          readinessProbe:
+            exec:
+              command: ["/gluetun-entrypoint", "healthcheck"]
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            failureThreshold: 12
           ports:
             - name: vpn-port
               containerPort: 8888
@@ -95,10 +101,6 @@ spec:
             # - name: lidarr
             #   containerPort: 8686
           env:
-            - name: DNS_UPSTREAM_RESOLVER_TYPE
-              value: "plain"
-            - name: DNS_UPSTREAM_PLAIN_ADDRESSES
-              value: "85.208.114.52:53"  # https://lite.xdp.es/dns-query
             - name: HEALTH_RESTART_VPN
               value: "false"
             - name: UPDATER_PERIOD
@@ -124,6 +126,7 @@ spec:
             - name: gluetun-auth-config
               mountPath: /gluetun/auth/config.toml
               subPath: config.toml
+      containers:
         - name: qbittorrent
           image: lscr.io/linuxserver/qbittorrent:5.2.3
           imagePullPolicy: IfNotPresent
