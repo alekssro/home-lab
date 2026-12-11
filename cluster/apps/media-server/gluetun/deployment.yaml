@@ -77,12 +77,19 @@ spec:
                   - "/bin/sh"
                   - "-c"
                   - "(ip rule del table 51820; ip -6 rule del table 51820) || true"
-          readinessProbe:
+          startupProbe:
             exec:
               command: ["/gluetun-entrypoint", "healthcheck"]
             initialDelaySeconds: 5
             periodSeconds: 5
-            failureThreshold: 12
+            timeoutSeconds: 5
+            failureThreshold: 30
+          readinessProbe:
+            exec:
+              command: ["/gluetun-entrypoint", "healthcheck"]
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
           ports:
             - name: vpn-port
               containerPort: 8888
