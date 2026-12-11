@@ -98,7 +98,7 @@ spec:
             - name: DNS_UPSTREAM_RESOLVER_TYPE
               value: "plain"
             - name: DNS_UPSTREAM_PLAIN_ADDRESSES
-              value: "85.208.114.52"  # https://lite.xdp.es/dns-query
+              value: "85.208.114.52:53"  # https://lite.xdp.es/dns-query
             - name: HEALTH_RESTART_VPN
               value: "false"
             - name: UPDATER_PERIOD
