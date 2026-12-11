@@ -40,7 +40,8 @@ spec:
             - name: aurral-config
               mountPath: /config
             - name: media-data
-              mountPath: /data
+              mountPath: /data/music
+              subPath: music
       nodeSelector:
         kubernetes.io/hostname: nuc7pjyhn-cripple
       volumes:
