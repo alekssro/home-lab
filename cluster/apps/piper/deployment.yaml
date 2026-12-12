@@ -21,7 +21,7 @@ spec:
       hostNetwork: true
       containers:
         - name: piper
-          image: rhasspy/wyoming-piper:2.5.5
+          image: rhasspy/wyoming-piper:2.5.6
           args:
             - --uri
             - tcp://0.0.0.0:10200
