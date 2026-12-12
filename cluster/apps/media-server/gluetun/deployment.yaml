@@ -197,7 +197,7 @@ spec:
             - name: data
               mountPath: /data
         - name: prowlarr
-          image: lscr.io/linuxserver/prowlarr:2.5.2
+          image: lscr.io/linuxserver/prowlarr:3.1.0
           imagePullPolicy: IfNotPresent
           env:
             - name: PROWLARR__AUTH__METHOD
