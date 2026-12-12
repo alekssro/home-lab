@@ -102,10 +102,10 @@ spec:
             failureThreshold: 3
           resources:
             requests:
-              cpu: "100m"
-              memory: "512Mi"
-            limits:
+              cpu: "250m"
               memory: "1Gi"
+            limits:
+              memory: "2Gi"
           volumeMounts:
             - name: data
               mountPath: /opt/data
