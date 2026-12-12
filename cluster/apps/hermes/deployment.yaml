@@ -7,8 +7,6 @@ metadata:
 spec:
   replicas: 1
   strategy:
-    # Hermes stores its state on a ReadWriteOnce PVC, so the old pod must
-    # terminate before a new one mounts the volume.
     type: Recreate
   selector:
     matchLabels:
@@ -21,16 +19,12 @@ spec:
         configmap.reloader.stakater.com/reload: "hermes-config"
         secret.reloader.stakater.com/reload: "hermes-secret"
     spec:
-      # Required so hermes-dashboard can see hermes-gateway's PID in /proc
-      # when checking the gateway PID/state file on /opt/data.
-      shareProcessNamespace: true
-      # s6-overlay requires starting as root to initialize /run before dropping
-      # privileges to HERMES_UID/HERMES_GID (10000:10000).
       securityContext:
         fsGroup: 10000
       initContainers:
         - name: init-dashboard-auth
           image: nousresearch/hermes-agent:v1.0.2
+          imagePullPolicy: IfNotPresent
           workingDir: /opt/hermes
           envFrom:
             - secretRef:
@@ -56,6 +50,13 @@ spec:
                   "username": os.environ["HERMES_DASHBOARD_USER"],
                   "password_hash": hash_password(os.environ["HERMES_DASHBOARD_PASSWORD"]),
               }
+
+              webapp = cfg.setdefault("webapp", {})
+              webapp["enabled"] = True
+              webapp["host"] = "0.0.0.0"
+              webapp["port"] = 9120
+              webapp["public_url"] = "https://hermes.${SECRET_DOMAIN}"
+
               with open(cfg_path, "w") as f:
                   yaml.dump(cfg, f)
               EOF
@@ -71,34 +72,8 @@ spec:
             - name: gateway
               containerPort: 8642
               protocol: TCP
-          envFrom:
-            - configMapRef:
-                name: hermes-config
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "512Mi"
-            limits:
-              memory: "1Gi"
-          volumeMounts:
-            - name: data
-              mountPath: /opt/data
-        - name: hermes-dashboard
-          image: nousresearch/hermes-agent:v1.0.2
-          imagePullPolicy: IfNotPresent
-          args:
-            [
-              "dashboard",
-              "--host",
-              "0.0.0.0",
-              "--port",
-              "9119",
-              "--no-open",
-              "--insecure",
-            ]
-          ports:
-            - name: dashboard
-              containerPort: 9119
+            - name: webapp
+              containerPort: 9120
               protocol: TCP
           envFrom:
             - configMapRef:
@@ -106,20 +81,20 @@ spec:
           startupProbe:
             httpGet:
               path: /
-              port: dashboard
+              port: webapp
             periodSeconds: 5
             failureThreshold: 24
           readinessProbe:
             httpGet:
               path: /
-              port: dashboard
+              port: webapp
             initialDelaySeconds: 10
             periodSeconds: 10
             failureThreshold: 3
           livenessProbe:
             httpGet:
               path: /
-              port: dashboard
+              port: webapp
             initialDelaySeconds: 30
             periodSeconds: 30
             failureThreshold: 3
