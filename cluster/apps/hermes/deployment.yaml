@@ -82,8 +82,10 @@ spec:
             httpGet:
               path: /
               port: webapp
+            initialDelaySeconds: 10
             periodSeconds: 5
-            failureThreshold: 24
+            timeoutSeconds: 5
+            failureThreshold: 36
           readinessProbe:
             httpGet:
               path: /
