@@ -7,6 +7,6 @@ resources:
   - deployment.yaml
   - service.yaml
   - pvc.yaml
-  # Descomentar cuando exista el Secret cifrado `piper-restic` (ver README.md)
-  # - secret.sops.yaml
+  - secret.sops.yaml
+  # PASO 2 (PR aparte, cuando el HelmRelease volsync esté Ready y exista el CRD ReplicationSource):
   # - volsync.yaml
