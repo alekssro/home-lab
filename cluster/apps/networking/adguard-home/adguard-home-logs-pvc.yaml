@@ -12,3 +12,19 @@ spec:
   resources:
     requests:
       storage: 5Gi
+---
+# work dir (historial de consultas y estadísticas): arranca vacío, sin backup.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: adguard-home-logs-local
+  namespace: networking
+  labels:
+    service: adguard-home
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: local-path
+  resources:
+    requests:
+      storage: 5Gi
