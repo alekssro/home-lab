@@ -7,7 +7,7 @@ metadata:
   name: piper-data
   namespace: piper
 spec:
-  sourcePVC: piper-data
+  sourcePVC: piper-data-local
   trigger:
     schedule: "0 3 * * *"
   restic:

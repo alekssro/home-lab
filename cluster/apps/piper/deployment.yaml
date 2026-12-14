@@ -62,4 +62,4 @@ spec:
       volumes:
         - name: piper-data
           persistentVolumeClaim:
-            claimName: piper-data
+            claimName: piper-data-local
