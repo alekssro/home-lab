@@ -6,6 +6,7 @@ resources:
   - serviceaccount.yaml
   - clusterrole.yaml
   - clusterrolebinding.yaml
+  - volsync-metrics-rbac.yaml
   - configmap.yaml
   - pvc.yaml
   - deployment.yaml

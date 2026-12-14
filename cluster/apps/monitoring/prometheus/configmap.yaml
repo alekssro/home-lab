@@ -55,3 +55,20 @@ data:
       - job_name: 'nvidia-gpu-exporter'
         static_configs:
           - targets: ['192.168.68.116:9835']
+
+      # Métricas del operador VolSync (volsync_volume_out_of_sync, volsync_missed_intervals_total, ...).
+      # Endpoint HTTPS 8443 con autenticación por token (requiere el ClusterRoleBinding volsync-metrics-reader).
+      - job_name: 'volsync'
+        scheme: https
+        tls_config:
+          insecure_skip_verify: true
+        bearer_token_file: /var/run/secrets/kubernetes.io/serviceaccount/token
+        kubernetes_sd_configs:
+          - role: endpoints
+            namespaces:
+              names:
+                - volsync-system
+        relabel_configs:
+          - source_labels: [__meta_kubernetes_service_name]
+            action: keep
+            regex: volsync-metrics
