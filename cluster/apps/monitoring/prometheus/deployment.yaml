@@ -18,6 +18,8 @@ spec:
       labels:
         app: prometheus
     spec:
+      nodeSelector:
+        kubernetes.io/hostname: nuc7pjyhn-rookie
       serviceAccountName: prometheus
       securityContext:
         fsGroup: 65534
@@ -67,4 +69,4 @@ spec:
             name: prometheus-config
         - name: prometheus-data
           persistentVolumeClaim:
-            claimName: prometheus-pvc
+            claimName: prometheus-pvc-local

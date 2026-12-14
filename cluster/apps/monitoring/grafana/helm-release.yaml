@@ -26,6 +26,8 @@ spec:
     adminPassword: admin
     deploymentStrategy:
       type: Recreate
+    nodeSelector:
+      kubernetes.io/hostname: nuc7pjyhn-cripple
     podAnnotations:
       secret.reloader.stakater.com/reload: "grafana-secrets"
     envValueFrom:
@@ -63,7 +65,7 @@ spec:
     persistence:
       enabled: true
       type: pvc
-      existingClaim: grafana-pvc
+      existingClaim: grafana-pvc-local
     datasources:
       datasources.yaml:
         apiVersion: 1
