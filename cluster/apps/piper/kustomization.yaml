@@ -7,3 +7,6 @@ resources:
   - deployment.yaml
   - service.yaml
   - pvc.yaml
+  # Descomentar cuando exista el Secret cifrado `piper-restic` (ver README.md)
+  # - secret.sops.yaml
+  # - volsync.yaml

@@ -8,3 +8,4 @@ resources:
   - metallb-system
   - longhorn
   - csi-driver-nfs
+  - volsync
