@@ -6,12 +6,14 @@ on:  # yamllint disable-line rule:truthy
     branches:
       - main
     paths:
-      - "cluster/apps/hermes/wyoming-shim/Dockerfile"
+      - ".github/workflows/wyoming-shim-image.yaml"
+      - "cluster/apps/hermes/wyoming-shim/**"
   pull_request:
     branches:
       - main
     paths:
-      - "cluster/apps/hermes/wyoming-shim/Dockerfile"
+      - ".github/workflows/wyoming-shim-image.yaml"
+      - "cluster/apps/hermes/wyoming-shim/**"
 
 permissions:
   contents: read
