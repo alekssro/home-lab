@@ -1,0 +1,7 @@
+---
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  # CRDs de kubernetes-csi/external-snapshotter v8.6.0 (vendorizados).
+  # VolSync exige que existan al arrancar; no incluye snapshot-controller (copyMethod: Direct no lo necesita).
+  - crds.yaml
