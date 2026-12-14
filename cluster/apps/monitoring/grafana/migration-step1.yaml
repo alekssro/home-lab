@@ -1,0 +1,48 @@
+---
+# MIGRACIÓN grafana: Longhorn -> local-path (paso 1: restaurar desde backup, sin parada).
+# Una sola ejecución (manual trigger, Direct): el populator de VolSync exige snapshots CSI.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: grafana-pvc-local
+  namespace: monitoring
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: local-path
+  resources:
+    requests:
+      storage: 5Gi
+---
+apiVersion: volsync.backube/v1alpha1
+kind: ReplicationDestination
+metadata:
+  name: grafana-migrate
+  namespace: monitoring
+spec:
+  trigger:
+    manual: migrate-1
+  restic:
+    repository: grafana-restic
+    destinationPVC: grafana-pvc-local
+    copyMethod: Direct
+    cacheStorageClassName: local-path
+    # local-path es WaitForFirstConsumer: el PV queda en el nodo del mover = nodo definitivo de la app.
+    moverAffinity:
+      nodeAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+          nodeSelectorTerms:
+            - matchExpressions:
+                - key: kubernetes.io/hostname
+                  operator: In
+                  values:
+                    - nuc7pjyhn-cripple
+    moverSecurityContext:
+      runAsUser: 0
+      runAsGroup: 0
+    moverVolumes:
+      - mountPath: backup # => /mnt/backup
+        volumeSource:
+          nfs:
+            server: 192.168.68.101
+            path: /volume1/K8s-homelab/restic

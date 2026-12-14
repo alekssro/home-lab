@@ -10,3 +10,5 @@ resources:
   # volsync-gate:uptime-kuma-backup -> descomentar al añadir el Secret cifrado
   - restic.sops.yaml
   - volsync.yaml
+  # (migración uptime-kuma-restore)
+  - migration-step1.yaml
