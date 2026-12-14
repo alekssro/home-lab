@@ -11,11 +11,8 @@ LABEL org.opencontainers.image.version="${IMAGE_VERSION}"
 
 WORKDIR /app
 
-RUN pip install --no-cache-dir \
-    fastapi==0.168.0 \
-    uvicorn==0.57.0 \
-    python-multipart==0.0.34 \
-    wyoming==1.12.0
+COPY requirements.txt .
+RUN pip install --no-cache-dir --requirement requirements.txt
 
 EXPOSE 8000
 
