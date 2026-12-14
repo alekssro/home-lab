@@ -1,0 +1,39 @@
+---
+# NO incluido en kustomization.yaml: se aplica a mano para probar la restauración
+# (kubectl apply -f ...) y se borra al terminar. Restaura el último backup en un PVC nuevo
+# sobre local-path (el destino futuro) sin tocar piper-data.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: piper-data-restore-test
+  namespace: piper
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: local-path
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: volsync.backube/v1alpha1
+kind: ReplicationDestination
+metadata:
+  name: piper-data-restore-test
+  namespace: piper
+spec:
+  trigger:
+    manual: restore-test-1
+  restic:
+    repository: piper-restic
+    destinationPVC: piper-data-restore-test
+    copyMethod: Direct
+    cacheStorageClassName: local-path
+    moverSecurityContext:
+      runAsUser: 0
+      runAsGroup: 0
+    moverVolumes:
+      - mountPath: backup
+        volumeSource:
+          nfs:
+            server: 192.168.68.101
+            path: /volume1/K8s-homelab/restic
