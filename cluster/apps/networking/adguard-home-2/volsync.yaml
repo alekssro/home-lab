@@ -7,7 +7,7 @@ metadata:
   name: adguard-home-2
   namespace: networking
 spec:
-  sourcePVC: adguard-home-2
+  sourcePVC: adguard-home-2-local
   trigger:
     schedule: "10 4 * * *"
   restic:

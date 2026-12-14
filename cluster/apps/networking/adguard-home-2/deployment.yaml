@@ -85,7 +85,7 @@ spec:
                 path: AdGuardHome.yaml
         - name: adguard-home-config
           persistentVolumeClaim:
-            claimName: adguard-home-2
+            claimName: adguard-home-2-local
         - name: adguard-home-logs
           persistentVolumeClaim:
-            claimName: adguard-home-2-logs
+            claimName: adguard-home-2-logs-local

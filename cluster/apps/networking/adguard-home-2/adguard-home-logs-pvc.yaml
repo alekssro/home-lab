@@ -12,3 +12,17 @@ spec:
   resources:
     requests:
       storage: 2Gi
+---
+# Nuevo volumen local-path (arranca vacío: work dir con historial de consultas/estadísticas, sin backup).
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: adguard-home-2-logs-local
+  namespace: networking
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: local-path
+  resources:
+    requests:
+      storage: 2Gi
