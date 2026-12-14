@@ -23,7 +23,7 @@ spec:
         fsGroup: 10000
       initContainers:
         - name: init-dashboard-auth
-          image: nousresearch/hermes-agent:v1.0.2
+          image: nousresearch/hermes-agent:v1.0.4
           imagePullPolicy: IfNotPresent
           workingDir: /opt/hermes
           envFrom:
@@ -81,7 +81,7 @@ spec:
               mountPath: /opt/data
       containers:
         - name: hermes
-          image: nousresearch/hermes-agent:v1.0.2
+          image: nousresearch/hermes-agent:v1.0.4
           imagePullPolicy: IfNotPresent
           args: ["gateway", "run"]
           ports:
