@@ -1,0 +1,97 @@
+---
+# Identidad de solo lectura para el agente Argos (diagnóstico / estudio del clúster).
+# Sustituye al uso del kubeconfig system:admin. NO concede acceso a Secrets,
+# ni a pods/exec, ni ningún verbo de escritura (create/update/patch/delete).
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: argos
+  namespace: hermes
+  labels:
+    app.kubernetes.io/name: argos
+    app.kubernetes.io/component: readonly-observer
+---
+# Token de larga duración para construir un kubeconfig externo.
+# El controlador de tokens rellena el campo `token`; no hay credencial en git.
+apiVersion: v1
+kind: Secret
+metadata:
+  name: argos-token
+  namespace: hermes
+  annotations:
+    kubernetes.io/service-account.name: argos
+type: kubernetes.io/service-account-token
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: argos-readonly
+  labels:
+    app.kubernetes.io/name: argos
+rules:
+  # Core: workloads, red, almacenamiento (sin secrets)
+  - apiGroups: [""]
+    resources:
+      - nodes
+      - namespaces
+      - pods
+      - pods/log
+      - services
+      - endpoints
+      - events
+      - configmaps
+      - persistentvolumes
+      - persistentvolumeclaims
+      - serviceaccounts
+      - resourcequotas
+      - limitranges
+      - replicationcontrollers
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["apps", "batch", "autoscaling", "policy", "discovery.k8s.io", "events.k8s.io", "coordination.k8s.io", "node.k8s.io", "scheduling.k8s.io"]
+    resources: ["*"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["networking.k8s.io", "storage.k8s.io", "rbac.authorization.k8s.io", "apiextensions.k8s.io", "admissionregistration.k8s.io"]
+    resources: ["*"]
+    verbs: ["get", "list", "watch"]
+  # kubectl top
+  - apiGroups: ["metrics.k8s.io"]
+    resources: ["nodes", "pods"]
+    verbs: ["get", "list", "watch"]
+  # CRDs de los controladores bajo estudio (almacenamiento, red, GitOps, TLS, monitorización)
+  - apiGroups:
+      - longhorn.io
+      - metallb.io
+      - traefik.io
+      - traefik.containo.us
+      - gateway.networking.k8s.io
+      - crd.projectcalico.org
+      - operator.tigera.io
+      - cert-manager.io
+      - acme.cert-manager.io
+      - externaldns.k8s.io
+      - source.toolkit.fluxcd.io
+      - kustomize.toolkit.fluxcd.io
+      - helm.toolkit.fluxcd.io
+      - notification.toolkit.fluxcd.io
+      - image.toolkit.fluxcd.io
+      - monitoring.coreos.com
+      - helm.cattle.io
+      - upgrade.cattle.io
+      - autoscaling.k8s.io
+    resources: ["*"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: argos-readonly
+  labels:
+    app.kubernetes.io/name: argos
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: argos-readonly
+subjects:
+  - kind: ServiceAccount
+    name: argos
+    namespace: hermes
