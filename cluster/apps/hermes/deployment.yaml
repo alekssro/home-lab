@@ -119,9 +119,9 @@ spec:
           resources:
             requests:
               cpu: "250m"
-              memory: "1Gi"
+              memory: "2.5Gi"
             limits:
-              memory: "2Gi"
+              memory: "2.5Gi"
           volumeMounts:
             - name: data
               mountPath: /opt/data
