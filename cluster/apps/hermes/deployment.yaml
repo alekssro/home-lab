@@ -62,6 +62,19 @@ spec:
 
               with open(cfg_path, "w") as f:
                   yaml.dump(cfg, f)
+
+              profiles_dir = "/opt/data/profiles"
+              if os.path.isdir(profiles_dir):
+                  for profile in os.listdir(profiles_dir):
+                      profile_cfg_path = os.path.join(profiles_dir, profile, "config.yaml")
+                      if not os.path.isfile(profile_cfg_path):
+                          continue
+                      with open(profile_cfg_path) as f:
+                          profile_cfg = yaml.load(f) or {}
+                      profile_database = profile_cfg.setdefault("database", {})
+                      profile_database["journal_mode"] = "delete"
+                      with open(profile_cfg_path, "w") as f:
+                          yaml.dump(profile_cfg, f)
               EOF
           volumeMounts:
             - name: data
