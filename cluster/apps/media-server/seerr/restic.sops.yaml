@@ -1,0 +1,24 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: seerr-restic
+    namespace: media-server
+type: Opaque
+stringData:
+    RESTIC_REPOSITORY: ENC[AES256_GCM,data:FvBET95uZHQi3H/kwQutXX0=,iv:9NWuyYDSg86pbOL8OSja+8Ui4qGjvpdpDwvxs0zyteU=,tag:SrIFE7Fy1m/SrwhNtOGwkw==,type:str]
+    RESTIC_PASSWORD: ENC[AES256_GCM,data:PXgl2l6lDIBb3phRe1YUK0mx,iv:3EbtvLI561onsRGbaK450KVfrlvMT4Q6Qcn0BjYLqmE=,tag:2sNfGEn+vceulHhao6bP/g==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSB3YndpMTNnNkcvUkZmVi95
+            ZXhrTU45OEZyOGxlSy9mRUJmU3M2dXhlMDBBCkk1d0tVckJqTFliY1k1TElXQUds
+            Z1ZheU1BUk1nQStPMU4rZllYTFNqR2sKLS0tIFY1anpYZ3R2VDdsY0x3aHkydU53
+            YnVHRDFtd3paRFI3elVtYTc0cGpBcGMK03L6jTGT6MJRlJBkc4QDZr3DaXhLtzOy
+            kytGIT60jnD2cGEuJnyLKzWdlY2J8+3BSkDJJiQgg4a8uCblILMZGA==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1lmvps8d0k8y4dx5wke4r2nqrhr4gvhu2wtpmlm8dsvtyj36kk5rsd7eefp
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-14T22:33:33Z"
+    mac: ENC[AES256_GCM,data:BTgZeRTt+6gB0e3H9SuC+KqjyzjrDgmVZu/l978DAwt0IhZYV7/Qv5z/5wjOASyDH3GT9csDiHvMHP9jUjeeBBXYq0mGNDEf4Z+a1lHUej7ZI3jQ52K5KRg+Z+QTVxC3XdnEEKYyadoRy5lRQ8kR8mekC/WEXrOfGhiQebk5D+E=,iv:uUcOCn+wBFeBeZsUxAwHUZ5Jj1OLlLREsTDMg4NMQuw=,tag:AP6lQ1+qxuV4EV9L59R49g==,type:str]
+    version: 3.13.3
