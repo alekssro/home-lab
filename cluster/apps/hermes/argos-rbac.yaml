@@ -78,6 +78,7 @@ rules:
       - helm.cattle.io
       - upgrade.cattle.io
       - autoscaling.k8s.io
+      - volsync.backube
     resources: ["*"]
     verbs: ["get", "list", "watch"]
 ---

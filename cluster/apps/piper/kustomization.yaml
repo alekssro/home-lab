@@ -8,5 +8,4 @@ resources:
   - service.yaml
   - pvc.yaml
   - secret.sops.yaml
-  # PASO 2 (PR aparte, cuando el HelmRelease volsync esté Ready y exista el CRD ReplicationSource):
-  # - volsync.yaml
+  - volsync.yaml
