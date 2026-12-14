@@ -47,7 +47,7 @@ spec:
       volumes:
         - name: aurral-config
           persistentVolumeClaim:
-            claimName: aurral-config-pvc
+            claimName: aurral-config-pvc-local
         - name: media-data
           persistentVolumeClaim:
             claimName: media-data-pvc

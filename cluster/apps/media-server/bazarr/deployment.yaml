@@ -9,6 +9,8 @@ metadata:
     app: bazarr
 spec:
   replicas: 1
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app: bazarr
@@ -17,6 +19,8 @@ spec:
       labels:
         app: bazarr
     spec:
+      nodeSelector:
+        kubernetes.io/hostname: nuc7pjyhn-cripple
       containers:
         - name: bazarr
           image: lscr.io/linuxserver/bazarr:1.6.2
@@ -43,7 +47,7 @@ spec:
       volumes:
         - name: bazarr-config
           persistentVolumeClaim:
-            claimName: bazarr-config-pvc
+            claimName: bazarr-config-pvc-local
         - name: data
           persistentVolumeClaim:
             claimName: media-data-pvc

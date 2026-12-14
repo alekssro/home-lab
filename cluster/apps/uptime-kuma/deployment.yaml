@@ -16,6 +16,8 @@ spec:
       labels:
         app: uptime-kuma
     spec:
+      nodeSelector:
+        kubernetes.io/hostname: nuc7pjyhn-cripple
       containers:
         - name: uptime-kuma
           image: louislam/uptime-kuma:2.5.13
@@ -48,4 +50,4 @@ spec:
       volumes:
         - name: kuma-data
           persistentVolumeClaim:
-            claimName: uptime-kuma-pvc
+            claimName: uptime-kuma-pvc-local
