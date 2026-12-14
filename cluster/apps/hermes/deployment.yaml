@@ -113,21 +113,13 @@ spec:
             - name: data
               mountPath: /opt/data
         - name: wyoming-shim
-          image: python:3.13-slim
-          command:
-            - sh
-            - -c
-            - |
-              apt-get update && apt-get install -y --no-install-recommends ffmpeg && rm -rf /var/lib/apt/lists/* &&
-              pip install --no-cache-dir fastapi uvicorn python-multipart wyoming &&
-              uvicorn server:app --host 0.0.0.0 --port 8000 --app-dir /app
+          image: ghcr.io/alekssro/home-lab/wyoming-shim:v1.0.0
+          imagePullPolicy: IfNotPresent
           ports:
             - name: stt-http
               containerPort: 8000
               protocol: TCP
           env:
-            - name: DEBIAN_FRONTEND
-              value: noninteractive
             - name: WYOMING_WHISPER_URI
               valueFrom:
                 configMapKeyRef:

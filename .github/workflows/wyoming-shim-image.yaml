@@ -1,0 +1,81 @@
+---
+name: Build Wyoming shim image
+
+on:  # yamllint disable-line rule:truthy
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/wyoming-shim-image.yaml"
+      - "cluster/apps/hermes/wyoming-shim/**"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/wyoming-shim-image.yaml"
+      - "cluster/apps/hermes/wyoming-shim/**"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+      - name: Build image
+        uses: docker/build-push-action@v6
+        with:
+          context: cluster/apps/hermes/wyoming-shim
+          push: false
+
+  publish:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+      - name: Read image version
+        id: version
+        run: |
+          version="$(
+            sed -n 's/^ARG IMAGE_VERSION=//p' \
+              cluster/apps/hermes/wyoming-shim/Dockerfile
+          )"
+          if [ -z "$version" ]; then
+            echo "Dockerfile must define ARG IMAGE_VERSION" >&2
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Extract image metadata
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/alekssro/home-lab/wyoming-shim
+          tags: |
+            type=raw,value=${{ steps.version.outputs.version }}
+            type=sha,prefix=sha-
+      - name: Build and push image
+        uses: docker/build-push-action@v6
+        with:
+          context: cluster/apps/hermes/wyoming-shim
+          push: true
+          build-args: |
+            IMAGE_VERSION=${{ steps.version.outputs.version }}
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
