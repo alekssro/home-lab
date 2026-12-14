@@ -7,5 +7,5 @@ resources:
   - deployment.yaml
   - ingress.yaml
   # volsync-gate:adguard-home-2-backup -> descomentar al añadir el Secret cifrado
-  # - restic.sops.yaml
-  # - volsync.yaml
+  - restic.sops.yaml
+  - volsync.yaml
