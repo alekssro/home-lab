@@ -308,6 +308,126 @@ spec:
                   summary: 'Node {{ "{{" }} $labels.instance {{ "}}" }} root filesystem ({{ "{{" }} $labels.device {{ "}}" }}) is above 85% full'
                 labels:
                   severity: 'warning'
+              - uid: 'volsync-backup-out-of-sync'
+                title: 'VolSync Backup Out Of Sync'
+                condition: 'C'
+                data:
+                  - refId: 'A'
+                    relativeTimeRange:
+                      from: 300
+                      to: 0
+                    datasourceUid: 'prometheus'
+                    model:
+                      expr: 'max by (obj_namespace, obj_name) (volsync_volume_out_of_sync{role="source"})'
+                      intervalMs: 15000
+                      maxDataPoints: 43200
+                      refId: 'A'
+                  - refId: 'B'
+                    relativeTimeRange:
+                      from: 300
+                      to: 0
+                    datasourceUid: '__expr__'
+                    model:
+                      expression: 'A'
+                      reducer: 'last'
+                      type: 'reduce'
+                      refId: 'B'
+                  - refId: 'C'
+                    relativeTimeRange:
+                      from: 300
+                      to: 0
+                    datasourceUid: '__expr__'
+                    model:
+                      expression: '$B > 0'
+                      type: 'math'
+                      refId: 'C'
+                noDataState: OK
+                execErrState: Error
+                for: '30m'
+                annotations:
+                  summary: 'Backup {{ "{{" }} $labels.obj_namespace {{ "}}" }}/{{ "{{" }} $labels.obj_name {{ "}}" }} is out of sync (failed or did not finish before the next run)'
+                labels:
+                  severity: 'critical'
+              - uid: 'volsync-backup-missed-interval'
+                title: 'VolSync Backup Missed Interval'
+                condition: 'C'
+                data:
+                  - refId: 'A'
+                    relativeTimeRange:
+                      from: 300
+                      to: 0
+                    datasourceUid: 'prometheus'
+                    model:
+                      expr: 'increase(volsync_missed_intervals_total{role="source"}[1d])'
+                      intervalMs: 15000
+                      maxDataPoints: 43200
+                      refId: 'A'
+                  - refId: 'B'
+                    relativeTimeRange:
+                      from: 300
+                      to: 0
+                    datasourceUid: '__expr__'
+                    model:
+                      expression: 'A'
+                      reducer: 'last'
+                      type: 'reduce'
+                      refId: 'B'
+                  - refId: 'C'
+                    relativeTimeRange:
+                      from: 300
+                      to: 0
+                    datasourceUid: '__expr__'
+                    model:
+                      expression: '$B > 0'
+                      type: 'math'
+                      refId: 'C'
+                noDataState: OK
+                execErrState: Error
+                for: '5m'
+                annotations:
+                  summary: 'Backup {{ "{{" }} $labels.obj_namespace {{ "}}" }}/{{ "{{" }} $labels.obj_name {{ "}}" }} missed a scheduled interval in the last 24h'
+                labels:
+                  severity: 'warning'
+              - uid: 'volsync-metrics-missing'
+                title: 'VolSync Metrics Missing'
+                condition: 'C'
+                data:
+                  - refId: 'A'
+                    relativeTimeRange:
+                      from: 300
+                      to: 0
+                    datasourceUid: 'prometheus'
+                    model:
+                      expr: 'absent_over_time(volsync_volume_out_of_sync{role="source"}[15m]) or on() vector(0)'
+                      intervalMs: 15000
+                      maxDataPoints: 43200
+                      refId: 'A'
+                  - refId: 'B'
+                    relativeTimeRange:
+                      from: 300
+                      to: 0
+                    datasourceUid: '__expr__'
+                    model:
+                      expression: 'A'
+                      reducer: 'last'
+                      type: 'reduce'
+                      refId: 'B'
+                  - refId: 'C'
+                    relativeTimeRange:
+                      from: 300
+                      to: 0
+                    datasourceUid: '__expr__'
+                    model:
+                      expression: '$B > 0'
+                      type: 'math'
+                      refId: 'C'
+                noDataState: OK
+                execErrState: Error
+                for: '5m'
+                annotations:
+                  summary: 'No VolSync backup metrics for 15m: operator down or no ReplicationSource with a schedule (backups are NOT being monitored)'
+                labels:
+                  severity: 'critical'
       contactpoints.yaml:
         apiVersion: 1
         contactPoints:
