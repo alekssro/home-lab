@@ -6,15 +6,12 @@ on:  # yamllint disable-line rule:truthy
     branches:
       - main
     paths:
-      - ".github/workflows/wyoming-shim-image.yaml"
-      - "cluster/apps/hermes/wyoming-shim/**"
+      - "cluster/apps/hermes/wyoming-shim/Dockerfile"
   pull_request:
     branches:
       - main
     paths:
-      - ".github/workflows/wyoming-shim-image.yaml"
-      - "cluster/apps/hermes/wyoming-shim/**"
-  workflow_dispatch:
+      - "cluster/apps/hermes/wyoming-shim/Dockerfile"
 
 permissions:
   contents: read
@@ -35,10 +32,7 @@ jobs:
           push: false
 
   publish:
-    if: >-
-      github.event_name == 'push' ||
-      (github.event_name == 'workflow_dispatch' &&
-      github.ref == 'refs/heads/main')
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -48,6 +42,18 @@ jobs:
         uses: actions/checkout@v7
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
+      - name: Read image version
+        id: version
+        run: |
+          version="$(
+            sed -n 's/^ARG IMAGE_VERSION=//p' \
+              cluster/apps/hermes/wyoming-shim/Dockerfile
+          )"
+          if [ -z "$version" ]; then
+            echo "Dockerfile must define ARG IMAGE_VERSION" >&2
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
       - name: Log in to GitHub Container Registry
         uses: docker/login-action@v3
         with:
@@ -60,12 +66,14 @@ jobs:
         with:
           images: ghcr.io/alekssro/home-lab/wyoming-shim
           tags: |
-            type=raw,value=latest
+            type=raw,value=${{ steps.version.outputs.version }}
             type=sha,prefix=sha-
       - name: Build and push image
         uses: docker/build-push-action@v6
         with:
           context: cluster/apps/hermes/wyoming-shim
           push: true
+          build-args: |
+            IMAGE_VERSION=${{ steps.version.outputs.version }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}

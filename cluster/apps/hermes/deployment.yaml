@@ -113,8 +113,8 @@ spec:
             - name: data
               mountPath: /opt/data
         - name: wyoming-shim
-          image: ghcr.io/alekssro/home-lab/wyoming-shim:latest
-          imagePullPolicy: Always
+          image: ghcr.io/alekssro/home-lab/wyoming-shim:v1.0.0
+          imagePullPolicy: IfNotPresent
           ports:
             - name: stt-http
               containerPort: 8000
