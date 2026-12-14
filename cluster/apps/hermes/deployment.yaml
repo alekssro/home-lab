@@ -57,6 +57,9 @@ spec:
               webapp["port"] = 9120
               webapp["public_url"] = "https://hermes.${SECRET_DOMAIN}"
 
+              database = cfg.setdefault("database", {})
+              database["journal_mode"] = "delete"
+
               with open(cfg_path, "w") as f:
                   yaml.dump(cfg, f)
               EOF
@@ -149,7 +152,7 @@ spec:
       volumes:
         - name: data
           persistentVolumeClaim:
-            claimName: hermes-data
+            claimName: hermes-data-nfs
         - name: stt-shim-code
           configMap:
             name: hermes-config
