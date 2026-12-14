@@ -22,7 +22,7 @@ spec:
     spec:
       containers:
         - name: aurral
-          image: ghcr.io/lklynet/aurral:latest
+          image: ghcr.io/lklynet/aurral:3.4
           imagePullPolicy: IfNotPresent
           envFrom:
             - configMapRef:
