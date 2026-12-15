@@ -25,10 +25,10 @@ spec:
   values:
     resources:
       requests:
-        cpu: 50m
-        memory: 192Mi
+        cpu: 10m
+        memory: 288Mi
       limits:
-        memory: 256Mi
+        memory: 288Mi
     configuration:
       logging:
         minimumLevel: Debug

@@ -21,44 +21,44 @@ spec:
         csiProvisioner:
           requests:
             cpu: 10m
-            memory: 24Mi
+            memory: 48Mi
           limits:
-            memory: 128Mi
+            memory: 48Mi
         csiResizer:
           requests:
             cpu: 10m
-            memory: 24Mi
+            memory: 32Mi
           limits:
-            memory: 128Mi
+            memory: 32Mi
         livenessProbe:
           requests:
             cpu: 10m
-            memory: 16Mi
+            memory: 24Mi
           limits:
-            memory: 64Mi
+            memory: 24Mi
         nfs:
           requests:
             cpu: 10m
-            memory: 24Mi
+            memory: 32Mi
           limits:
-            memory: 128Mi
+            memory: 32Mi
     node:
       resources:
         livenessProbe:
           requests:
             cpu: 10m
-            memory: 16Mi
+            memory: 24Mi
           limits:
-            memory: 64Mi
+            memory: 24Mi
         nodeDriverRegistrar:
           requests:
             cpu: 10m
-            memory: 16Mi
+            memory: 32Mi
           limits:
-            memory: 64Mi
+            memory: 32Mi
         nfs:
           requests:
             cpu: 10m
-            memory: 24Mi
+            memory: 32Mi
           limits:
-            memory: 128Mi
+            memory: 32Mi
