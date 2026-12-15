@@ -9,5 +9,3 @@ resources:
   # volsync-gate:mqtt-backup -> descomentar al añadir el Secret cifrado
   - restic.sops.yaml
   - volsync-mqtt.yaml
-  # migración paso 2/3 (quitar en el paso 3/3)
-  - migration-job.yaml

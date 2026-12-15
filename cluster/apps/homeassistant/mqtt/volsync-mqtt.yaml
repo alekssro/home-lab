@@ -7,7 +7,7 @@ metadata:
   name: mqtt
   namespace: homeassistant
 spec:
-  sourcePVC: home-assistant-mqtt-pvc
+  sourcePVC: home-assistant-mqtt-pvc-local
   trigger:
     schedule: "40 4 * * *"
   restic:
