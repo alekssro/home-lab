@@ -38,12 +38,14 @@ patches:
           spec:
             containers:
               - name: manager
+                # Excepción a request=limit: al arrancar descarga a la vez el índice de todos los
+                # HelmRepository y supera 256Mi (OOMKilled en bucle). Mantener el límite de upstream.
                 resources:
                   requests:
                     cpu: 50m
                     memory: 256Mi
                   limits:
-                    memory: 256Mi
+                    memory: 896Mi
   - patch: |
       apiVersion: apps/v1
       kind: Deployment
