@@ -13,3 +13,19 @@ spec:
   resources:
     requests:
       storage: 100Mi
+---
+# Destino de la migración a local-path. Queda Pending (WaitForFirstConsumer) hasta que el Job de copia (paso 2/3) lo use.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: home-assistant-matter-pvc-local
+  namespace: homeassistant
+  labels:
+    app: homeassistant-matter
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: local-path
+  resources:
+    requests:
+      storage: 100Mi
