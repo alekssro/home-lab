@@ -522,7 +522,7 @@
     {
       "id": 10,
       "type": "row",
-      "title": "Backups (VolSync/Restic -> NAS)",
+      "title": "Volúmenes: progreso real (kube-state-metrics)",
       "collapsed": false,
       "gridPos": {
         "h": 1,
@@ -534,6 +534,544 @@
     },
     {
       "id": 11,
+      "type": "stat",
+      "title": "PVC en Longhorn",
+      "description": "Objetivo: 0. Incluye longhorn, longhorn-large y longhorn-static.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 0,
+        "y": 14
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "count(kube_persistentvolumeclaim_info{storageclass=~\"longhorn.*\"}) or vector(0)",
+          "legendFormat": "",
+          "refId": "A",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 1
+              }
+            ]
+          },
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "area",
+        "textMode": "value"
+      }
+    },
+    {
+      "id": 12,
+      "type": "stat",
+      "title": "PVC en local-path",
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 4,
+        "y": 14
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "count(kube_persistentvolumeclaim_info{storageclass=\"local-path\"}) or vector(0)",
+          "legendFormat": "",
+          "refId": "A",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "area",
+        "textMode": "value"
+      }
+    },
+    {
+      "id": 13,
+      "type": "stat",
+      "title": "PVC en nfs-csi",
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 8,
+        "y": 14
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "count(kube_persistentvolumeclaim_info{storageclass=\"nfs-csi\"}) or vector(0)",
+          "legendFormat": "",
+          "refId": "A",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "area",
+        "textMode": "value"
+      }
+    },
+    {
+      "id": 14,
+      "type": "stat",
+      "title": "GiB pedidos en Longhorn",
+      "description": "Capacidad solicitada (no uso real) de los PVC que siguen en Longhorn.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 12,
+        "y": 14
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum(kube_persistentvolumeclaim_resource_requests_storage_bytes * on(namespace, persistentvolumeclaim) group_left() kube_persistentvolumeclaim_info{storageclass=~\"longhorn.*\"}) or vector(0)",
+          "legendFormat": "",
+          "refId": "A",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bytes",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "area",
+        "textMode": "value"
+      }
+    },
+    {
+      "id": 15,
+      "type": "stat",
+      "title": "Pods Pending",
+      "description": "Con local-path, un Pending prolongado puede ser un conflicto de afinidad de volumen (nodo caído).",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 16,
+        "y": 14
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum(kube_pod_status_phase{phase=\"Pending\"}) or vector(0)",
+          "legendFormat": "",
+          "refId": "A",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 1
+              }
+            ]
+          },
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "area",
+        "textMode": "value"
+      }
+    },
+    {
+      "id": 16,
+      "type": "stat",
+      "title": "PV Released (huérfanos)",
+      "description": "PV con política Retain sin PVC: candidatos a limpieza.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 20,
+        "y": 14
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "count(kube_persistentvolume_status_phase{phase=\"Released\"} == 1) or vector(0)",
+          "legendFormat": "",
+          "refId": "A",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 1
+              }
+            ]
+          },
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "area",
+        "textMode": "value"
+      }
+    },
+    {
+      "id": 17,
+      "type": "timeseries",
+      "title": "PVC por StorageClass",
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 10,
+        "x": 0,
+        "y": 18
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "count by (storageclass) (kube_persistentvolumeclaim_info)",
+          "legendFormat": "{{storageclass}}",
+          "refId": "A",
+          "instant": false,
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": {
+            "lineWidth": 1,
+            "fillOpacity": 25,
+            "showPoints": "never",
+            "stacking": {
+              "mode": "normal",
+              "group": "A"
+            }
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 18,
+      "type": "table",
+      "title": "PVC que siguen en Longhorn",
+      "description": "Pendientes de migrar (o de limpiar).",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 14,
+        "x": 10,
+        "y": 18
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "kube_persistentvolumeclaim_info{storageclass=~\"longhorn.*\"}",
+          "legendFormat": "",
+          "refId": "A",
+          "instant": true,
+          "range": false,
+          "format": "table"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum by (namespace, persistentvolumeclaim) (kube_persistentvolumeclaim_resource_requests_storage_bytes * on(namespace, persistentvolumeclaim) group_left() kube_persistentvolumeclaim_info{storageclass=~\"longhorn.*\"})",
+          "legendFormat": "",
+          "refId": "B",
+          "instant": true,
+          "range": false,
+          "format": "table"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true,
+              "Value #A": true,
+              "__name__": true,
+              "instance": true,
+              "job": true,
+              "volumemode": true,
+              "kubernetes_pod_name": true,
+              "pod": true,
+              "uid": true
+            },
+            "renameByName": {
+              "namespace": "Namespace",
+              "persistentvolumeclaim": "PVC",
+              "storageclass": "StorageClass",
+              "volumename": "Volumen",
+              "Value #B": "Tamaño"
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Tamaño"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "sortBy": [
+          {
+            "displayName": "Namespace",
+            "desc": false
+          }
+        ]
+      }
+    },
+    {
+      "id": 19,
+      "type": "row",
+      "title": "Backups (VolSync/Restic -> NAS)",
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 27
+      },
+      "panels": []
+    },
+    {
+      "id": 20,
       "type": "table",
       "title": "Estado por app",
       "description": "0 = en sync. 1 = el último backup falló o no terminó a tiempo.",
@@ -545,7 +1083,7 @@
         "h": 10,
         "w": 14,
         "x": 0,
-        "y": 14
+        "y": 28
       },
       "targets": [
         {
@@ -682,7 +1220,7 @@
       }
     },
     {
-      "id": 12,
+      "id": 21,
       "type": "timeseries",
       "title": "Duración del backup (mediana)",
       "description": "",
@@ -694,7 +1232,7 @@
         "h": 10,
         "w": 10,
         "x": 14,
-        "y": 14
+        "y": 28
       },
       "targets": [
         {
@@ -738,7 +1276,7 @@
       }
     },
     {
-      "id": 13,
+      "id": 22,
       "type": "row",
       "title": "Balance por nodo (memoria y CPU de contenedores)",
       "collapsed": false,
@@ -746,12 +1284,12 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 24
+        "y": 38
       },
       "panels": []
     },
     {
-      "id": 14,
+      "id": 23,
       "type": "bargauge",
       "title": "Memoria por nodo (%)",
       "description": "Working set de contenedores / RAM del nodo (mismo cálculo que la alerta node-memory-high, umbral 88%).",
@@ -763,7 +1301,7 @@
         "h": 8,
         "w": 8,
         "x": 0,
-        "y": 25
+        "y": 39
       },
       "targets": [
         {
@@ -816,7 +1354,7 @@
       }
     },
     {
-      "id": 15,
+      "id": 24,
       "type": "bargauge",
       "title": "CPU por nodo (%)",
       "description": "Cripple solo tiene 2 cores.",
@@ -828,7 +1366,7 @@
         "h": 8,
         "w": 8,
         "x": 8,
-        "y": 25
+        "y": 39
       },
       "targets": [
         {
@@ -881,7 +1419,7 @@
       }
     },
     {
-      "id": 16,
+      "id": 25,
       "type": "bargauge",
       "title": "Top 10 pods por RAM",
       "description": "",
@@ -893,7 +1431,7 @@
         "h": 8,
         "w": 8,
         "x": 16,
-        "y": 25
+        "y": 39
       },
       "targets": [
         {
@@ -938,7 +1476,7 @@
       }
     },
     {
-      "id": 17,
+      "id": 26,
       "type": "timeseries",
       "title": "Memoria por nodo (%) en el tiempo",
       "description": "",
@@ -950,7 +1488,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 33
+        "y": 47
       },
       "targets": [
         {
@@ -996,7 +1534,7 @@
       }
     },
     {
-      "id": 18,
+      "id": 27,
       "type": "timeseries",
       "title": "CPU por nodo (%) en el tiempo",
       "description": "",
@@ -1008,7 +1546,7 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 33
+        "y": 47
       },
       "targets": [
         {
@@ -1053,31 +1591,31 @@
       }
     },
     {
-      "id": 19,
+      "id": 28,
       "type": "row",
-      "title": "Progreso de la migración (manual: actualizar en git)",
+      "title": "Plan de migración (manual: actualizar en git)",
       "collapsed": false,
       "gridPos": {
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 41
+        "y": 55
       },
       "panels": []
     },
     {
-      "id": 20,
+      "id": 29,
       "type": "text",
       "title": "Estado",
       "gridPos": {
         "h": 11,
         "w": 24,
         "x": 0,
-        "y": 42
+        "y": 56
       },
       "options": {
         "mode": "markdown",
-        "content": "**Sin `kube-state-metrics` no hay forma de contar PVC por StorageClass desde Prometheus: este panel es manual.**\n\n| Estado | Apps |\n|---|---|\n| ✅ En `local-path` con backup | piper, grafana, uptime-kuma, bazarr, seerr, aurral, adguard-home-2 |\n| ✅ En `local-path` sin backup | prometheus (sin histórico) |\n| 🔄 PR/merge en curso | adguard-home (volúmenes vacíos), backups de la ola 3 |\n| ⏳ Pendiente (ola 3) | mqtt, matter, bitwarden, protonmail-bridge, gluetun (+qbittorrent, nzbget, prowlarr, sonarr, radarr), home-assistant, esphome, life-os-postgres |\n| 🗑️ Huérfanos Longhorn | open-webui-appdata (app a 0 réplicas), lidarr-config-pvc (no desplegado) |\n| 🏁 Final | Retirar Longhorn y borrar PVC antiguos (destructivo, tras confirmar backups) |\n\n_Última actualización: 2026-12-15. Fuente: `cluster/apps/monitoring/grafana/dashboards/migration.json`._"
+        "content": "**Los PVC por StorageClass son ahora automáticos (fila superior). Este panel resume el plan y se actualiza a mano.**\n\n| Estado | Apps |\n|---|---|\n| ✅ En `local-path` con backup | piper, grafana, uptime-kuma, bazarr, seerr, aurral, adguard-home-2 |\n| ✅ En `local-path` sin backup | prometheus (sin histórico) |\n| 🔄 PR/merge en curso | adguard-home (volúmenes vacíos), backups de la ola 3 |\n| ⏳ Pendiente (ola 3) | mqtt, matter, bitwarden, protonmail-bridge, gluetun (+qbittorrent, nzbget, prowlarr, sonarr, radarr), home-assistant, esphome, life-os-postgres |\n| 🗑️ Huérfanos Longhorn | open-webui-appdata (app a 0 réplicas), lidarr-config-pvc (no desplegado) |\n| 🏁 Final | Retirar Longhorn y borrar PVC antiguos (destructivo, tras confirmar backups) |\n\n_Última actualización: 2026-12-15. Fuente: `cluster/apps/monitoring/grafana/dashboards/migration.json`._"
       }
     }
   ]
