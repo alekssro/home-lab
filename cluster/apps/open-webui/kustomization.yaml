@@ -10,5 +10,3 @@ resources:
   - service-ollama.yaml
   - ingress.yaml
   - secret.sops.yaml
-  # migración (quitar al cambiar el claim)
-  - migration-job.yaml
