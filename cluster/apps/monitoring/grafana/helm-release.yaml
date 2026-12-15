@@ -505,7 +505,7 @@ spec:
             repeat_interval: 4h
     resources:
       requests:
-        cpu: 100m
-        memory: 256Mi
+        cpu: 50m
+        memory: 224Mi
       limits:
-        memory: 256Mi
+        memory: 224Mi

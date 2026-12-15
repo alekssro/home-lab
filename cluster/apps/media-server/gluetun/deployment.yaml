@@ -119,10 +119,10 @@ spec:
                 name: media-secret
           resources:
             requests:
-              cpu: "20m"
-              memory: "128Mi"
+              cpu: 10m
+              memory: 128Mi
             limits:
-              memory: "256Mi"
+              memory: 128Mi
           volumeMounts:
             - name: gluetun-config
               mountPath: /gluetun
@@ -144,10 +144,10 @@ spec:
                 name: media-secret
           resources:
             requests:
-              cpu: "200m"
-              memory: "448Mi"
+              cpu: 150m
+              memory: 896Mi
             limits:
-              memory: "768Mi"
+              memory: 896Mi
           volumeMounts:
             - name: qbittorrent-config
               mountPath: /config
@@ -187,10 +187,10 @@ spec:
                     sed -i 's#^AppendCategoryDir=.*#AppendCategoryDir=no#' /config/nzbget.conf
           resources:
             requests:
-              cpu: "20m"
-              memory: "16Mi"
+              cpu: 10m
+              memory: 32Mi
             limits:
-              memory: "64Mi"
+              memory: 32Mi
           volumeMounts:
             - name: nzbget-config
               mountPath: /config
@@ -217,10 +217,10 @@ spec:
                 name: media-config
           resources:
             requests:
-              cpu: "20m"
-              memory: "224Mi"
+              cpu: 20m
+              memory: 288Mi
             limits:
-              memory: "320Mi"
+              memory: 288Mi
           volumeMounts:
             - name: prowlarr-config
               mountPath: /config
@@ -249,10 +249,10 @@ spec:
               containerPort: 8989
           resources:
             requests:
-              cpu: "20m"
-              memory: "256Mi"
+              cpu: 20m
+              memory: 288Mi
             limits:
-              memory: "384Mi"
+              memory: 288Mi
           volumeMounts:
             - name: sonarr-config
               mountPath: /config
@@ -271,10 +271,10 @@ spec:
               containerPort: 7878
           resources:
             requests:
-              cpu: "20m"
-              memory: "256Mi"
+              cpu: 10m
+              memory: 288Mi
             limits:
-              memory: "384Mi"
+              memory: 288Mi
           volumeMounts:
             - name: radarr-config
               mountPath: /config

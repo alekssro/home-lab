@@ -79,10 +79,10 @@ spec:
                 - NET_RAW
           resources:
             requests:
-              cpu: 50m
-              memory: 192Mi
+              cpu: 10m
+              memory: 288Mi
             limits:
-              memory: 256Mi
+              memory: 288Mi
           ports:
             - containerPort: 5580
               name: matter

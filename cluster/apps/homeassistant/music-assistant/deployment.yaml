@@ -34,10 +34,10 @@ spec:
                 - SYS_ADMIN
           resources:
             requests:
-              cpu: 20m
-              memory: 128Mi
+              cpu: 10m
+              memory: 112Mi
             limits:
-              memory: 192Mi
+              memory: 112Mi
           volumeMounts:
             - mountPath: "/data"
               name: music-assistant-pvc
@@ -55,10 +55,10 @@ spec:
                 - SYS_ADMIN
           resources:
             requests:
-              cpu: 200m
-              memory: 512Mi
+              cpu: 20m
+              memory: 288Mi
             limits:
-              memory: 1Gi
+              memory: 288Mi
           volumeMounts:
             - mountPath: "/data"
               name: music-assistant-pvc
