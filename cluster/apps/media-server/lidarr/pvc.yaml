@@ -10,3 +10,17 @@ spec:
   resources:
     requests:
       storage: 1Gi
+---
+# Destino local-path en nuc7pjyhn: único nodo permitido por la afinidad del pod gluetun, donde irá lidarr al reactivarlo.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: lidarr-config-pvc-local
+  namespace: media-server
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: local-path
+  resources:
+    requests:
+      storage: 1Gi

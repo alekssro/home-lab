@@ -11,3 +11,17 @@ spec:
   resources:
     requests:
       storage: 5Gi
+---
+# Destino local-path (rookie, donde se copia). La app está a 0 réplicas.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: open-webui-appdata-local
+  namespace: open-webui
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: local-path
+  resources:
+    requests:
+      storage: 5Gi
