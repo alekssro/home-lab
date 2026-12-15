@@ -599,7 +599,7 @@
     {
       "id": 12,
       "type": "stat",
-      "title": "PVC en local-path",
+      "title": "PVC en local-path (sin cachés VolSync)",
       "description": "",
       "datasource": {
         "type": "prometheus",
@@ -617,7 +617,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "count(kube_persistentvolumeclaim_info{storageclass=\"local-path\"}) or vector(0)",
+          "expr": "count(kube_persistentvolumeclaim_info{storageclass=\"local-path\",persistentvolumeclaim!~\"volsync-.*-cache\"}) or vector(0)",
           "legendFormat": "",
           "refId": "A",
           "instant": true,
@@ -907,7 +907,7 @@
     {
       "id": 17,
       "type": "timeseries",
-      "title": "PVC por StorageClass",
+      "title": "PVC por StorageClass (sin cachés VolSync)",
       "description": "",
       "datasource": {
         "type": "prometheus",
@@ -925,7 +925,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "count by (storageclass) (kube_persistentvolumeclaim_info)",
+          "expr": "count by (storageclass) (kube_persistentvolumeclaim_info{persistentvolumeclaim!~\"volsync-.*-cache\"})",
           "legendFormat": "{{storageclass}}",
           "refId": "A",
           "instant": false,
@@ -1615,7 +1615,7 @@
       },
       "options": {
         "mode": "markdown",
-        "content": "**Los PVC por StorageClass son ahora automáticos (fila superior). Este panel resume el plan y se actualiza a mano.**\n\n| Estado | Apps |\n|---|---|\n| ✅ En `local-path` con backup | piper, grafana, uptime-kuma, bazarr, seerr, aurral, adguard-home-2 |\n| ✅ En `local-path` sin backup | prometheus (sin histórico) |\n| 🔄 PR/merge en curso | adguard-home (volúmenes vacíos), backups de la ola 3 |\n| ⏳ Pendiente (ola 3) | mqtt, matter, bitwarden, protonmail-bridge, gluetun (+qbittorrent, nzbget, prowlarr, sonarr, radarr), home-assistant, esphome, life-os-postgres |\n| 🗑️ Huérfanos Longhorn | open-webui-appdata (app a 0 réplicas), lidarr-config-pvc (no desplegado) |\n| 🏁 Final | Retirar Longhorn y borrar PVC antiguos (destructivo, tras confirmar backups) |\n\n_Última actualización: 2026-12-15. Fuente: `cluster/apps/monitoring/grafana/dashboards/migration.json`._"
+        "content": "**Los PVC por StorageClass son automáticos (fila superior). Este panel resume el plan y se actualiza a mano.**\n\n| Estado | Apps |\n|---|---|\n| ✅ En `local-path` con backup | piper, grafana, uptime-kuma, bazarr, seerr, aurral, adguard-home-2 |\n| ✅ En `local-path` sin backup | prometheus (sin histórico), adguard-home (volúmenes vacíos) |\n| 🔄 Cambio de volumen en curso (ola 3) | mqtt, matter |\n| ⏳ Pendiente (backups ya activos) | bitwarden, protonmail-bridge, gluetun (+qbittorrent, nzbget, prowlarr, sonarr, radarr), home-assistant |\n| ⏳ Pendiente (sin backup Restic) | esphome (caché regenerable), life-os-postgres (pg_dump) |\n| 🗑️ Huérfanos Longhorn | open-webui-appdata (app a 0 réplicas), lidarr-config-pvc (no desplegado) |\n| 🏁 Final | Retirar Longhorn y borrar PVC antiguos (destructivo, tras confirmar backups) |\n\n_Última actualización: 2026-12-15. Fuente: `cluster/apps/monitoring/grafana/dashboards/migration.json`._"
       }
     }
   ]

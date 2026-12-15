@@ -440,6 +440,46 @@ spec:
                   summary: "No VolSync backup metrics for 15m: operator down or no ReplicationSource with a schedule (backups are NOT being monitored)"
                 labels:
                   severity: "critical"
+              - uid: 'pod-pending-too-long'
+                title: 'Pod Pending Too Long'
+                condition: 'C'
+                data:
+                  - refId: 'A'
+                    relativeTimeRange:
+                      from: 600
+                      to: 0
+                    datasourceUid: 'prometheus'
+                    model:
+                      expr: 'sum by (namespace, pod) (kube_pod_status_phase{phase="Pending"})'
+                      intervalMs: 15000
+                      maxDataPoints: 43200
+                      refId: 'A'
+                  - refId: 'B'
+                    relativeTimeRange:
+                      from: 600
+                      to: 0
+                    datasourceUid: '__expr__'
+                    model:
+                      expression: 'A'
+                      reducer: 'last'
+                      type: 'reduce'
+                      refId: 'B'
+                  - refId: 'C'
+                    relativeTimeRange:
+                      from: 600
+                      to: 0
+                    datasourceUid: '__expr__'
+                    model:
+                      expression: '$B > 0'
+                      type: 'math'
+                      refId: 'C'
+                noDataState: OK
+                execErrState: Error
+                for: '10m'
+                annotations:
+                  summary: 'Pod {{ "{{" }} $labels.namespace {{ "}}" }}/{{ "{{" }} $labels.pod {{ "}}" }} lleva más de 10 min en Pending (con local-path puede ser un conflicto de afinidad de volumen tras caer un nodo)'
+                labels:
+                  severity: 'warning'
       contactpoints.yaml:
         apiVersion: 1
         contactPoints:
