@@ -1,12 +1,13 @@
+---
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: aurral-config-pvc
+  name: aurral-config-pvc-local
   namespace: media-server
 spec:
-  storageClassName: longhorn
   accessModes:
     - ReadWriteOnce
+  storageClassName: local-path
   resources:
     requests:
       storage: 1Gi

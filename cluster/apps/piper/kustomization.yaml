@@ -9,4 +9,3 @@ resources:
   - pvc.yaml
   - restic.sops.yaml
   - volsync.yaml
-  - migration-step1.yaml
