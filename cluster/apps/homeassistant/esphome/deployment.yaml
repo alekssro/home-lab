@@ -31,6 +31,8 @@ spec:
           volumeMounts:
             - mountPath: "/config"
               name: config
+          # Excepción a request=limit: al compilar firmware (PlatformIO) la memoria sube mucho por encima
+          # del uso en reposo (~150Mi). No bajar el límite sin medir una compilación.
           resources:
             requests:
               cpu: 50m

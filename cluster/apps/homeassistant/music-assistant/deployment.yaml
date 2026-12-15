@@ -34,10 +34,10 @@ spec:
                 - SYS_ADMIN
           resources:
             requests:
-              cpu: 20m
-              memory: 128Mi
+              cpu: 10m
+              memory: 112Mi
             limits:
-              memory: 192Mi
+              memory: 112Mi
           volumeMounts:
             - mountPath: "/data"
               name: music-assistant-pvc
@@ -53,9 +53,10 @@ spec:
                 - NET_ADMIN
                 - NET_RAW
                 - SYS_ADMIN
+          # Excepción a request=limit: en reposo ~220Mi, pero al indexar/transcodificar la biblioteca sube.
           resources:
             requests:
-              cpu: 200m
+              cpu: 100m
               memory: 512Mi
             limits:
               memory: 1Gi

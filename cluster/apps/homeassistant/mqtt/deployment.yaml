@@ -38,10 +38,10 @@ spec:
               name: mqtt-websocket
           resources:
             requests:
-              cpu: 20m
+              cpu: 10m
               memory: 16Mi
             limits:
-              memory: 64Mi
+              memory: 16Mi
           volumeMounts:
             - mountPath: "/mosquitto"
               name: home-assistant-mqtt-pvc
