@@ -23,7 +23,7 @@ spec:
         kubernetes.io/hostname: nuc7pjyhn-cripple
       containers:
         - name: bazarr
-          image: lscr.io/linuxserver/bazarr:1.6.2
+          image: lscr.io/linuxserver/bazarr:1.6.3
           imagePullPolicy: IfNotPresent
           envFrom:
             - configMapRef:
