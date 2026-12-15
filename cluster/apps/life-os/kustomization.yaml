@@ -13,3 +13,5 @@ resources:
   - postgres-dump-job.yaml
   # migración paso 2/4 (el PVC se mantiene; el Job de volcado se retira en el paso 4/4)
   - postgres-pvc-local.yaml
+  # migración paso 3/4 (quitar en el paso 4/4)
+  - postgres-migration-job.yaml
