@@ -7,7 +7,12 @@ metadata:
 spec:
   errors:
     status:
-      - "400-599"
+      - "403"
+      - "404"
+      - "500"
+      - "502"
+      - "503"
+      - "504"
     query: /{status}.html
     service:
       name: error-pages
