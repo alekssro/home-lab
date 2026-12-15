@@ -1,0 +1,41 @@
+---
+# Backup diario de adguard-home-logs-local (Restic -> NAS por NFS). Requiere el Secret `adguard-home-logs-restic`
+# (RESTIC_REPOSITORY=/mnt/backup/adguard-home-logs, RESTIC_PASSWORD).
+# Logs de consultas DNS: retención corta (3 diarios, 2 semanales).
+apiVersion: volsync.backube/v1alpha1
+kind: ReplicationSource
+metadata:
+  name: adguard-home-logs
+  namespace: networking
+spec:
+  sourcePVC: adguard-home-logs-local
+  trigger:
+    schedule: "20 6 * * *"
+  restic:
+    repository: adguard-home-logs-restic
+    copyMethod: Direct # sin snapshots CSI; copia en caliente (crash-consistent)
+    pruneIntervalDays: 14
+    retain:
+      daily: 3
+      weekly: 2
+    cacheCapacity: 1Gi
+    cacheStorageClassName: local-path
+    # El volumen RWO está en nuc7pjyhn: el mover debe ir al mismo nodo.
+    moverAffinity:
+      nodeAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+          nodeSelectorTerms:
+            - matchExpressions:
+                - key: kubernetes.io/hostname
+                  operator: In
+                  values:
+                    - nuc7pjyhn
+    moverSecurityContext:
+      runAsUser: 0
+      runAsGroup: 0
+    moverVolumes:
+      - mountPath: backup # => /mnt/backup
+        volumeSource:
+          nfs:
+            server: 192.168.68.101
+            path: /volume1/K8s-homelab/restic

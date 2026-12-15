@@ -8,3 +8,9 @@ resources:
   - adguard-home-svc.yaml
   - deployment.yaml
   - ingress.yaml
+  # volsync-gate:adguard-home-backup -> descomentar al añadir el Secret cifrado (restic.sops.yaml)
+  # - restic.sops.yaml
+  # - volsync.yaml
+  # volsync-gate:adguard-home-logs-backup -> descomentar al añadir el Secret cifrado (restic-logs.sops.yaml)
+  # - restic-logs.sops.yaml
+  # - volsync-logs.yaml

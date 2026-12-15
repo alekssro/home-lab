@@ -1,0 +1,41 @@
+---
+# Backup diario de prometheus-pvc-local (Restic -> NAS por NFS). Requiere el Secret `prometheus-restic`
+# (RESTIC_REPOSITORY=/mnt/backup/prometheus, RESTIC_PASSWORD).
+# Métricas (TSDB): copia en caliente, puede quedar con el WAL a medias (Prometheus lo recupera al arrancar). Retención corta.
+apiVersion: volsync.backube/v1alpha1
+kind: ReplicationSource
+metadata:
+  name: prometheus
+  namespace: monitoring
+spec:
+  sourcePVC: prometheus-pvc-local
+  trigger:
+    schedule: "40 6 * * *"
+  restic:
+    repository: prometheus-restic
+    copyMethod: Direct # sin snapshots CSI; copia en caliente (crash-consistent)
+    pruneIntervalDays: 14
+    retain:
+      daily: 3
+      weekly: 2
+    cacheCapacity: 1Gi
+    cacheStorageClassName: local-path
+    # El volumen RWO está en nuc7pjyhn-rookie: el mover debe ir al mismo nodo.
+    moverAffinity:
+      nodeAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+          nodeSelectorTerms:
+            - matchExpressions:
+                - key: kubernetes.io/hostname
+                  operator: In
+                  values:
+                    - nuc7pjyhn-rookie
+    moverSecurityContext:
+      runAsUser: 0
+      runAsGroup: 0
+    moverVolumes:
+      - mountPath: backup # => /mnt/backup
+        volumeSource:
+          nfs:
+            server: 192.168.68.101
+            path: /volume1/K8s-homelab/restic

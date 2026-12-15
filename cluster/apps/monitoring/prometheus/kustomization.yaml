@@ -12,3 +12,6 @@ resources:
   - deployment.yaml
   - service.yaml
   - ingress.yaml
+  # volsync-gate:prometheus-backup -> descomentar al añadir el Secret cifrado (restic.sops.yaml)
+  # - restic.sops.yaml
+  # - volsync.yaml
