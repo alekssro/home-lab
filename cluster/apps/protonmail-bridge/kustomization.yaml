@@ -7,5 +7,5 @@ resources:
   - statefulset.yaml
   - service.yaml
   # volsync-gate:protonmail-bridge-backup -> descomentar al añadir el Secret cifrado
-  - restic-protonmail-bridge.sops.yaml
+  - restic.sops.yaml
   - volsync-protonmail-bridge.yaml

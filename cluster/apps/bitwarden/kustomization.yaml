@@ -11,5 +11,5 @@ resources:
   - rbac.yaml
   - ingress.yaml
   # volsync-gate:bitwarden-backup -> descomentar al añadir el Secret cifrado
-  - restic-bitwarden.sops.yaml
+  - restic.sops.yaml
   - volsync-bitwarden.yaml

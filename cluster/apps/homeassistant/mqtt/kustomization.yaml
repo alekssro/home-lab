@@ -7,5 +7,5 @@ resources:
   - pvc.yaml
   - mosquitto-cm.yaml
   # volsync-gate:mqtt-backup -> descomentar al añadir el Secret cifrado
-  - restic-mqtt.sops.yaml
+  - restic.sops.yaml
   - volsync-mqtt.yaml
