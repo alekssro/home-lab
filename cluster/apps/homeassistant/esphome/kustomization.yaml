@@ -6,3 +6,6 @@ resources:
   - service.yaml
   - ingress.yaml
   - pvc.yaml
+  # volsync-gate:esphome-backup -> descomentar al añadir el Secret cifrado (esphome/restic.sops.yaml)
+  # - restic.sops.yaml
+  # - volsync-esphome.yaml
