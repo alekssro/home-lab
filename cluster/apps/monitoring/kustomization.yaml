@@ -4,5 +4,6 @@ kind: Kustomization
 resources:
   - prometheus
   - grafana
+  - kube-state-metrics
   # - krr
   # - robusta
