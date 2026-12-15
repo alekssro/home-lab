@@ -339,6 +339,6 @@ spec:
             claimName: radarr-config-pvc-local
         # - name: lidarr-config
         #   persistentVolumeClaim:
-        #     claimName: lidarr-config-pvc
+        #     claimName: lidarr-config-pvc-local
         - name: gluetun-tmp
           emptyDir: {}
