@@ -48,6 +48,8 @@
         'datasource=(?<datasource>.*?)( versioning=(?<versioning>.*?))?\n *url: https://github\\.com/(?<depName>.*?)\\.git\n *ref:\n *tag: (?<currentValue>.*)\n',
         'datasource=(?<datasource>.*?) depName=(?<depName>.*?)( versioning=(?<versioning>.*?))?\n.*?_version: "(?<currentValue>.*)"\n',
         'datasource=(?<datasource>.*?) depName=(?<depName>.*?)( versioning=(?<versioning>.*?))?\n.*?_VERSION="(?<currentValue>.*)"\n',
+        // Plans de system-upgrade-controller: `# renovate: ...` en la línea anterior a `version: <valor>` (sin comillas).
+        'datasource=(?<datasource>.*?) depName=(?<depName>.*?)( versioning=(?<versioning>.*?))?\n *version: (?<currentValue>.*)\n',
       ],
       datasourceTemplate: '{{#if datasource}}{{{datasource}}}{{else}}github-releases{{/if}}',
       versioningTemplate: '{{#if versioning}}{{{versioning}}}{{else}}semver{{/if}}',
