@@ -10,3 +10,6 @@ resources:
   - service-ollama.yaml
   - ingress.yaml
   - secret.sops.yaml
+  # volsync-gate:open-webui-backup -> descomentar al añadir el Secret cifrado (restic.sops.yaml)
+  - restic.sops.yaml
+  - volsync.yaml
