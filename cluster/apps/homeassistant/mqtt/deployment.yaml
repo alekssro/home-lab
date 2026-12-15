@@ -7,8 +7,7 @@ metadata:
   labels:
     app: mosquitto
 spec:
-  # MIGRACIÓN Longhorn -> local-path, paso 1/3: parado para copiar el volumen sin escrituras. Rollback: volver a replicas: 1.
-  replicas: 0
+  replicas: 1
   strategy:
     type: Recreate
   selector:
@@ -57,7 +56,7 @@ spec:
       volumes:
         - name: home-assistant-mqtt-pvc
           persistentVolumeClaim:
-            claimName: home-assistant-mqtt-pvc
+            claimName: home-assistant-mqtt-pvc-local
         - name: mosquitto-config
           configMap:
             name: mosquitto-config
