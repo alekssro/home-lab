@@ -33,9 +33,9 @@ spec:
           resources:
             requests:
               cpu: 30m
-              memory: 416Mi
+              memory: 512Mi
             limits:
-              memory: 416Mi
+              memory: 512Mi
           volumeMounts:
             - name: aurral-config
               mountPath: /config

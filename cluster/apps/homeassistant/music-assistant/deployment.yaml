@@ -53,13 +53,13 @@ spec:
                 - NET_ADMIN
                 - NET_RAW
                 - SYS_ADMIN
-          # Excepción a request=limit: en reposo ~220Mi, pero al indexar/transcodificar la biblioteca sube a 1.5-2Gi.
+          # Excepción a request=limit: en reposo ~220Mi, pero al indexar/transcodificar la biblioteca sube.
           resources:
             requests:
               cpu: 100m
               memory: 512Mi
             limits:
-              memory: 2Gi
+              memory: 1Gi
           volumeMounts:
             - mountPath: "/data"
               name: music-assistant-pvc
