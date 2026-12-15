@@ -13,3 +13,5 @@ resources:
   # volsync-gate:bitwarden-backup -> descomentar al añadir el Secret cifrado
   - restic.sops.yaml
   - volsync-bitwarden.yaml
+  # migración paso 2/3 (quitar en el paso 3/3)
+  - migration-job.yaml
