@@ -4,3 +4,4 @@ kind: Kustomization
 resources:
   - coredns
   - kube-vip
+  - k3s-packaged
