@@ -9,7 +9,8 @@ metadata:
     app.kubernetes.io/name: life-os-app
     app.kubernetes.io/part-of: life-os
 spec:
-  replicas: 1
+  # MIGRACIÓN Postgres Longhorn -> local-path, paso 1/4: la app se para para que nadie escriba durante el volcado. Rollback: replicas: 1.
+  replicas: 0
   strategy:
     type: RollingUpdate
     rollingUpdate:

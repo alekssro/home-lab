@@ -1,0 +1,78 @@
+---
+# Red de seguridad antes de migrar Postgres: pg_dump (formato custom) al NAS, con la app parada.
+# Escribe en /volume1/K8s-homelab/restic/life-os-pgdump/ (mismo export NFS que usan los movers de VolSync).
+# Guarda también el recuento de filas por tabla (.counts) para comparar tras la migración. No modifica la base.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: life-os-postgres-pre-migration-dump
+  namespace: life-os
+  annotations:
+    # El script usa $VAR de shell: Flux no debe hacer sustitución de variables aquí.
+    kustomize.toolkit.fluxcd.io/substitute: disabled
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 900
+  template:
+    metadata:
+      labels:
+        app: life-os-postgres-dump
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: dump
+          image: postgres:16-alpine
+          env:
+            - name: PGHOST
+              value: life-os-postgres
+            - name: PGUSER
+              value: lifeos_user
+            - name: PGDATABASE
+              value: lifeos
+            - name: PGPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: life-os-secrets
+                  key: POSTGRES_PASSWORD
+            - name: DUMPDIR
+              value: /dump
+          command: ["sh", "-c"]
+          args:
+            - |
+              set -eu
+              D="$DUMPDIR/life-os-pgdump"
+              mkdir -p "$D"
+              TS="$(date -u +%Y%m%dT%H%M%SZ)"
+              F="$D/lifeos-$TS.dump"
+              echo "== servidor: $(psql -Atc 'select version()' | cut -c1-60)"
+              psql -Atc "select tablename from pg_tables where schemaname='public' order by 1" > /tmp/tables
+              N="$(wc -l < /tmp/tables)"
+              echo "== tablas en public: $N"
+              : > /tmp/counts
+              while IFS= read -r t; do echo "$t $(psql -Atc "select count(*) from public.\"$t\"")" >> /tmp/counts; done < /tmp/tables
+              cat /tmp/counts
+              pg_dump -Fc -f "$F"
+              pg_restore -l "$F" > /tmp/list
+              DATA="$(grep -c 'TABLE DATA' /tmp/list || true)"
+              echo "== dump: $F ($(wc -c < "$F") bytes), entradas en el índice: $(wc -l < /tmp/list), TABLE DATA: $DATA"
+              if [ "$N" -gt 0 ] && [ "$DATA" -lt "$N" ]; then echo "ERROR: el dump tiene menos tablas con datos ($DATA) que la base ($N)"; exit 1; fi
+              cp /tmp/counts "$D/lifeos-$TS.counts"
+              sha256sum "$F" > "$F.sha256"
+              echo "== sha256: $(cut -c1-16 "$F.sha256")..."
+              echo "DUMP OK"
+          securityContext:
+            runAsUser: 0
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              memory: 256Mi
+          volumeMounts:
+            - name: dump
+              mountPath: /dump
+      volumes:
+        - name: dump
+          nfs:
+            server: 192.168.68.101
+            path: /volume1/K8s-homelab/restic
