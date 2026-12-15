@@ -1,0 +1,24 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: mqtt-restic
+    namespace: homeassistant
+type: Opaque
+stringData:
+    RESTIC_REPOSITORY: ENC[AES256_GCM,data:IgEgIgIMSTC36gwcV5tQmw==,iv:bp0HFoFf1PqhInSXr8effZMQ9mThJ8JBmC6NK2XTzoA=,tag:Kfjyg76t3wJk81rhXqjDhw==,type:str]
+    RESTIC_PASSWORD: ENC[AES256_GCM,data:PXgl2l6lDIBb3phRe1YUK0mx,iv:3EbtvLI561onsRGbaK450KVfrlvMT4Q6Qcn0BjYLqmE=,tag:2sNfGEn+vceulHhao6bP/g==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSB3YndpMTNnNkcvUkZmVi95
+            ZXhrTU45OEZyOGxlSy9mRUJmU3M2dXhlMDBBCkk1d0tVckJqTFliY1k1TElXQUds
+            Z1ZheU1BUk1nQStPMU4rZllYTFNqR2sKLS0tIFY1anpYZ3R2VDdsY0x3aHkydU53
+            YnVHRDFtd3paRFI3elVtYTc0cGpBcGMK03L6jTGT6MJRlJBkc4QDZr3DaXhLtzOy
+            kytGIT60jnD2cGEuJnyLKzWdlY2J8+3BSkDJJiQgg4a8uCblILMZGA==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1lmvps8d0k8y4dx5wke4r2nqrhr4gvhu2wtpmlm8dsvtyj36kk5rsd7eefp
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-15T00:23:19Z"
+    mac: ENC[AES256_GCM,data:ESgohrfzwa5p4KmNolq/t5fbQeKZaP5zxuzPhGxnh7+/pl9A6ceBuRMe8FkzB1Gi6ov5TgXaq4VB0NaePbZO3gC5/jcIjiyEZ3jfoh35AAtdYBrJMvZdlmHKhk+fyYXkOi2O3XC1P/sNYmBbEmrjuzzfVVMUBEmO+xb8p+sIdcE=,iv:F57tyn1/QKgbVcXOiGNMCPB9xJJTKbZDfOo3olXq8WE=,tag:vV2byEMtRZd4EnDG+27UWA==,type:str]
+    version: 3.13.3

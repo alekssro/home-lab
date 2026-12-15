@@ -1,0 +1,24 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: protonmail-bridge-restic
+    namespace: mail
+type: Opaque
+stringData:
+    RESTIC_REPOSITORY: ENC[AES256_GCM,data:ehNDPQVOXxzK+V2cdzpOTnJ51+z9JJ1wJMcpaBM=,iv:G1jUAD853yOJP6KM6GKvkF1/TypSq3VCl0VNXhbbrjc=,tag:2k3znSuugOJjLQH3p4r1mA==,type:str]
+    RESTIC_PASSWORD: ENC[AES256_GCM,data:PXgl2l6lDIBb3phRe1YUK0mx,iv:3EbtvLI561onsRGbaK450KVfrlvMT4Q6Qcn0BjYLqmE=,tag:2sNfGEn+vceulHhao6bP/g==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSB3YndpMTNnNkcvUkZmVi95
+            ZXhrTU45OEZyOGxlSy9mRUJmU3M2dXhlMDBBCkk1d0tVckJqTFliY1k1TElXQUds
+            Z1ZheU1BUk1nQStPMU4rZllYTFNqR2sKLS0tIFY1anpYZ3R2VDdsY0x3aHkydU53
+            YnVHRDFtd3paRFI3elVtYTc0cGpBcGMK03L6jTGT6MJRlJBkc4QDZr3DaXhLtzOy
+            kytGIT60jnD2cGEuJnyLKzWdlY2J8+3BSkDJJiQgg4a8uCblILMZGA==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1lmvps8d0k8y4dx5wke4r2nqrhr4gvhu2wtpmlm8dsvtyj36kk5rsd7eefp
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-15T00:22:23Z"
+    mac: ENC[AES256_GCM,data:jbA+kQqnoZrb7uPxhgvqpQ558F/qXfjkO7KLRruYcmh+mBhkz971hu4bo3FMJWOdB1myhqlbv6YYM7CjF+edXnvcisuTh/PRYrL3v31nP/ujYXHOGFZStloiZxDuCt1IozptN3X6hAvdlxDepyFFg4qKmo3OBL58c0JCaNlH+fI=,iv:ShzqBc51QFpYvT5NkA8wMvRvBgbk77jNVtyP4UjwByo=,tag:AZGj/pVCdFgW6IhXE8SN1A==,type:str]
+    version: 3.13.3
