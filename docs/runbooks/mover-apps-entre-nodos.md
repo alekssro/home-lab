@@ -177,7 +177,7 @@ En el mismo PR, por cada app:
 3. Borrar el `ReplicationDestination` del repositorio (ya cumplió su función).
 4. Dejar el PVC antiguo en Git como rollback.
 
-Si hay un `podAntiAffinity` o un `nodeSelector` previo, comprobar que el destino lo cumple
+Si hay un `nodeSelector` o una afinidad previos, comprobar que el destino los cumple
 (ver AdGuard más abajo).
 
 ### Fase 5: verificación posterior
@@ -241,12 +241,14 @@ Para PostgreSQL (`life-os`) no se restaura el PVC: se restaura el último `pg_du
 
 ## AdGuard (DNS)
 
-Ambas instancias usan `hostNetwork` y llevan un `podAntiAffinity` obligatorio entre sí
-(`service In [adguard-home, adguard-home-2]`, `topologyKey: kubernetes.io/hostname`).
-Consecuencias para este runbook:
+Ambas instancias usan `hostNetwork` y llevan un `nodeSelector` con hostname fijo
+(`adguard-home` en `nuc7pjyhn`, `adguard-home-2` en `nuc7pjyhn-cripple`). **No hay `podAntiAffinity`**:
+la separación entre nodos la garantiza solo ese `nodeSelector`, así que hay que mantenerla a mano al mover una.
 
-- Un nodo solo puede alojar una de las dos. Si el destino ya tiene la otra instancia, la fase 4 deja el pod `Pending`.
-- Hoy ambas llevan además un `nodeSelector` con hostname fijo: al mover una hay que cambiarlo en el mismo PR.
+- Antes de elegir destino, comprobar dónde está la otra instancia y que sea otro nodo
+  (`kubectl -n networking get pods -l 'service in (adguard-home,adguard-home-2)' -o wide`).
+  Si las dos acaban en el mismo nodo, chocan en el puerto 53 (`hostNetwork`).
+- Al mover una hay que cambiar su `nodeSelector` en el mismo PR de la fase 4.
 - Mover una, verificar DNS (`dig @192.168.68.97 example.com` y `dig @192.168.68.98 example.com`), y solo
   entonces plantearse la otra.
 - Los logs de AdGuard no tienen valor: se pueden restaurar vacíos si la caída es de urgencia.
