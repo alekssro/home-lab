@@ -1,0 +1,14 @@
+---
+# Workaround k3s v1.37.3: el HelmChart empaquetado `gateway-api-crd` usa takeOwnership + forceConflicts,
+# klipper-helm v0.14.0 acaba pasando `--server-side=false --force-conflicts=true` y Helm lo rechaza
+# ("forceConflicts enabled when serverSideApply disabled"): el Job helm-install entra en bucle.
+# Ref: k3s-io/helm-controller#367, fix en k3s-io/klipper-helm#151 (aún sin publicar).
+# Quitar este fichero cuando una versión de k3s incluya el fix. No se parchea el HelmChart: k3s lo reescribe al reiniciar.
+apiVersion: helm.cattle.io/v1
+kind: HelmChartConfig
+metadata:
+  name: gateway-api-crd
+  namespace: kube-system
+spec:
+  failurePolicy: retry
+  forceConflicts: false
