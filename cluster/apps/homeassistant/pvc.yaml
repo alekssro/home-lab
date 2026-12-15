@@ -13,3 +13,17 @@ spec:
   resources:
     requests:
       storage: 20Gi
+---
+# Destino de la migración a local-path (nuc7pjyhn-rookie: la app está fijada ahí por hostNetwork/nodeSelector).
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: home-assistant-pvc-local
+  namespace: homeassistant
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: local-path
+  resources:
+    requests:
+      storage: 20Gi
