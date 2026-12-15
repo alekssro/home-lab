@@ -31,12 +31,14 @@ spec:
           volumeMounts:
             - mountPath: "/config"
               name: config
+          # Excepción a request=limit: al compilar firmware (PlatformIO) la memoria sube mucho por encima
+          # del uso en reposo (~150Mi). No bajar el límite sin medir una compilación.
           resources:
             requests:
-              cpu: 10m
-              memory: 192Mi
+              cpu: 50m
+              memory: 256Mi
             limits:
-              memory: 192Mi
+              memory: 1920Mi
       nodeSelector:
         kubernetes.io/hostname: nuc7pjyhn-rookie
       volumes:
