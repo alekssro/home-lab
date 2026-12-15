@@ -24,6 +24,18 @@ spec:
     spec:
       nodeSelector:
         kubernetes.io/hostname: nuc7pjyhn-cripple
+      # Las dos instancias de AdGuard (DNS) nunca en el mismo nodo.
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - labelSelector:
+                matchExpressions:
+                  - key: service
+                    operator: In
+                    values:
+                      - adguard-home
+                      - adguard-home-2
+              topologyKey: kubernetes.io/hostname
       hostNetwork: true
       initContainers:
         - name: copy-config
