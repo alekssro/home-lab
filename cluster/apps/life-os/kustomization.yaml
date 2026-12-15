@@ -10,5 +10,4 @@ resources:
   - app-deployment.yaml
   - app-service.yaml
   - ingress.yaml
-  # migración paso 4/4: verificación (quitar en el PR final, junto con app a 1 réplica)
-  - postgres-verify-job.yaml
+  - postgres-backup-cronjob.yaml
