@@ -9,3 +9,5 @@ resources:
   - app-deployment.yaml
   - app-service.yaml
   - ingress.yaml
+  # migración paso 1/4 (quitar en el paso 4/4)
+  - postgres-dump-job.yaml
