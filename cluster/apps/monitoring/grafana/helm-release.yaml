@@ -88,6 +88,16 @@ spec:
             editable: true
             options:
               path: /var/lib/grafana/dashboards/default
+          - name: "migration"
+            orgId: 1
+            folder: "Migración"
+            type: file
+            disableDeletion: false
+            editable: true
+            options:
+              path: /var/lib/grafana/dashboards/migration
+    dashboardsConfigMaps:
+      migration: grafana-dashboard-migration
     dashboards:
       default:
         host-os:
