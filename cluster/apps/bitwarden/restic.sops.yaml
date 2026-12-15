@@ -1,0 +1,24 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: bitwarden-restic
+    namespace: bitwarden
+type: Opaque
+stringData:
+    RESTIC_REPOSITORY: ENC[AES256_GCM,data:fA2xPopguQwyHpmj73pt8hkQghgh,iv:W7sPS9mbb88cprBhu/kTfx5AeQvLuhrl7kZ0Rs2/RKE=,tag:pIR1Ibx644TOP1n7HLVSKg==,type:str]
+    RESTIC_PASSWORD: ENC[AES256_GCM,data:PXgl2l6lDIBb3phRe1YUK0mx,iv:3EbtvLI561onsRGbaK450KVfrlvMT4Q6Qcn0BjYLqmE=,tag:2sNfGEn+vceulHhao6bP/g==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSB3YndpMTNnNkcvUkZmVi95
+            ZXhrTU45OEZyOGxlSy9mRUJmU3M2dXhlMDBBCkk1d0tVckJqTFliY1k1TElXQUds
+            Z1ZheU1BUk1nQStPMU4rZllYTFNqR2sKLS0tIFY1anpYZ3R2VDdsY0x3aHkydU53
+            YnVHRDFtd3paRFI3elVtYTc0cGpBcGMK03L6jTGT6MJRlJBkc4QDZr3DaXhLtzOy
+            kytGIT60jnD2cGEuJnyLKzWdlY2J8+3BSkDJJiQgg4a8uCblILMZGA==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1lmvps8d0k8y4dx5wke4r2nqrhr4gvhu2wtpmlm8dsvtyj36kk5rsd7eefp
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-15T00:18:10Z"
+    mac: ENC[AES256_GCM,data:Nzk8BkS/MuGgPrM0FcQk6vgFdVk2wk2II8XBRf0LpBpKq0yRjdM27TRVEskwcxQHk5mmhxW5hrSUeZZ4froeaWlkyBrGccmSLCtDpDY5K8BBG6M9y/gle44zNySajwTzla2HKNy4wbwxkzOR1cOBK4MCXCGS4zh1yWqp19yvcAA=,iv:tw/D1tKsDwDhbN0f33sPl0y7ZfodOL6KNfVgyNOW/Ng=,tag:lmJt49Xi+76P0/zIyrq1uw==,type:str]
+    version: 3.13.3

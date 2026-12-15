@@ -7,3 +7,16 @@ resources:
   - service.yaml
   - ingress.yaml
   # - update-port-cronjob.yaml
+  # volsync-gate:gluetun-backup -> descomentar al añadir el Secret cifrado
+  - restic.sops.yaml
+  - volsync-gluetun.yaml
+  # volsync-gate:qbittorrent-backup -> descomentar al añadir el Secret cifrado
+  - volsync-qbittorrent.yaml
+  # volsync-gate:nzbget-backup -> descomentar al añadir el Secret cifrado
+  - volsync-nzbget.yaml
+  # volsync-gate:prowlarr-backup -> descomentar al añadir el Secret cifrado
+  - volsync-prowlarr.yaml
+  # volsync-gate:sonarr-backup -> descomentar al añadir el Secret cifrado
+  - volsync-sonarr.yaml
+  # volsync-gate:radarr-backup -> descomentar al añadir el Secret cifrado
+  - volsync-radarr.yaml
