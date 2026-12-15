@@ -8,7 +8,8 @@ metadata:
   labels:
     app: gluetun
 spec:
-  replicas: 1
+  # MIGRACIÓN Longhorn -> local-path, paso 1/3: parado para copiar los 6 volúmenes sin escrituras. Rollback: volver a replicas: 1.
+  replicas: 0
   strategy:
     type: Recreate
   selector:

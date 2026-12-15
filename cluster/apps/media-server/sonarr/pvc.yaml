@@ -10,3 +10,17 @@ spec:
   resources:
     requests:
       storage: 1Gi
+---
+# Destino de la migración a local-path (paso 2/3 lo llena en nuc7pjyhn, único nodo permitido por la afinidad del pod).
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: sonarr-config-pvc-local
+  namespace: media-server
+spec:
+  storageClassName: local-path
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
