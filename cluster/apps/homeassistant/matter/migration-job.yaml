@@ -8,6 +8,9 @@ kind: Job
 metadata:
   name: migrate-matter-volume
   namespace: homeassistant
+  annotations:
+    # El script usa $VAR de shell: Flux no debe hacer sustitución de variables aquí.
+    kustomize.toolkit.fluxcd.io/substitute: disabled
 spec:
   backoffLimit: 0
   template:
@@ -33,24 +36,24 @@ spec:
           args:
             - |
               set -eu
-              echo "== Migración de volumen: ${APP}"
-              if [ -n "$(ls -A "${NEW}" | head -1)" ]; then
+              echo "== Migración de volumen: $APP"
+              if [ -n "$(ls -A "$NEW" | head -1)" ]; then
                 echo "ERROR: el destino no está vacío; se aborta para no pisar datos."; exit 1
               fi
-              echo "== origen : $(find "${OLD}" | wc -l) entradas, $(du -sk "${OLD}" | cut -f1) KiB"
-              cp -a "${OLD}/." "${NEW}/"
+              echo "== origen : $(find "$OLD" | wc -l) entradas, $(du -sk "$OLD" | cut -f1) KiB"
+              cp -a "$OLD/." "$NEW/"
               sync
-              echo "== destino: $(find "${NEW}" | wc -l) entradas, $(du -sk "${NEW}" | cut -f1) KiB"
+              echo "== destino: $(find "$NEW" | wc -l) entradas, $(du -sk "$NEW" | cut -f1) KiB"
               sums() { ( cd "$1" && find . -type f | sort | while IFS= read -r f; do sha256sum "$f"; done ); }
-              sums "${OLD}" > /tmp/old.sha
-              sums "${NEW}" > /tmp/new.sha
+              sums "$OLD" > /tmp/old.sha
+              sums "$NEW" > /tmp/new.sha
               diff /tmp/old.sha /tmp/new.sha
               echo "CHECKSUMS IGUALES ($(wc -l < /tmp/old.sha) ficheros)"
-              ( cd "${OLD}" && ls -lnAR . | grep -v '^total' ) > /tmp/old.ls
-              ( cd "${NEW}" && ls -lnAR . | grep -v '^total' ) > /tmp/new.ls
+              ( cd "$OLD" && ls -lnAR . | grep -v '^total' ) > /tmp/old.ls
+              ( cd "$NEW" && ls -lnAR . | grep -v '^total' ) > /tmp/new.ls
               diff /tmp/old.ls /tmp/new.ls
               echo "PROPIETARIOS, PERMISOS Y FECHAS IGUALES"
-              echo "MIGRACIÓN OK: ${APP}"
+              echo "MIGRACIÓN OK: $APP"
           securityContext:
             runAsUser: 0
           resources:
