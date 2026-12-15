@@ -30,7 +30,7 @@ spec:
           restartPolicy: Never
           containers:
             - name: dump
-              image: postgres:16-alpine
+              image: postgres:19-alpine
               env:
                 - name: PGHOST
                   value: life-os-postgres
