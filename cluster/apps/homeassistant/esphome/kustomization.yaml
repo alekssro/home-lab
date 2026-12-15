@@ -6,3 +6,5 @@ resources:
   - service.yaml
   - ingress.yaml
   - pvc.yaml
+  # migración paso 2/3 (quitar en el paso 3/3)
+  - migration-job.yaml
