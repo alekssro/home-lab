@@ -1,19 +1,4 @@
 ---
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: prometheus-pvc
-  namespace: monitoring
-  labels:
-    app: prometheus
-spec:
-  accessModes:
-    - ReadWriteOnce
-  storageClassName: longhorn
-  resources:
-    requests:
-      storage: 10Gi
----
 # Nuevo volumen local-path (arranca vacío: métricas con retención de 15 días, sin backup).
 apiVersion: v1
 kind: PersistentVolumeClaim

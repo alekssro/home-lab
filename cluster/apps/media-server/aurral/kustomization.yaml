@@ -8,5 +8,3 @@ resources:
   # volsync-gate:aurral-backup -> descomentar al añadir el Secret cifrado
   - restic.sops.yaml
   - volsync.yaml
-  # (migración aurral-restore)
-  - migration-step1.yaml

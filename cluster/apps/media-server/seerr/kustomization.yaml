@@ -8,5 +8,3 @@ resources:
   # volsync-gate:seerr-backup -> descomentar al añadir el Secret cifrado
   - restic.sops.yaml
   - volsync.yaml
-  # (migración seerr-restore)
-  - migration-step1.yaml
