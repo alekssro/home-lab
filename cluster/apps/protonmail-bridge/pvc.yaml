@@ -13,3 +13,20 @@ spec:
   resources:
     requests:
       storage: 5Gi
+---
+# Destino de la migración a local-path (se enlaza al nodo del Job de copia, paso 2/3: cripple).
+# Queda Pending (WaitForFirstConsumer) hasta entonces.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: protonmail-bridge-data-local
+  namespace: mail
+  labels:
+    app.kubernetes.io/name: protonmail-bridge
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: local-path
+  resources:
+    requests:
+      storage: 5Gi

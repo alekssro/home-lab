@@ -8,7 +8,8 @@ metadata:
     app.kubernetes.io/name: protonmail-bridge
 spec:
   serviceName: protonmail-bridge
-  replicas: 1
+  # MIGRACIÓN Longhorn -> local-path, paso 1/3: parado para copiar el volumen sin escrituras. Rollback: volver a replicas: 1.
+  replicas: 0
   selector:
     matchLabels:
       app.kubernetes.io/name: protonmail-bridge
