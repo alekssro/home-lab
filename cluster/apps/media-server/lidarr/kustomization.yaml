@@ -5,3 +5,5 @@ resources:
   - pvc.yaml
   - service.yaml
   - ingress.yaml
+  # migración (quitar al cambiar el claim)
+  - migration-job.yaml

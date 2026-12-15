@@ -1,0 +1,86 @@
+---
+# MIGRACIÓN lidarr Longhorn -> local-path: copia lidarr-config-pvc -> lidarr-config-pvc-local (app ya a 0 réplicas, no hace falta parar nada).
+# Destino nuc7pjyhn: lidarr (bloque comentado en gluetun) solo puede vivir en ese nodo.
+# - Sin ttlSecondsAfterFinished (Flux lo recrearía); se elimina de git al cambiar el claim.
+# - El log del pod contiene la verificación (entradas, tamaño, sha256, propietarios/permisos/fechas).
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: migrate-lidarr-volume
+  namespace: media-server
+  annotations:
+    # El script usa $VAR de shell: Flux no debe hacer sustitución de variables aquí.
+    kustomize.toolkit.fluxcd.io/substitute: disabled
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 1800
+  template:
+    metadata:
+      labels:
+        app: migrate-lidarr-volume
+    spec:
+      restartPolicy: Never
+      nodeSelector:
+        kubernetes.io/hostname: nuc7pjyhn
+      containers:
+        - name: copy
+          image: busybox:1.38
+          env:
+            - name: APP
+              value: lidarr
+            - name: OLD
+              value: /old
+            - name: NEW
+              value: /new
+          command: ["sh", "-c"]
+          args:
+            - |
+              set -eu
+              echo "== Migración de volumen: $APP"
+              # Marcador de copia incompleta: permite reintentar tras un fallo sin pisar nunca un destino con datos válidos.
+              if [ -n "$(ls -A "$NEW" | grep -v '^\.migrating$' | head -1)" ] && [ ! -e "$NEW/.migrating" ]; then
+                echo "ERROR: el destino no está vacío y no es una copia incompleta; se aborta para no pisar datos."; exit 1
+              fi
+              if [ -e "$NEW/.migrating" ]; then
+                echo "== aviso: copia incompleta previa; se limpia el destino y se repite"
+                find "$NEW" -mindepth 1 -maxdepth 1 ! -name .migrating -exec rm -rf {} \;
+              fi
+              touch "$NEW/.migrating"
+              echo "== origen : $(find "$OLD" | wc -l) entradas, $(du -sk "$OLD" | cut -f1) KiB"
+              cp -a "$OLD/." "$NEW/"
+              sync
+              echo "== destino: $(( $(find "$NEW" | wc -l) - 1 )) entradas (sin marcador), $(du -sk "$NEW" | cut -f1) KiB"
+              sums() { ( cd "$1" && find . -type f ! -name .migrating | sort | while IFS= read -r f; do sha256sum "$f"; done ); }
+              sums "$OLD" > /tmp/old.sha
+              sums "$NEW" > /tmp/new.sha
+              diff /tmp/old.sha /tmp/new.sha
+              echo "CHECKSUMS IGUALES ($(wc -l < /tmp/old.sha) ficheros)"
+              meta() { ( cd "$1" && ls -lnAR . | grep -v '^total' | grep -v ' \.migrating$' | awk '/^d/ {$5="-"} {print}' ); }
+              meta "$OLD" > /tmp/old.ls
+              meta "$NEW" > /tmp/new.ls
+              diff /tmp/old.ls /tmp/new.ls
+              echo "PROPIETARIOS, PERMISOS Y FECHAS IGUALES (tamaño de directorios ignorado)"
+              rm -f "$NEW/.migrating"
+              echo "MIGRACIÓN OK: $APP"
+          securityContext:
+            runAsUser: 0
+          resources:
+            requests:
+              cpu: 10m
+              memory: 32Mi
+            limits:
+              memory: 128Mi
+          volumeMounts:
+            - name: old
+              mountPath: /old
+              readOnly: true
+            - name: new
+              mountPath: /new
+      volumes:
+        - name: old
+          persistentVolumeClaim:
+            claimName: lidarr-config-pvc
+            readOnly: true
+        - name: new
+          persistentVolumeClaim:
+            claimName: lidarr-config-pvc-local
