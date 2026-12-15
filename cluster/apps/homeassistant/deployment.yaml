@@ -7,8 +7,7 @@ metadata:
   labels:
     app: homeassistant
 spec:
-  # MIGRACIÓN Longhorn -> local-path, paso 1/3: parado para copiar el volumen sin escrituras. Rollback: volver a replicas: 1.
-  replicas: 0
+  replicas: 1
   strategy:
     type: Recreate
   selector:
@@ -120,7 +119,7 @@ spec:
             secretName: home-assistant-secret
         - name: home-assistant-pvc
           persistentVolumeClaim:
-            claimName: home-assistant-pvc
+            claimName: home-assistant-pvc-local
         - name: dbus
           hostPath:
             path: "/var/run/dbus"

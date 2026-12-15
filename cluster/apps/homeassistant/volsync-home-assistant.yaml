@@ -7,7 +7,7 @@ metadata:
   name: home-assistant
   namespace: homeassistant
 spec:
-  sourcePVC: home-assistant-pvc
+  sourcePVC: home-assistant-pvc-local
   trigger:
     schedule: "0 5 * * *"
   restic:
