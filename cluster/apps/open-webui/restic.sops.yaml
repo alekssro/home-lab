@@ -1,0 +1,24 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: open-webui-restic
+    namespace: open-webui
+type: Opaque
+stringData:
+    RESTIC_REPOSITORY: ENC[AES256_GCM,data:hbU8vpLDiw6fzFv7+UFI+JTc8O1c7g==,iv:uFeva/+Jww02pZefiC1Isa14vRMka0jkodLn2T270+U=,tag:qFv21m112DhLfeC9il3HpA==,type:str]
+    RESTIC_PASSWORD: ENC[AES256_GCM,data:PXgl2l6lDIBb3phRe1YUK0mx,iv:3EbtvLI561onsRGbaK450KVfrlvMT4Q6Qcn0BjYLqmE=,tag:2sNfGEn+vceulHhao6bP/g==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSB3YndpMTNnNkcvUkZmVi95
+            ZXhrTU45OEZyOGxlSy9mRUJmU3M2dXhlMDBBCkk1d0tVckJqTFliY1k1TElXQUds
+            Z1ZheU1BUk1nQStPMU4rZllYTFNqR2sKLS0tIFY1anpYZ3R2VDdsY0x3aHkydU53
+            YnVHRDFtd3paRFI3elVtYTc0cGpBcGMK03L6jTGT6MJRlJBkc4QDZr3DaXhLtzOy
+            kytGIT60jnD2cGEuJnyLKzWdlY2J8+3BSkDJJiQgg4a8uCblILMZGA==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1lmvps8d0k8y4dx5wke4r2nqrhr4gvhu2wtpmlm8dsvtyj36kk5rsd7eefp
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-15T12:30:24Z"
+    mac: ENC[AES256_GCM,data:xwYNRm2jvtwyL8BuSZiYYD2+kxlqGzB+kJkduzc3+69PJHIeJVmNANK1wnnabCLcxsiLhZN78E8E2dH3XK7Ptp1Cs1faSpdqSmedc3rVnku7F4DvwpBYZwMvLe1fk6Hhn0ThM04JER0YL3Lu8oYH0wOVEJgB/Q9n3u2yIsNyUgU=,iv:+Ay+vir2v0Gj2ZBRkuli+z9oZ0jPI3X6ouo1Ppl3/tc=,tag:FaviS/wmnqNMKWmy+/pYYQ==,type:str]
+    version: 3.13.3
