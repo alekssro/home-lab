@@ -7,7 +7,7 @@ metadata:
   name: protonmail-bridge
   namespace: mail
 spec:
-  sourcePVC: protonmail-bridge-data
+  sourcePVC: protonmail-bridge-data-local
   trigger:
     schedule: "30 4 * * *"
   restic:
@@ -29,7 +29,7 @@ spec:
                 - key: kubernetes.io/hostname
                   operator: In
                   values:
-                    - nuc7pjyhn-rookie
+                    - nuc7pjyhn-cripple
     moverSecurityContext:
       runAsUser: 0
       runAsGroup: 0
