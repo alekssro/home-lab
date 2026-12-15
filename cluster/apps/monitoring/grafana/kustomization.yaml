@@ -8,13 +8,3 @@ resources:
   # volsync-gate:grafana-backup -> descomentar al añadir el Secret cifrado
   - restic.sops.yaml
   - volsync.yaml
-
-# Dashboard de seguimiento de la migración Longhorn -> local-path.
-# Nombre fijo (sin hash) porque el HelmRelease lo referencia en dashboardsConfigMaps.
-configMapGenerator:
-  - name: grafana-dashboard-migration
-    namespace: monitoring
-    files:
-      - migration.json=dashboards/migration.json
-generatorOptions:
-  disableNameSuffixHash: true
