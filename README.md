@@ -1,6 +1,6 @@
 # Deploy k3s backed by Flux
 
-This repository and README replicate the following work: https://github.com/onedr0p/flux-cluster-template
+This repository and README replicate the following work: <https://github.com/onedr0p/flux-cluster-template>
 
 This home lab consists of:
 
@@ -9,7 +9,7 @@ This home lab consists of:
 - ☁️ DNS zone and root record created in Cloudflare using [Terraform](https://www.terraform.io).
 - 🔁 Dynamic DNS service managed by [Cloudflare DDNS](https://github.com/timothymiller/cloudflare-ddns) running in the cluster.
 - 🌐 DNS record updates managed by [ExternalDNS](https://github.com/kubernetes-sigs/external-dns).
-- 🔐 All secrets in the repo are encrypted with an [Age](https://github.com/FiloSottile/age) key via [SOPS](https://toolkit.fluxcd.io/guides/mozilla-sops/) integrations.
+- 🔐 All secrets in the repository are encrypted with an [Age](https://github.com/FiloSottile/age) key via [SOPS](https://toolkit.fluxcd.io/guides/mozilla-sops/) integrations.
 
 ## Overview
 
@@ -36,7 +36,6 @@ The following components are installed in the [k3s](https://k3s.io/) cluster. Mo
 - [k8s_gateway](https://github.com/ori-edge/k8s_gateway) - DNS resolver that provides local DNS to your Kubernetes ingresses
 - [traefik](https://traefik.io) - Kubernetes ingress controller used for a HTTP reverse proxy of Kubernetes ingresses
 - [local-path-provisioner](https://github.com/rancher/local-path-provisioner) - provision persistent local storage with Kubernetes
-- [longhorn](https://longhorn.io/) - distributed block storage system for Kubernetes
 
 _Additional applications include [filerun](https://filerun.com/), [heimdall](https://github.com/linuxserver/Heimdall), [error-pages](https://github.com/tarampampam/error-pages), [echo-server](https://github.com/Ealenn/Echo-Server), [system-upgrade-controller](https://github.com/rancher/system-upgrade-controller), [reflector](https://github.com/emberstack/kubernetes-reflector), and [reloader](https://github.com/stakater/Reloader)_
 
@@ -60,11 +59,13 @@ As you can see, there are two different architectures (ARM64/AMD64) involved, wh
 
 ### 🔧 Workstation Tools
 
-1. Install the **most recent versions** of the following CLI tools on your workstation, if you are using [Homebrew](https://brew.sh/) on MacOS or Linux skip to steps 3 and 4.
+1. Install the **most recent versions** of the following command-line tools on your workstation, if you are using [Homebrew](https://brew.sh/) on macOS or Linux skip to steps 3 and 4.
 
-    * Required: [age](https://github.com/FiloSottile/age), [ansible](https://www.ansible.com), [flux](https://toolkit.fluxcd.io/), [gitleaks](https://github.com/zricethezav/gitleaks), [go-task](https://github.com/go-task/task), [ipcalc](http://jodies.de/ipcalc), [jq](https://stedolan.github.io/jq/), [kubectl](https://kubernetes.io/docs/tasks/tools/), [pre-commit](https://github.com/pre-commit/pre-commit), [sops](https://github.com/mozilla/sops), [terraform](https://www.terraform.io), [yq](https://github.com/mikefarah/yq)
+    - Required: [age](https://github.com/FiloSottile/age), [ansible](https://www.ansible.com), [flux](https://toolkit.fluxcd.io/), [gitleaks](https://github.com/zricethezav/gitleaks),
+      [go-task](https://github.com/go-task/task), [ipcalc](http://jodies.de/ipcalc), [jq](https://stedolan.github.io/jq/), [kubectl](https://kubernetes.io/docs/tasks/tools/),
+      [pre-commit](https://github.com/pre-commit/pre-commit), [sops](https://github.com/mozilla/sops), [terraform](https://www.terraform.io), [yq](https://github.com/mikefarah/yq)
 
-    * Recommended: [direnv](https://github.com/direnv/direnv), [helm](https://helm.sh/), [kustomize](https://github.com/kubernetes-sigs/kustomize), [prettier](https://github.com/prettier/prettier), [stern](https://github.com/stern/stern), [yamllint](https://github.com/adrienverge/yamllint)
+    - Recommended: [direnv](https://github.com/direnv/direnv), [helm](https://helm.sh/), [kustomize](https://github.com/kubernetes-sigs/kustomize), [prettier](https://github.com/prettier/prettier), [stern](https://github.com/stern/stern), [yamllint](https://github.com/adrienverge/yamllint)
 
 2. This guide heavily relies on [go-task](https://github.com/go-task/task) as a framework for setting things up. It is advised to learn and understand the commands it is running under the hood.
 
@@ -101,7 +102,7 @@ It is advisable to install [pre-commit](https://pre-commit.com/) and the pre-com
 
 The Git repository contains the following directories under `cluster` and are ordered below by how Flux will apply them.
 
-```
+```text
 📁 cluster      # k8s cluster defined as code
 ├─📁 base       # the entrypoint to flux, gitops operator, loaded before everything
 ├─📁 crds       # custom resources, loaded before 📁 core and 📁 apps
@@ -110,7 +111,6 @@ The Git repository contains the following directories under `cluster` and are or
 ```
 
 ## 🚀 Lets go
-
 
 📍 **All of the below commands** are run on your **local** workstation, **not** on any of your cluster nodes.
 
@@ -218,7 +218,8 @@ In order to use Terraform, `cloudflare-ddns` and `cert-manager` with the Cloudfl
 
 ### ⛵ Installing k3s with Ansible
 
-📍 Here we will be running an Ansible Playbook to install [k3s](https://k3s.io/) with [this](https://galaxy.ansible.com/xanmanning/k3s) wonderful k3s Ansible galaxy role. After completion, Ansible will drop a `kubeconfig` in `./provision/kubeconfig` for interacting with your cluster via `kubectl`.
+📍 Here we will be running an Ansible Playbook to install [k3s](https://k3s.io/) with [this](https://galaxy.ansible.com/xanmanning/k3s) wonderful k3s Ansible galaxy role. After completion, Ansible will
+drop a `kubeconfig` in `./provision/kubeconfig` for interacting with your cluster via `kubectl`.
 
 ☢️ If you run into problems, you can run `task ansible:nuke` to destroy the k3s cluster and start over.
 
@@ -323,9 +324,12 @@ The cluster application [external-dns](https://github.com/kubernetes-sigs/extern
     ```sh
     task cluster:flux:install
     # namespace/flux-system configured
-    # customresourcedefinition.apiextensions.k8s.io/alerts.notification.toolkit.fluxcd.io created
+    # customresourcedefinition.apiextensions.k8s.io/alerts.notification.toolkit.fluxcd.io
+    # created
     # ...
-    # unable to recognize "./cluster/base/flux-system": no matches for kind "HelmRepository" in version "source.toolkit.fluxcd.io/v1beta1"
+    # unable to recognize "./cluster/base/flux-system":
+    # no matches for kind "HelmRepository"
+    # in version "source.toolkit.fluxcd.io/v1beta1"
     ```
 
 6. Verify Flux components are running in the cluster
@@ -395,37 +399,48 @@ task cluster:resources
 
 ### 🌐 DNS
 
-📍 The [external-dns](https://github.com/kubernetes-sigs/external-dns) application created in the `networking` namespace will handle creating public DNS records. By default, `echo-server` is the only public domain exposed on your Cloudflare domain. In order to make additional applications public you must set an ingress annotation like in the `HelmRelease` for `echo-server`. You do not need to use Terraform to create additional DNS records unless you need a record outside the purposes of your Kubernetes cluster (e.g. setting up MX records).
+📍 The [external-dns](https://github.com/kubernetes-sigs/external-dns) application created in the `networking` namespace will handle creating public DNS records. By default, `echo-server` is the only
+public domain exposed on your Cloudflare domain. In order to make additional applications public you must set an ingress annotation like in the `HelmRelease` for `echo-server`. You do not need to use
+Terraform to create additional DNS records unless you need a record outside the purposes of your Kubernetes cluster (e.g. setting up MX records).
 
-[k8s_gateway](https://github.com/ori-edge/k8s_gateway) is deployed on the IP choosen for `${BOOTSTRAP_METALLB_K8S_GATEWAY_ADDR}`. Inorder to test DNS you can point your clients DNS to the `${BOOTSTRAP_METALLB_K8S_GATEWAY_ADDR}` IP address and load `https://hajimari.${BOOTSTRAP_CLOUDFLARE_DOMAIN}` in your browser.
+[k8s_gateway](https://github.com/ori-edge/k8s_gateway) is deployed on the IP choosen for `${BOOTSTRAP_METALLB_K8S_GATEWAY_ADDR}`. Inorder to test DNS you can point your clients DNS to the
+`${BOOTSTRAP_METALLB_K8S_GATEWAY_ADDR}` IP address and load `https://hajimari.${BOOTSTRAP_CLOUDFLARE_DOMAIN}` in your browser.
 
 You can also try debugging with the command `dig`, e.g. `dig @${BOOTSTRAP_METALLB_K8S_GATEWAY_ADDR} hajimari.${BOOTSTRAP_CLOUDFLARE_DOMAIN}` and you should get a valid answer containing your `${BOOTSTRAP_METALLB_TRAEFIK_ADDR}` IP address.
 
-If your router (or Pi-Hole, Adguard Home or whatever) supports conditional DNS forwarding (also know as split-horizon DNS) you may have DNS requests for `${SECRET_DOMAIN}` only point to the  `${BOOTSTRAP_METALLB_K8S_GATEWAY_ADDR}` IP address. This will ensure only DNS requests for `${SECRET_DOMAIN}` will only get routed to your [k8s_gateway](https://github.com/ori-edge/k8s_gateway) service thus providing DNS resolution to your cluster applications/ingresses.
+If your router (or Pi-Hole, Adguard Home or whatever) supports conditional DNS forwarding (also know as split-horizon DNS) you may have DNS requests for `${SECRET_DOMAIN}` only point to the
+`${BOOTSTRAP_METALLB_K8S_GATEWAY_ADDR}` IP address. This will ensure only DNS requests for `${SECRET_DOMAIN}` will only get routed to your [k8s_gateway](https://github.com/ori-edge/k8s_gateway)
+service thus providing DNS resolution to your cluster applications/ingresses.
 
-To access services from the outside world port forwarded `80` and `443` in your router to the `${BOOTSTRAP_METALLB_TRAEFIK_ADDR}` IP, in a few moments head over to your browser and you _should_ be able to access `https://echo-server.${BOOTSTRAP_CLOUDFLARE_DOMAIN}` from a device outside your LAN.
+To access services from the outside world port forwarded `80` and `443` in your router to the `${BOOTSTRAP_METALLB_TRAEFIK_ADDR}` IP, in a few moments head over to your browser and you _should_ be
+able to access `https://echo-server.${BOOTSTRAP_CLOUDFLARE_DOMAIN}` from a device outside your LAN.
 
 Now if nothing is working, that is expected. This is DNS after all!
 
 ### 🔐 SSL
 
-SSL certificates are managed by [cert-manager](https://cert-manager.io/docs/). When testing new configuration, you may use the [Let's Encrypt Staging Environment](https://letsencrypt.org/docs/staging-environment/). This will hopefully reduce issues from ACME on requesting certificates until you are ready to use this in "Production".
+SSL certificates are managed by [cert-manager](https://cert-manager.io/docs/). When testing new configuration, you may use the [Let's Encrypt Staging
+Environment](https://letsencrypt.org/docs/staging-environment/). This will hopefully reduce issues from ACME on requesting certificates until you are ready to use this in "Production".
 
 Once you have confirmed there are no issues requesting your certificates replace `letsencrypt-staging` with `letsencrypt-production` in your ingress annotations for `cert-manager.io/cluster-issuer`
 
 ### 🤖 Renovatebot
 
-[Renovatebot](https://www.whitesourcesoftware.com/free-developer-tools/renovate/) will scan your repository and offer PRs when it finds dependencies out of date. Common dependencies it will discover and update are Flux, Ansible Galaxy Roles, Terraform Providers, Kubernetes Helm Charts, Kubernetes Container Images, Pre-commit hooks updates, and more!
+[Renovatebot](https://www.whitesourcesoftware.com/free-developer-tools/renovate/) will scan your repository and offer PRs when it finds dependencies out of date. Common dependencies it will discover
+and update are Flux, Ansible Galaxy Roles, Terraform Providers, Kubernetes Helm Charts, Kubernetes Container Images, Pre-commit hooks updates, and more!
 
-The base Renovate configuration provided in your repository can be view at [.github/renovate.json5](https://github.com/k8s-at-home/template-cluster-k3s/blob/main/.github/renovate.json5). If you notice this only runs on weekends and you can [change the schedule to anything you want](https://docs.renovatebot.com/presets-schedule/) or simply remove it.
+The base Renovate configuration provided in your repository can be view at [.github/renovate.json5](https://github.com/k8s-at-home/template-cluster-k3s/blob/main/.github/renovate.json5). If you notice
+this only runs on weekends and you can [change the schedule to anything you want](https://docs.renovatebot.com/presets-schedule/) or simply remove it.
 
-To enable Renovate on your repository, click the 'Configure' button over at their [Github app page](https://github.com/apps/renovate) and choose your repository. Over time Renovate will create PRs for out-of-date dependencies it finds. Any merged PRs that are in the cluster directory Flux will deploy.
+To enable Renovate on your repository, click the 'Configure' button over at their [GitHub app page](https://github.com/apps/renovate) and choose your repository. Over time Renovate will create PRs for
+out-of-date dependencies it finds. Any merged PRs that are in the cluster directory Flux will deploy.
 
-### 🪝 Github Webhook
+### 🪝 GitHub Webhook
 
-Flux is pull-based by design meaning it will periodically check your git repository for changes, using a webhook you can enable Flux to update your cluster on `git push`. In order to configure Github to send `push` events from your repository to the Flux webhook receiver you will need two things:
+Flux is pull-based by design meaning it will periodically check your git repository for changes, using a webhook you can enable Flux to update your cluster on `git push`. In order to configure GitHub
+to send `push` events from your repository to the Flux webhook receiver you will need two things:
 
-1. Webhook URL - Your webhook receiver will be deployed on `https://flux-receiver.${BOOTSTRAP_CLOUDFLARE_DOMAIN}/hook/:hookId`. In order to find out your hook id you can run the following command:
+1. Webhook URL - Your webhook receiver will be deployed on `https://flux-receiver.${BOOTSTRAP_CLOUDFLARE_DOMAIN}/hook/:hookId`. In order to find out your hook ID you can run the following command:
 
     ```sh
     kubectl -n flux-system get receiver/github-receiver --kubeconfig=./provision/kubeconfig
@@ -433,7 +448,7 @@ Flux is pull-based by design meaning it will periodically check your git reposit
     # github-receiver   6h8m   True    Receiver initialized with URL: /hook/12ebd1e363c641dc3c2e430ecf3cee2b3c7a5ac9e1234506f6f5f3ce1230e123
     ```
 
-    So if my domain was `k8s-at-home.com` the full url would look like this:
+    So if my domain was `k8s-at-home.com` the full URL would look like this:
 
     ```text
     https://flux-receiver.k8s-at-home.com/hook/12ebd1e363c641dc3c2e430ecf3cee2b3c7a5ac9e1234506f6f5f3ce1230e123
@@ -447,11 +462,13 @@ Flux is pull-based by design meaning it will periodically check your git reposit
 
     **Note:** Don't forget to update the `BOOTSTRAP_FLUX_GITHUB_WEBHOOK_SECRET` variable in your `.config.env` file so it matches the generated secret if applicable
 
-Now that you have the webhook url and secret, it's time to set everything up on the Github repository side. Navigate to the settings of your repository on Github, under "Settings/Webhooks" press the "Add webhook" button. Fill in the webhook url and your secret.
+Now that you have the webhook URL and secret, it's time to set everything up on the GitHub repository side. Navigate to the settings of your repository on GitHub, under "Settings/Webhooks" press the
+"Add webhook" button. Fill in the webhook URL and your secret.
 
 ### 💾 Storage
 
-Rancher's `local-path-provisioner` is a great start for storage but soon you might find you need more features like replicated block storage, or to connect to a NFS/SMB/iSCSI server. Check out the projects below to read up more on some storage solutions that might work for you.
+Rancher's `local-path-provisioner` is a great start for storage but soon you might find you need more features like replicated block storage, or to connect to a NFS/SMB/iSCSI server. Check out the
+projects below to read up more on some storage solutions that might work for you.
 
 - [rook-ceph](https://github.com/rook/rook)
 - [longhorn](https://github.com/longhorn/longhorn)
@@ -469,18 +486,24 @@ By default this template only works on a public GitHub repository, it is advised
 
 The benefits of a public repository include:
 
-* Debugging or asking for help, you can provide a link to a resource you are having issues with.
-* Adding a topic to your repository of `k8s-at-home` to be included in the [k8s-at-home-search](https://whazor.github.io/k8s-at-home-search/). This search helps people discover different configurations of Helm charts across others Flux based repositories.
+- Debugging or asking for help, you can provide a link to a resource you are having issues with.
+- Adding a topic to your repository of `k8s-at-home` to be included in the [k8s-at-home-search](https://whazor.github.io/k8s-at-home-search/). This search helps people discover different
+  configurations of Helm charts across others Flux based repositories.
 
+<!-- markdownlint-disable MD033 -->
 <details>
   <summary>Expand to read guide on adding Flux SSH authentication</summary>
 
   1. Generate new SSH key:
+
       ```sh
-      ssh-keygen -t ecdsa -b 521 -C "github-deploy-key" -f ./cluster/github-deploy-key -q -P ""
+      ssh-keygen -t ecdsa -b 521 -C "github-deploy-key" \
+        -f ./cluster/github-deploy-key -q -P ""
       ```
+
   2. Paste public key in the deploy keys section of your repository settings
   3. Create sops secret in `cluster/base/flux-system/github-deploy-key.sops.yaml` with the contents of:
+
       ```yaml
       # yamllint disable
       apiVersion: v1
@@ -494,21 +517,29 @@ The benefits of a public repository include:
               -----BEGIN OPENSSH PRIVATE KEY-----
                   ...
               -----END OPENSSH PRIVATE KEY-----
-          # 3b. Output of curl --silent https://api.github.com/meta | jq --raw-output '"github.com "+.ssh_keys[]'
+          # 3b. Output of curl --silent https://api.github.com/meta |
+          #     jq --raw-output '"github.com "+.ssh_keys[]'
           known_hosts: |
               github.com ssh-ed25519 ...
               github.com ecdsa-sha2-nistp256 ...
               github.com ssh-rsa ...
       ```
+
   4. Encrypt secret:
+
       ```sh
       sops --encrypt --in-place ./cluster/base/flux-system/github-deploy-key.sops.yaml
       ```
+
   5. Apply secret to cluster:
+
       ```sh
-      sops --decrypt cluster/base/flux-system/github-deploy-key.sops.yaml | kubectl apply -f -
+      sops --decrypt cluster/base/flux-system/github-deploy-key.sops.yaml \
+        | kubectl apply -f -
       ```
-  6.  Update `cluster/base/flux-system/gotk-sync.yaml`:
+
+  6. Update `cluster/base/flux-system/gotk-sync.yaml`:
+
       ```yaml
       ---
       apiVersion: source.toolkit.fluxcd.io/v1beta2
@@ -525,17 +556,24 @@ The benefits of a public repository include:
         secretRef:
           name: github-deploy-key
       ```
+
   7. Commit and push changes
   8. Force flux to reconcile your changes
+
      ```sh
      task cluster:reconcile
      ```
+
   9. Verify git repository is now using SSH:
+
       ```sh
       task cluster:gitrepositories
       ```
+
   10. Optionally set your repository to Private in your repository settings.
+
 </details>
+<!-- markdownlint-enable MD033 -->
 
 ## 👉 Troubleshooting
 
@@ -549,6 +587,6 @@ The world is your cluster!
 
 Big shout out to all the authors and contributors to the projects that we are using in this repository.
 
-Community member @Whazor created [this website](https://whazor.github.io/k8s-at-home-search/) as a creative way to search Helm Releases across GitHub. You may use it as a means to get ideas on how to configure an applications' Helm values.
+Community member @Whazor created [this site](https://whazor.github.io/k8s-at-home-search/) as a creative way to search Helm Releases across GitHub. You may use it as a means to get ideas on how to configure an applications' Helm values.
 
 Many people have shared their awesome repositories over at [awesome-home-kubernetes](https://github.com/k8s-at-home/awesome-home-kubernetes).
