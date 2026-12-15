@@ -7,7 +7,7 @@ metadata:
   name: sonarr
   namespace: media-server
 spec:
-  sourcePVC: sonarr-config-pvc
+  sourcePVC: sonarr-config-pvc-local
   trigger:
     schedule: "50 5 * * *"
   restic:
