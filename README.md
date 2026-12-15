@@ -36,7 +36,6 @@ The following components are installed in the [k3s](https://k3s.io/) cluster. Mo
 - [k8s_gateway](https://github.com/ori-edge/k8s_gateway) - DNS resolver that provides local DNS to your Kubernetes ingresses
 - [traefik](https://traefik.io) - Kubernetes ingress controller used for a HTTP reverse proxy of Kubernetes ingresses
 - [local-path-provisioner](https://github.com/rancher/local-path-provisioner) - provision persistent local storage with Kubernetes
-- [longhorn](https://longhorn.io/) - distributed block storage system for Kubernetes
 
 _Additional applications include [filerun](https://filerun.com/), [heimdall](https://github.com/linuxserver/Heimdall), [error-pages](https://github.com/tarampampam/error-pages), [echo-server](https://github.com/Ealenn/Echo-Server), [system-upgrade-controller](https://github.com/rancher/system-upgrade-controller), [reflector](https://github.com/emberstack/kubernetes-reflector), and [reloader](https://github.com/stakater/Reloader)_
 

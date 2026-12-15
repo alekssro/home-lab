@@ -6,6 +6,5 @@ resources:
   - cert-manager
   - kube-system
   - metallb-system
-  - longhorn
   - csi-driver-nfs
   - volsync

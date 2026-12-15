@@ -59,7 +59,6 @@ rules:
     verbs: ["get", "list", "watch"]
   # CRDs de los controladores bajo estudio (almacenamiento, red, GitOps, TLS, monitorización)
   - apiGroups:
-      - longhorn.io
       - metallb.io
       - traefik.io
       - traefik.containo.us
