@@ -1,0 +1,85 @@
+---
+# Backup diario de Postgres (pg_dump -Fc) al NAS, mismo export NFS que usan los movers de VolSync.
+# Destino: /volume1/K8s-homelab/restic/life-os-pgdump/daily-<UTC>.dump (+ .sha256). Se conservan las últimas 14.
+# El Job falla (y no rota nada) si el dump no contiene datos de todas las tablas. No toca el volcado previo a la migración (lifeos-*).
+# Restaurar: pg_restore -d lifeos --clean --if-exists daily-<fecha>.dump
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: life-os-postgres-backup
+  namespace: life-os
+  annotations:
+    # El script usa $VAR de shell: Flux no debe hacer sustitución de variables aquí.
+    kustomize.toolkit.fluxcd.io/substitute: disabled
+spec:
+  schedule: "30 2 * * *"
+  timeZone: Etc/UTC
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 3600
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      activeDeadlineSeconds: 900
+      template:
+        metadata:
+          labels:
+            app: life-os-postgres-backup
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: dump
+              image: postgres:16-alpine
+              env:
+                - name: PGHOST
+                  value: life-os-postgres
+                - name: PGUSER
+                  value: lifeos_user
+                - name: PGDATABASE
+                  value: lifeos
+                - name: PGPASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: life-os-secrets
+                      key: POSTGRES_PASSWORD
+                - name: DUMPDIR
+                  value: /dump
+              command: ["sh", "-c"]
+              args:
+                - |
+                  set -eu
+                  D="$DUMPDIR/life-os-pgdump"; KEEP=14
+                  mkdir -p "$D"
+                  TS="$(date -u +%Y%m%dT%H%M%SZ)"
+                  TMP="$D/.daily-$TS.partial"; F="$D/daily-$TS.dump"
+                  trap 'rm -f "$TMP"' EXIT
+                  N="$(psql -Atc "select count(*) from pg_tables where schemaname='public'")"
+                  pg_dump -Fc -f "$TMP"
+                  pg_restore -l "$TMP" > /tmp/list
+                  DATA="$(grep -c 'TABLE DATA' /tmp/list || true)"
+                  echo "== tablas en public: $N, TABLE DATA en el dump: $DATA, tamaño: $(wc -c < "$TMP") bytes"
+                  if [ "$N" -eq 0 ] || [ "$DATA" -lt "$N" ]; then echo "ERROR: dump incompleto o base vacía; no se rota nada"; exit 1; fi
+                  mv "$TMP" "$F"
+                  ( cd "$D" && sha256sum "daily-$TS.dump" > "daily-$TS.dump.sha256" )
+                  echo "== creado: $F"
+                  # Rotación: solo ficheros daily-*; el volcado previo a la migración (lifeos-*) no se toca.
+                  ls -1t "$D"/daily-*.dump | tail -n +$((KEEP+1)) | while IFS= read -r old; do echo "== rotado: $old"; rm -f "$old" "$old.sha256"; done
+                  echo "== copias diarias conservadas: $(ls -1 "$D"/daily-*.dump | wc -l)"
+                  echo "BACKUP OK"
+              securityContext:
+                runAsUser: 0
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 64Mi
+                limits:
+                  memory: 256Mi
+              volumeMounts:
+                - name: dump
+                  mountPath: /dump
+          volumes:
+            - name: dump
+              nfs:
+                server: 192.168.68.101
+                path: /volume1/K8s-homelab/restic

@@ -10,3 +10,4 @@ resources:
   - app-deployment.yaml
   - app-service.yaml
   - ingress.yaml
+  - postgres-backup-cronjob.yaml
