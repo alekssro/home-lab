@@ -87,8 +87,8 @@ spec:
 
         - name: adguard-home-config
           persistentVolumeClaim:
-            claimName: adguard-home
+            claimName: adguard-home-local
 
         - name: adguard-home-logs
           persistentVolumeClaim:
-            claimName: adguard-home-logs
+            claimName: adguard-home-logs-local

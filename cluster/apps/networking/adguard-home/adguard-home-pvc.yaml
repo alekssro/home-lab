@@ -12,3 +12,19 @@ spec:
   resources:
     requests:
       storage: 200Mi
+---
+# conf: AdGuardHome.yaml se regenera desde el Secret en cada arranque (initContainer copy-config), no necesita backup ni restauración.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: adguard-home-local
+  namespace: networking
+  labels:
+    service: adguard-home
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: local-path
+  resources:
+    requests:
+      storage: 200Mi
