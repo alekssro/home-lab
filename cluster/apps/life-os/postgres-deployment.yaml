@@ -1,5 +1,9 @@
+---
+# MIGRACIÓN Postgres, paso 4/4: sustituye al StatefulSet (con volumeClaimTemplates Longhorn) por un Deployment
+# sobre life-os-postgres-data-local (local-path, anclado por el PV a cripple). Recreate: nunca dos pods sobre el mismo PGDATA.
+# El PVC Longhorn antiguo (postgres-storage-life-os-postgres-0) NO se borra: se retiene como respaldo.
 apiVersion: apps/v1
-kind: StatefulSet
+kind: Deployment
 metadata:
   name: life-os-postgres
   namespace: life-os
@@ -7,9 +11,9 @@ metadata:
     app.kubernetes.io/name: postgres
     app.kubernetes.io/part-of: life-os
 spec:
-  serviceName: life-os-postgres
-  # MIGRACIÓN Postgres Longhorn -> local-path, paso 2/4: parado (la app ya está a 0) para copiar PGDATA sin escrituras. Rollback: replicas: 1.
-  replicas: 0
+  replicas: 1
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app.kubernetes.io/name: postgres
@@ -72,11 +76,7 @@ spec:
             initialDelaySeconds: 5
             periodSeconds: 5
             timeoutSeconds: 3
-  volumeClaimTemplates:
-    - metadata:
-        name: postgres-storage
-      spec:
-        accessModes: ["ReadWriteOnce"]
-        resources:
-          requests:
-            storage: 10Gi
+      volumes:
+        - name: postgres-storage
+          persistentVolumeClaim:
+            claimName: life-os-postgres-data-local

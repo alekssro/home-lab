@@ -5,13 +5,10 @@ resources:
   - configmap.yaml
   - secret.sops.yaml
   - postgres-service.yaml
-  - postgres-statefulset.yaml
+  - postgres-pvc-local.yaml
+  - postgres-deployment.yaml
   - app-deployment.yaml
   - app-service.yaml
   - ingress.yaml
-  # migración paso 1/4 (quitar en el paso 4/4)
-  - postgres-dump-job.yaml
-  # migración paso 2/4 (el PVC se mantiene; el Job de volcado se retira en el paso 4/4)
-  - postgres-pvc-local.yaml
-  # migración paso 3/4 (quitar en el paso 4/4)
-  - postgres-migration-job.yaml
+  # migración paso 4/4: verificación (quitar en el PR final, junto con app a 1 réplica)
+  - postgres-verify-job.yaml
