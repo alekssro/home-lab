@@ -1,0 +1,18 @@
+---
+# Destino de la migración a local-path. Queda Pending (WaitForFirstConsumer) hasta que el Job de copia (paso 3/4)
+# lo use; ese Job irá a cripple, donde corre hoy postgres.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: life-os-postgres-data-local
+  namespace: life-os
+  labels:
+    app.kubernetes.io/name: postgres
+    app.kubernetes.io/part-of: life-os
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: local-path
+  resources:
+    requests:
+      storage: 10Gi

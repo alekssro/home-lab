@@ -8,7 +8,8 @@ metadata:
     app.kubernetes.io/part-of: life-os
 spec:
   serviceName: life-os-postgres
-  replicas: 1
+  # MIGRACIÓN Postgres Longhorn -> local-path, paso 2/4: parado (la app ya está a 0) para copiar PGDATA sin escrituras. Rollback: replicas: 1.
+  replicas: 0
   selector:
     matchLabels:
       app.kubernetes.io/name: postgres
