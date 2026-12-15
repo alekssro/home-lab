@@ -20,10 +20,3 @@ resources:
   - volsync-sonarr.yaml
   # volsync-gate:radarr-backup -> descomentar al añadir el Secret cifrado
   - volsync-radarr.yaml
-  # migración paso 2/3 (quitar en el paso 3/3)
-  - migrate-gluetun-volume.yaml
-  - migrate-qbittorrent-volume.yaml
-  - migrate-nzbget-volume.yaml
-  - migrate-prowlarr-volume.yaml
-  - migrate-sonarr-volume.yaml
-  - migrate-radarr-volume.yaml

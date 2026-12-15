@@ -7,7 +7,7 @@ metadata:
   name: radarr
   namespace: media-server
 spec:
-  sourcePVC: radarr-config-pvc
+  sourcePVC: radarr-config-pvc-local
   trigger:
     schedule: "0 6 * * *"
   restic:

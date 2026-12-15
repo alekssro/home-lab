@@ -8,8 +8,7 @@ metadata:
   labels:
     app: gluetun
 spec:
-  # MIGRACIÓN Longhorn -> local-path, paso 1/3: parado para copiar los 6 volúmenes sin escrituras. Rollback: volver a replicas: 1.
-  replicas: 0
+  replicas: 1
   strategy:
     type: Recreate
   selector:
@@ -306,7 +305,7 @@ spec:
       volumes:
         - name: gluetun-config
           persistentVolumeClaim:
-            claimName: gluetun-config-pvc
+            claimName: gluetun-config-pvc-local
         - name: gluetun-auth-config
           secret:
             secretName: media-secret
@@ -315,16 +314,16 @@ spec:
                 path: config.toml
         - name: qbittorrent-config
           persistentVolumeClaim:
-            claimName: qbittorrent-config-pvc
+            claimName: qbittorrent-config-pvc-local
         - name: qbittorrent-conf
           secret:
             secretName: gluetun-conf
         - name: nzbget-config
           persistentVolumeClaim:
-            claimName: nzbget-config-pvc
+            claimName: nzbget-config-pvc-local
         - name: prowlarr-config
           persistentVolumeClaim:
-            claimName: prowlarr-config-pvc
+            claimName: prowlarr-config-pvc-local
         - name: data
           persistentVolumeClaim:
             claimName: media-data-pvc
@@ -334,10 +333,10 @@ spec:
             type: CharDevice
         - name: sonarr-config
           persistentVolumeClaim:
-            claimName: sonarr-config-pvc
+            claimName: sonarr-config-pvc-local
         - name: radarr-config
           persistentVolumeClaim:
-            claimName: radarr-config-pvc
+            claimName: radarr-config-pvc-local
         # - name: lidarr-config
         #   persistentVolumeClaim:
         #     claimName: lidarr-config-pvc
