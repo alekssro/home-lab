@@ -12,5 +12,5 @@ resources:
   # (migración adguard-home-2-restore)
   - migration-step1.yaml
   # volsync-gate:adguard-home-2-logs-backup -> descomentar al añadir el Secret cifrado (restic-logs.sops.yaml)
-  # - restic-logs.sops.yaml
-  # - volsync-logs.yaml
+  - restic-logs.sops.yaml
+  - volsync-logs.yaml
