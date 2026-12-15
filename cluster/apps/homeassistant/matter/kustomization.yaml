@@ -6,3 +6,6 @@ resources:
   - service.yaml
   - ingress.yaml
   - pvc.yaml
+  # volsync-gate:matter-backup -> descomentar al añadir el Secret cifrado
+  - restic-matter.sops.yaml
+  - volsync-matter.yaml
