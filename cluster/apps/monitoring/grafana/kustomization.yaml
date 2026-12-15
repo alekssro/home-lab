@@ -10,3 +10,13 @@ resources:
   - volsync.yaml
   # (migración grafana-restore)
   - migration-step1.yaml
+
+# Dashboard de seguimiento de la migración Longhorn -> local-path.
+# Nombre fijo (sin hash) porque el HelmRelease lo referencia en dashboardsConfigMaps.
+configMapGenerator:
+  - name: grafana-dashboard-migration
+    namespace: monitoring
+    files:
+      - migration.json=dashboards/migration.json
+generatorOptions:
+  disableNameSuffixHash: true
