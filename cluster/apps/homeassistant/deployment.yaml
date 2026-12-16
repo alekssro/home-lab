@@ -39,7 +39,7 @@ spec:
                 - SYS_ADMIN
           resources:
             requests:
-              cpu: 250m
+              cpu: 600m
               memory: 1500Mi
             limits:
               memory: 2300Mi
@@ -96,7 +96,7 @@ spec:
           resources:
             requests:
               cpu: 50m
-              memory: 256Mi
+              memory: 576Mi
             limits:
               memory: 768Mi
           volumeMounts:
