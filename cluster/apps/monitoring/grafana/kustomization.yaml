@@ -8,3 +8,12 @@ resources:
   # volsync-gate:grafana-backup -> descomentar al añadir el Secret cifrado
   - restic.sops.yaml
   - volsync.yaml
+configMapGenerator:
+  - name: grafana-dashboard-homelab
+    namespace: monitoring
+    files:
+      - homelab-overview.json=dashboards/homelab-overview.json
+generatorOptions:
+  disableNameSuffixHash: true
+  annotations:
+    kustomize.toolkit.fluxcd.io/substitute: disabled
