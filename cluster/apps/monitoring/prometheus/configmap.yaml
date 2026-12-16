@@ -26,6 +26,13 @@ data:
         relabel_configs:
           - action: labelmap
             regex: __meta_kubernetes_node_label_(.+)
+        # En k3s el puerto del kubelet (10250) sirve las métricas de todo el proceso k3s (apiserver,
+        # etcd, scheduler...): ~85k series de histogramas que ningún dashboard ni alerta usa y que
+        # triplican la memoria de Prometheus. Se descartan; `up` (alerta target-down) y kubelet_* se conservan.
+        metric_relabel_configs:
+          - source_labels: [__name__]
+            action: drop
+            regex: '(apiserver|etcd|scheduler|kube_apiserver|aggregator|authentication|authorization|apiextensions|workqueue|storage|watch_cache|grpc|serviceaccount|kubernetes_feature|rest_client|field|admission|endpoint_slice|garbagecollector|node_authorizer|cardinality|flowcontrol|kubeproxy|network|ssh_tunnel|get_token|pod_security|csr|crd)_.*'
 
       - job_name: 'kubernetes-cadvisor'
         kubernetes_sd_configs:
