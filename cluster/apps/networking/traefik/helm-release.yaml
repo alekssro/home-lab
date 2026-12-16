@@ -30,7 +30,20 @@ spec:
       repository: traefik
     deployment:
       kind: Deployment
-      replicas: 1
+      replicas: 2
+    # Dos réplicas en nodos distintos: un reinicio de nodo o de pod ya no corta el ingress.
+    # MetalLB (L2) con externalTrafficPolicy Local anuncia la IP desde un nodo que tenga réplica lista.
+    podDisruptionBudget:
+      enabled: true
+      minAvailable: 1
+    affinity:
+      podAntiAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchLabels:
+                app.kubernetes.io/name: traefik
+                app.kubernetes.io/instance: traefik-networking
+            topologyKey: kubernetes.io/hostname
     service:
       enabled: true
       type: LoadBalancer
