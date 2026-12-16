@@ -88,20 +88,21 @@ spec:
             editable: true
             options:
               path: /var/lib/grafana/dashboards/default
+          - name: "homelab"
+            orgId: 1
+            folder: "HomeLab"
+            type: file
+            disableDeletion: true
+            editable: false
+            options:
+              path: /var/lib/grafana/dashboards/homelab
+    # Dashboard propio (JSON en grafana/dashboards/, ConfigMap generado por kustomize)
+    dashboardsConfigMaps:
+      homelab: grafana-dashboard-homelab
     dashboards:
       default:
-        host-os:
-          gnetId: 1860
-          revision: 1
-          datasource: prometheus
-        host-os-2:
-          gnetId: 13702
-          revision: 1
-          datasource: prometheus
-        containers:
-          gnetId: 13946
-          revision: 1
-          datasource: prometheus
+        # Quitados 1860 y 13702 (node-exporter: no hay ningún node_* en Prometheus, salían vacíos)
+        # y 13946 (cAdvisor: usa métricas que el allowlist de Prometheus ya no recoge).
         nvidia-gpu:
           gnetId: 14574
           revision: 1
