@@ -153,6 +153,9 @@ spec:
                       expression: "$B > 0"
                       type: "math"
                       refId: "C"
+                # "Sin series" es el estado sano (ningún target caído): sin esto Grafana lo trata como NoData y alerta.
+                noDataState: OK
+                execErrState: Error
                 for: "3m"
                 annotations:
                   summary: 'Target {{ "{{" }} $labels.instance {{ "}}" }} (job: {{ "{{" }} $labels.job {{ "}}" }}) is unreachable'
