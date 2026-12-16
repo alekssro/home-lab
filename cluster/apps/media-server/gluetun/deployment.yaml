@@ -217,7 +217,7 @@ spec:
                 name: media-config
           resources:
             requests:
-              cpu: 20m
+              cpu: 100m
               memory: 288Mi
             limits:
               memory: 288Mi
@@ -249,7 +249,7 @@ spec:
               containerPort: 8989
           resources:
             requests:
-              cpu: 20m
+              cpu: 90m
               memory: 288Mi
             limits:
               memory: 288Mi
@@ -271,10 +271,10 @@ spec:
               containerPort: 7878
           resources:
             requests:
-              cpu: 10m
-              memory: 288Mi
+              cpu: 130m
+              memory: 320Mi
             limits:
-              memory: 288Mi
+              memory: 320Mi
           volumeMounts:
             - name: radarr-config
               mountPath: /config
