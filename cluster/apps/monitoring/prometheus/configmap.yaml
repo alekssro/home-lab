@@ -32,7 +32,7 @@ data:
         metric_relabel_configs:
           - source_labels: [__name__]
             action: keep
-            regex: 'kubelet_volume_stats_(used|capacity|available)_bytes|kubelet_running_(pods|containers)'
+            regex: 'kubelet_volume_stats_(used|capacity)_bytes|kubelet_running_(pods|containers)'
 
       - job_name: 'kubernetes-cadvisor'
         kubernetes_sd_configs:
@@ -51,7 +51,7 @@ data:
         metric_relabel_configs:
           - source_labels: [__name__]
             action: keep
-            regex: 'container_cpu_usage_seconds_total|container_cpu_cfs_(periods|throttled_periods)_total|container_memory_(working_set_bytes|rss)|container_spec_memory_limit_bytes|container_network_(receive|transmit)_bytes_total|container_fs_(usage|limit)_bytes|machine_(cpu_cores|memory_bytes)'
+            regex: 'container_cpu_usage_seconds_total|container_memory_(working_set_bytes|rss)|container_spec_memory_limit_bytes|container_network_(receive|transmit)_bytes_total|container_fs_(usage|limit)_bytes|machine_(cpu_cores|memory_bytes)'
           # agregados de cgroup (container=""): duplican a los de cada contenedor
           - source_labels: [__name__, container, id]
             action: drop
