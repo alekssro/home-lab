@@ -97,23 +97,15 @@ patches:
                     memory: 64Mi
                   limits:
                     memory: 64Mi
+  # Sin ImageRepository/ImagePolicy en el clúster: el controlador no hace nada útil y
+  # consumía ~700m de CPU sostenidos. Los CRDs y el RBAC se mantienen.
   - patch: |
+      $patch: delete
       apiVersion: apps/v1
       kind: Deployment
       metadata:
         name: image-reflector-controller
         namespace: flux-system
-      spec:
-        template:
-          spec:
-            containers:
-              - name: manager
-                resources:
-                  requests:
-                    cpu: 30m
-                    memory: 64Mi
-                  limits:
-                    memory: 64Mi
   - patch: |
       apiVersion: apps/v1
       kind: Deployment
