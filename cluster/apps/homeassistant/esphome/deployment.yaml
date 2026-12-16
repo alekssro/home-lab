@@ -20,7 +20,7 @@ spec:
     spec:
       hostNetwork: true
       containers:
-        - image: esphome/esphome:2026.9
+        - image: esphome/esphome:2026.12
           name: esphome
           env:
             - name: TZ
