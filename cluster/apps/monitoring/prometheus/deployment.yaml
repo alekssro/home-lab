@@ -33,8 +33,14 @@ spec:
             - '--config.file=/etc/prometheus/prometheus.yml'
             - '--storage.tsdb.path=/prometheus'
             - '--storage.tsdb.retention.time=15d'
+            - '--storage.tsdb.retention.size=8GB'
             - '--storage.tsdb.no-lockfile'
             - '--web.enable-lifecycle'
+          env:
+            # Go no conoce el límite del cgroup: sin esto el GC deja crecer el heap hasta el OOMKill.
+            # ~88% del límite de 1Gi: el GC trabaja más cerca del tope en vez de que el kernel mate el pod.
+            - name: GOMEMLIMIT
+              value: 900MiB
           ports:
             - name: prometheus
               containerPort: 9090
