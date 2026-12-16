@@ -470,6 +470,286 @@ spec:
                   summary: 'Pod {{ "{{" }} $labels.namespace {{ "}}" }}/{{ "{{" }} $labels.pod {{ "}}" }} lleva más de 10 min en Pending (con local-path puede ser un conflicto de afinidad de volumen tras caer un nodo)'
                 labels:
                   severity: 'warning'
+              - uid: "flux-kustomization-failing"
+                title: "Flux Kustomization Reconcile Failing"
+                condition: "C"
+                data:
+                  - refId: "A"
+                    relativeTimeRange:
+                      from: 600
+                      to: 0
+                    datasourceUid: "prometheus"
+                    model:
+                      expr: 'sum(increase(controller_runtime_reconcile_errors_total{controller="kustomization"}[30m]))'
+                      intervalMs: 15000
+                      maxDataPoints: 43200
+                      refId: "A"
+                  - refId: "B"
+                    relativeTimeRange:
+                      from: 600
+                      to: 0
+                    datasourceUid: "__expr__"
+                    model:
+                      expression: "A"
+                      reducer: "last"
+                      type: "reduce"
+                      refId: "B"
+                  - refId: "C"
+                    relativeTimeRange:
+                      from: 600
+                      to: 0
+                    datasourceUid: "__expr__"
+                    model:
+                      expression: "$B > 1"
+                      type: "math"
+                      refId: "C"
+                noDataState: OK
+                execErrState: Error
+                for: "10m"
+                annotations:
+                  summary: 'kustomize-controller falla al reconciliar (2 o más errores en 30m): Flux puede estar bloqueado y ningún cambio de git se aplica. Comprobar: kubectl -n flux-system get kustomization'
+                labels:
+                  severity: "critical"
+              - uid: "flux-helmrelease-failing"
+                title: "Flux HelmRelease Reconcile Failing"
+                condition: "C"
+                data:
+                  - refId: "A"
+                    relativeTimeRange:
+                      from: 600
+                      to: 0
+                    datasourceUid: "prometheus"
+                    model:
+                      expr: 'sum(increase(controller_runtime_reconcile_errors_total{controller="helmrelease"}[30m]))'
+                      intervalMs: 15000
+                      maxDataPoints: 43200
+                      refId: "A"
+                  - refId: "B"
+                    relativeTimeRange:
+                      from: 600
+                      to: 0
+                    datasourceUid: "__expr__"
+                    model:
+                      expression: "A"
+                      reducer: "last"
+                      type: "reduce"
+                      refId: "B"
+                  - refId: "C"
+                    relativeTimeRange:
+                      from: 600
+                      to: 0
+                    datasourceUid: "__expr__"
+                    model:
+                      expression: "$B > 3"
+                      type: "math"
+                      refId: "C"
+                noDataState: OK
+                execErrState: Error
+                for: "15m"
+                annotations:
+                  summary: 'helm-controller acumula errores de reconciliación (más de 3 en 30m). Comprobar: kubectl get helmrelease -A'
+                labels:
+                  severity: "warning"
+              - uid: "pod-crashloop"
+                title: "Pod CrashLoopBackOff"
+                condition: "C"
+                data:
+                  - refId: "A"
+                    relativeTimeRange:
+                      from: 600
+                      to: 0
+                    datasourceUid: "prometheus"
+                    model:
+                      expr: 'max by (namespace, pod, container) (kube_pod_container_status_waiting_reason{reason="CrashLoopBackOff"})'
+                      intervalMs: 15000
+                      maxDataPoints: 43200
+                      refId: "A"
+                  - refId: "B"
+                    relativeTimeRange:
+                      from: 600
+                      to: 0
+                    datasourceUid: "__expr__"
+                    model:
+                      expression: "A"
+                      reducer: "last"
+                      type: "reduce"
+                      refId: "B"
+                  - refId: "C"
+                    relativeTimeRange:
+                      from: 600
+                      to: 0
+                    datasourceUid: "__expr__"
+                    model:
+                      expression: "$B > 0"
+                      type: "math"
+                      refId: "C"
+                noDataState: OK
+                execErrState: Error
+                for: "10m"
+                annotations:
+                  summary: 'Container {{ "{{" }} $labels.container {{ "}}" }} del pod {{ "{{" }} $labels.namespace {{ "}}" }}/{{ "{{" }} $labels.pod {{ "}}" }} está en CrashLoopBackOff desde hace más de 10 min'
+                labels:
+                  severity: "warning"
+              - uid: "container-oomkilled"
+                title: "Container OOMKilled"
+                condition: "C"
+                data:
+                  - refId: "A"
+                    relativeTimeRange:
+                      from: 600
+                      to: 0
+                    datasourceUid: "prometheus"
+                    model:
+                      expr: '(increase(kube_pod_container_status_restarts_total[15m]) > 0) and on(namespace, pod, container) (kube_pod_container_status_last_terminated_reason{reason="OOMKilled"} == 1)'
+                      intervalMs: 15000
+                      maxDataPoints: 43200
+                      refId: "A"
+                  - refId: "B"
+                    relativeTimeRange:
+                      from: 600
+                      to: 0
+                    datasourceUid: "__expr__"
+                    model:
+                      expression: "A"
+                      reducer: "last"
+                      type: "reduce"
+                      refId: "B"
+                  - refId: "C"
+                    relativeTimeRange:
+                      from: 600
+                      to: 0
+                    datasourceUid: "__expr__"
+                    model:
+                      expression: "$B > 0"
+                      type: "math"
+                      refId: "C"
+                noDataState: OK
+                execErrState: Error
+                for: "1m"
+                annotations:
+                  summary: 'Container {{ "{{" }} $labels.container {{ "}}" }} del pod {{ "{{" }} $labels.namespace {{ "}}" }}/{{ "{{" }} $labels.pod {{ "}}" }} se reinició por OOMKilled: subir su límite de memoria'
+                labels:
+                  severity: "warning"
+              - uid: "node-not-ready"
+                title: "Node Not Ready"
+                condition: "C"
+                data:
+                  - refId: "A"
+                    relativeTimeRange:
+                      from: 600
+                      to: 0
+                    datasourceUid: "prometheus"
+                    model:
+                      expr: 'min by (node) (kube_node_status_condition{condition="Ready",status="true"})'
+                      intervalMs: 15000
+                      maxDataPoints: 43200
+                      refId: "A"
+                  - refId: "B"
+                    relativeTimeRange:
+                      from: 600
+                      to: 0
+                    datasourceUid: "__expr__"
+                    model:
+                      expression: "A"
+                      reducer: "last"
+                      type: "reduce"
+                      refId: "B"
+                  - refId: "C"
+                    relativeTimeRange:
+                      from: 600
+                      to: 0
+                    datasourceUid: "__expr__"
+                    model:
+                      expression: "$B < 1"
+                      type: "math"
+                      refId: "C"
+                noDataState: OK
+                execErrState: Error
+                for: "5m"
+                annotations:
+                  summary: 'El nodo {{ "{{" }} $labels.node {{ "}}" }} lleva más de 5 min NotReady. Con local-path las apps fijadas a ese nodo están paradas (ver runbook de mover apps entre nodos)'
+                labels:
+                  severity: "critical"
+              - uid: "certificate-expiring"
+                title: "Certificate Expiring Soon"
+                condition: "C"
+                data:
+                  - refId: "A"
+                    relativeTimeRange:
+                      from: 600
+                      to: 0
+                    datasourceUid: "prometheus"
+                    model:
+                      expr: 'min by (namespace, name) ((certmanager_certificate_expiration_timestamp_seconds - time()) / 86400)'
+                      intervalMs: 15000
+                      maxDataPoints: 43200
+                      refId: "A"
+                  - refId: "B"
+                    relativeTimeRange:
+                      from: 600
+                      to: 0
+                    datasourceUid: "__expr__"
+                    model:
+                      expression: "A"
+                      reducer: "last"
+                      type: "reduce"
+                      refId: "B"
+                  - refId: "C"
+                    relativeTimeRange:
+                      from: 600
+                      to: 0
+                    datasourceUid: "__expr__"
+                    model:
+                      expression: "$B < 14"
+                      type: "math"
+                      refId: "C"
+                noDataState: OK
+                execErrState: Error
+                for: "1h"
+                annotations:
+                  summary: 'El certificado {{ "{{" }} $labels.namespace {{ "}}" }}/{{ "{{" }} $labels.name {{ "}}" }} caduca en menos de 14 días: cert-manager no lo está renovando (se renueva a los 30)'
+                labels:
+                  severity: "critical"
+              - uid: "deployment-replicas-unavailable"
+                title: "Deployment Replicas Unavailable"
+                condition: "C"
+                data:
+                  - refId: "A"
+                    relativeTimeRange:
+                      from: 600
+                      to: 0
+                    datasourceUid: "prometheus"
+                    model:
+                      expr: 'max by (namespace, deployment) (kube_deployment_status_replicas_unavailable)'
+                      intervalMs: 15000
+                      maxDataPoints: 43200
+                      refId: "A"
+                  - refId: "B"
+                    relativeTimeRange:
+                      from: 600
+                      to: 0
+                    datasourceUid: "__expr__"
+                    model:
+                      expression: "A"
+                      reducer: "last"
+                      type: "reduce"
+                      refId: "B"
+                  - refId: "C"
+                    relativeTimeRange:
+                      from: 600
+                      to: 0
+                    datasourceUid: "__expr__"
+                    model:
+                      expression: "$B > 0"
+                      type: "math"
+                      refId: "C"
+                noDataState: OK
+                execErrState: Error
+                for: "15m"
+                annotations:
+                  summary: 'El Deployment {{ "{{" }} $labels.namespace {{ "}}" }}/{{ "{{" }} $labels.deployment {{ "}}" }} tiene réplicas no disponibles desde hace más de 15 min'
+                labels:
+                  severity: "warning"
       contactpoints.yaml:
         apiVersion: 1
         contactPoints:
