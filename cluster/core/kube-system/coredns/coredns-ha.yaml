@@ -1,0 +1,36 @@
+---
+# CoreDNS lo instala k3s como Addon y su manifiesto NO define `replicas`
+# (comprobable: kubectl -n kube-system get deploy coredns -o jsonpath=
+# '{.metadata.annotations.objectset\.rio\.cattle\.io/applied}' | base64 -d | gunzip).
+# Por eso un HPA con minimo 2 se mantiene tras reiniciar k3s. El propio Deployment ya trae
+# topologySpreadConstraints por hostname (DoNotSchedule): cada replica va a un nodo distinto.
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: coredns
+  namespace: kube-system
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: coredns
+  minReplicas: 2
+  maxReplicas: 3
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 80
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: coredns
+  namespace: kube-system
+spec:
+  maxUnavailable: 1
+  selector:
+    matchLabels:
+      k8s-app: kube-dns
