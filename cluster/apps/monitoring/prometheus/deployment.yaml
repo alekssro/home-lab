@@ -38,9 +38,9 @@ spec:
             - '--web.enable-lifecycle'
           env:
             # Go no conoce el límite del cgroup: sin esto el GC deja crecer el heap hasta el OOMKill.
-            # ~88% del límite de 1Gi: el GC trabaja más cerca del tope en vez de que el kernel mate el pod.
+            # ~85% del límite de 768Mi: el GC trabaja más cerca del tope en vez de que el kernel mate el pod.
             - name: GOMEMLIMIT
-              value: 900MiB
+              value: 650MiB
           ports:
             - name: prometheus
               containerPort: 9090
