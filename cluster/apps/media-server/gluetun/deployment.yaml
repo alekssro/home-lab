@@ -119,7 +119,7 @@ spec:
                 name: media-secret
           resources:
             requests:
-              cpu: 10m
+              cpu: 130m
               memory: 128Mi
             limits:
               memory: 128Mi
@@ -217,10 +217,10 @@ spec:
                 name: media-config
           resources:
             requests:
-              cpu: 20m
-              memory: 288Mi
+              cpu: 100m
+              memory: 320Mi
             limits:
-              memory: 288Mi
+              memory: 320Mi
           volumeMounts:
             - name: prowlarr-config
               mountPath: /config
@@ -249,7 +249,7 @@ spec:
               containerPort: 8989
           resources:
             requests:
-              cpu: 20m
+              cpu: 90m
               memory: 288Mi
             limits:
               memory: 288Mi
