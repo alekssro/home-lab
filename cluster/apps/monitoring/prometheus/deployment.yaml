@@ -44,7 +44,7 @@ spec:
               cpu: 50m
               memory: 768Mi
             limits:
-              memory: 1Gi
+              memory: 768Mi
           livenessProbe:
             httpGet:
               path: /-/healthy
