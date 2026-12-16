@@ -7,8 +7,8 @@ metadata:
 data:
   prometheus.yml: |
     global:
-      scrape_interval: 15s
-      evaluation_interval: 15s
+      scrape_interval: 30s
+      evaluation_interval: 30s
 
     scrape_configs:
       - job_name: 'prometheus'
@@ -26,13 +26,13 @@ data:
         relabel_configs:
           - action: labelmap
             regex: __meta_kubernetes_node_label_(.+)
-        # En k3s el puerto del kubelet (10250) sirve las métricas de todo el proceso k3s (apiserver,
-        # etcd, scheduler...): ~85k series de histogramas que ningún dashboard ni alerta usa y que
-        # triplican la memoria de Prometheus. Se descartan; `up` (alerta target-down) y kubelet_* se conservan.
+        # En k3s el puerto 10250 sirve las métricas de todo el proceso k3s (apiserver, etcd, scheduler...):
+        # ~85k series sin consumidor. Allowlist: solo uso de PVC y nº de pods/contenedores por nodo.
+        # `up` (alerta target-down) no pasa por aquí y se conserva siempre.
         metric_relabel_configs:
           - source_labels: [__name__]
-            action: drop
-            regex: '(apiserver|etcd|scheduler|kube_apiserver|aggregator|authentication|authorization|apiextensions|workqueue|storage|watch_cache|grpc|serviceaccount|kubernetes_feature|rest_client|field|admission|endpoint_slice|garbagecollector|node_authorizer|cardinality|flowcontrol|kubeproxy|network|ssh_tunnel|get_token|pod_security|csr|crd)_.*'
+            action: keep
+            regex: 'kubelet_volume_stats_(used|capacity|available)_bytes|kubelet_running_(pods|containers)'
 
       - job_name: 'kubernetes-cadvisor'
         kubernetes_sd_configs:
@@ -46,6 +46,23 @@ data:
         relabel_configs:
           - action: labelmap
             regex: __meta_kubernetes_node_label_(.+)
+        # cAdvisor exporta ~90 métricas por cada cgroup (pods, slices de systemd, veths cali*).
+        # Allowlist de lo que usan las alertas, KRR/Robusta y el dashboard HomeLab.
+        metric_relabel_configs:
+          - source_labels: [__name__]
+            action: keep
+            regex: 'container_cpu_usage_seconds_total|container_cpu_cfs_(periods|throttled_periods)_total|container_memory_(working_set_bytes|rss)|container_spec_memory_limit_bytes|container_network_(receive|transmit)_bytes_total|container_fs_(usage|limit)_bytes|machine_(cpu_cores|memory_bytes)'
+          # agregados de cgroup (container=""): duplican a los de cada contenedor
+          - source_labels: [__name__, container, id]
+            action: drop
+            regex: 'container_(cpu|memory|spec)_[a-z_]+;;/(kubepods|system|user|init|machine).*'
+          # red: solo eth0 por pod y la NIC física por nodo (fuera veths cali*, vxlan, wifi y NIC del host repetida en pods hostNetwork)
+          - source_labels: [__name__, interface]
+            action: drop
+            regex: 'container_network_(receive|transmit)_bytes_total;(cali.*|vxlan\..*|tun.*|tunl.*|wlo.*|lo|veth.*)'
+          - source_labels: [__name__, id, interface]
+            action: drop
+            regex: 'container_network_(receive|transmit)_bytes_total;/(kubepods|system|user).*;(eno.*|enp.*|eth[1-9].*)'
 
       - job_name: 'kubernetes-pods'
         kubernetes_sd_configs:
@@ -63,6 +80,25 @@ data:
             target_label: __address__
             regex: ([^:]+)(?::\d+)?;(\d+)
             replacement: $1:$2
+        # Este job recoge todo pod con prometheus.io/scrape (Flux, Traefik, calico, cert-manager, KSM...).
+        # Se descarta el ruido sin consumidor: runtime Go/process, histogramas (salvo traefik_entrypoint),
+        # bytes de Traefik y métricas kube_* de bajo valor.
+        metric_relabel_configs:
+          - source_labels: [__name__]
+            action: drop
+            regex: '(go|process|promhttp)_.*'
+          - source_labels: [__name__]
+            action: drop
+            regex: '(felix_bpf|gotk_event_http|gotk_receiver_http|certmanager_http_acme_client|certmanager_venafi|certmanager_clock)_.*'
+          - source_labels: [__name__]
+            action: drop
+            regex: '(felix|controller_runtime|gotk|workqueue|certmanager|traefik_service)_.*_bucket'
+          - source_labels: [__name__]
+            action: drop
+            regex: 'traefik_(service|entrypoint)_(requests|responses)_bytes_total'
+          - source_labels: [__name__]
+            action: drop
+            regex: 'kube_pod_tolerations|kube_pod_status_qos_class|kube_pod_status_scheduled|kube_pod_container_state_started|kube_pod_created|kube_pod_ips|kube_pod_restart_policy|kube_pod_start_time|kube_pod_service_account|kube_pod_scheduler|kube_pod_status_(initialized|scheduled|ready|container_ready)_time|kube_pod_init_container_(info|state_started|status_.*)|kube_pod_spec_volumes_persistentvolumeclaims_.*|kube_persistentvolume_(created|volume_mode|access_mode|info)|kube_persistentvolumeclaim_(access_mode|created|info|status_condition|status_condition_last_transition_timestamp_seconds)|kube_deployment_(created|owner|status_condition|metadata_generation|status_observed_generation|spec_paused|spec_strategy_.*|status_terminating_replicas)|kube_statefulset_(created|metadata_generation|status_observed_generation|status_current_revision|status_update_revision|persistentvolumeclaim_retention_policy)|kube_storageclass_.*|kube_node_(created|role|spec_pod_cidrs|status_addresses|info)'
 
       - job_name: 'nvidia-gpu-exporter'
         static_configs:
@@ -84,3 +120,7 @@ data:
           - source_labels: [__meta_kubernetes_service_name]
             action: keep
             regex: volsync-metrics
+        metric_relabel_configs:
+          - source_labels: [__name__]
+            action: keep
+            regex: 'volsync_.*'
