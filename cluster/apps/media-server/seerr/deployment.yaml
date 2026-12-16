@@ -32,10 +32,10 @@ spec:
               containerPort: 5055
           resources:
             requests:
-              cpu: 10m
-              memory: 288Mi
+              cpu: 80m
+              memory: 368Mi
             limits:
-              memory: 288Mi
+              memory: 368Mi
           volumeMounts:
             - name: seerr-config
               mountPath: /app/config

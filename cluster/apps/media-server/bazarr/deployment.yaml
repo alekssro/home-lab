@@ -35,7 +35,7 @@ spec:
               containerPort: 6767
           resources:
             requests:
-              cpu: 10m
+              cpu: 120m
               memory: 320Mi
             limits:
               memory: 320Mi
