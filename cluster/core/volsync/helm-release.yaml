@@ -28,7 +28,7 @@ spec:
     resources:
       requests:
         cpu: 50m
-        memory: 112Mi
+        memory: 144Mi
       limits:
         cpu: null # sin límite de CPU: anula el 1000m por defecto del chart
-        memory: 112Mi
+        memory: 144Mi

@@ -21,15 +21,15 @@ spec:
         csiProvisioner:
           requests:
             cpu: 10m
-            memory: 48Mi
+            memory: 64Mi
           limits:
-            memory: 48Mi
+            memory: 64Mi
         csiResizer:
           requests:
             cpu: 10m
-            memory: 32Mi
+            memory: 48Mi
           limits:
-            memory: 32Mi
+            memory: 48Mi
         livenessProbe:
           requests:
             cpu: 10m
