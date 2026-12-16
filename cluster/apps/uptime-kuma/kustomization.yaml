@@ -7,6 +7,5 @@ resources:
   - deployment.yaml
   - service.yaml
   - ingress.yaml
-  # volsync-gate:uptime-kuma-backup -> descomentar al añadir el Secret cifrado
   - restic.sops.yaml
   - volsync.yaml

@@ -15,6 +15,5 @@ resources:
   - service.yaml
   - ingress.yaml
   - secret.sops.yaml
-  # volsync-gate:home-assistant-backup -> descomentar al añadir el Secret cifrado
   - restic.sops.yaml
   - volsync-home-assistant.yaml
