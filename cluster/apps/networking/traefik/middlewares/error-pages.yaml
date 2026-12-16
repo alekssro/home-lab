@@ -6,10 +6,10 @@ metadata:
   namespace: networking
 spec:
   errors:
+    # Solo "backend caído" (los genera Traefik). NO añadir 403/404/500: el middleware está en el
+    # entrypoint y sustituiría las respuestas JSON legítimas de las APIs de cualquier app
+    # (p. ej. Grafana devuelve 404 en /api/dashboards/uid/*/public-dashboards y el HTML rompe la UI).
     status:
-      - "403"
-      - "404"
-      - "500"
       - "502"
       - "503"
       - "504"
