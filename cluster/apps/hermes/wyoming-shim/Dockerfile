@@ -1,6 +1,6 @@
 FROM python:3.13-slim
 
-ARG IMAGE_VERSION=v1.0.0
+ARG IMAGE_VERSION=v1.0.1
 
 # hadolint ignore=DL3008
 RUN apt-get update \

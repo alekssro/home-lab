@@ -126,7 +126,7 @@ spec:
             - name: data
               mountPath: /opt/data
         - name: wyoming-shim
-          image: ghcr.io/alekssro/home-lab/wyoming-shim:v1.0.0
+          image: ghcr.io/alekssro/home-lab/wyoming-shim:v1.0.1
           imagePullPolicy: IfNotPresent
           ports:
             - name: stt-http
