@@ -49,9 +49,9 @@ spec:
           resources:
             requests:
               cpu: 100m
-              memory: 64Mi
+              memory: 160Mi
             limits:
-              memory: 128Mi
+              memory: 160Mi
           startupProbe:
             httpGet:
               path: /api/health/ready
