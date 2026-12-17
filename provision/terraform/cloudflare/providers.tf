@@ -5,7 +5,7 @@ terraform {
   required_providers {
     cloudflare = {
       source  = "cloudflare/cloudflare"
-      version = "3.35.0"
+      version = "3.35.1"
     }
     http = {
       source  = "hashicorp/http"
