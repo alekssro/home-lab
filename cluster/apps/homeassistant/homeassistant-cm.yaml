@@ -28,7 +28,9 @@ data:
         payload: >
           {"command": "customPage", "commandType": "command", "parameter": {{ message | to_json }}}
       lifeos_sync:
-        url: "https://life-os.${SECRET_DOMAIN}/api/integrations/homeassistant"
+        # ClusterIP of svc life-os/life-os-app: HA runs with hostNetwork and its own
+        # resolv.conf, and resolving the ingress hostname fails there (ENODATA).
+        url: "http://10.43.64.218/api/integrations/homeassistant"
         method: POST
         timeout: 30
         headers:
