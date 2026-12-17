@@ -14,3 +14,12 @@ data:
   ANTHROPIC_MODEL: "claude-3-5-haiku-20241022"
   OPENAI_MODEL: "gpt-4o-mini"
   SEED_ON_BOOT: "false"
+  # Home Assistant todo mirror. It only starts once HA_TOKEN exists in life-os-secrets.
+  HA_URL: "http://homeassistant.homeassistant.svc.cluster.local:8123"
+  HA_TODO_ENTITY: "todo.life_os"
+  HA_TODO_SCOPE: "due"
+  HA_TODO_HORIZON_DAYS: "7"
+  HA_SYNC_INTERVAL_SECONDS: "60"
+  HA_IMPORT_NEW_ITEMS: "false"
+  SUPERLIST_AUTOSYNC: "true"
+  SUPERLIST_AUTOSYNC_SECONDS: "300"

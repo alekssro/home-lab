@@ -28,6 +28,12 @@ spec:
           env:
             - name: TZ
               value: "Europe/Madrid"
+            - name: LIFEOS_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: home-assistant-secret
+                  key: LIFEOS_API_KEY
+                  optional: true
             - name: DBUS_SYSTEM_BUS_ADDRESS
               value: unix:path=/var/run/dbus/system_bus_socket
           securityContext:
