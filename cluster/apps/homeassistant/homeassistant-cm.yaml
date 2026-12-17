@@ -4,10 +4,12 @@ metadata:
   name: homeassistant-config
   namespace: homeassistant
 data:
+  # HA runs with hostNetwork, so it gets no cluster DNS by default. CoreDNS (kube-dns
+  # ClusterIP) is the ONLY resolver on purpose: it answers *.svc.cluster.local and
+  # forwards everything else to the node resolver. Mixing it with AdGuard/8.8.8.8
+  # lets c-ares (aiodns) accept NXDOMAIN/NODATA from the wrong server.
   resolv.conf: |
-    nameserver 192.168.68.98
-    nameserver 192.168.68.20
-    nameserver 8.8.8.8
+    nameserver 10.43.0.10
   configuration.yaml: |
     default_config:
     tts:
@@ -28,9 +30,7 @@ data:
         payload: >
           {"command": "customPage", "commandType": "command", "parameter": {{ message | to_json }}}
       lifeos_sync:
-        # ClusterIP of svc life-os/life-os-app: HA runs with hostNetwork and its own
-        # resolv.conf, and resolving the ingress hostname fails there (ENODATA).
-        url: "http://10.43.64.218/api/integrations/homeassistant"
+        url: "http://life-os-app.life-os.svc.cluster.local/api/integrations/homeassistant"
         method: POST
         timeout: 30
         headers:
