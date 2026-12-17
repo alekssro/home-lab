@@ -27,6 +27,12 @@ data:
           Authorization: !secret switchbot_api_token
         payload: >
           {"command": "customPage", "commandType": "command", "parameter": {{ message | to_json }}}
+      lifeos_sync:
+        url: "https://life-os.${SECRET_DOMAIN}/api/integrations/homeassistant"
+        method: POST
+        timeout: 30
+        headers:
+          x-api-key: !env_var LIFEOS_API_KEY unset
 
     shell_command:
       generar_captura_epaper: "curl -s http://192.168.68.96:8099/capture"
