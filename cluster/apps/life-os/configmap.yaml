@@ -18,7 +18,7 @@ data:
   HA_URL: "http://homeassistant.homeassistant.svc.cluster.local:8123"
   HA_TODO_ENTITY: "todo.life_os"
   HA_TODO_SCOPE: "due"
-  HA_TODO_HORIZON_DAYS: "7"
+  HA_TODO_HORIZON_DAYS: "30"
   HA_SYNC_INTERVAL_SECONDS: "60"
   HA_IMPORT_NEW_ITEMS: "false"
   SUPERLIST_AUTOSYNC: "true"
