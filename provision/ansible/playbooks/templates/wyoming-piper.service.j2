@@ -1,0 +1,21 @@
+[Unit]
+Description=Wyoming Piper text-to-speech service
+Requires=docker.service
+After=docker.service
+
+[Service]
+Restart=always
+RestartSec=10
+ExecStartPre=-/usr/bin/docker rm -f wyoming-piper
+ExecStart=/usr/bin/docker run --rm --name wyoming-piper \
+  --publish {{ ansible_host }}:{{ piper_bind_port }}:10200 \
+  --volume /var/lib/wyoming-piper:/data \
+  {{ piper_image }} \
+  --uri tcp://0.0.0.0:10200 \
+  --voice {{ piper_voice }} \
+  --data-dir /data \
+  --download-dir /data
+ExecStop=/usr/bin/docker stop --time 10 wyoming-piper
+
+[Install]
+WantedBy=multi-user.target
