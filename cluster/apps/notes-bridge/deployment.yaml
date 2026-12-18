@@ -96,17 +96,17 @@ spec:
                 configMapKeyRef:
                   name: notes-bridge-config
                   key: TZ
-            - name: VAULT_NAME
-              valueFrom:
-                configMapKeyRef:
-                  name: notes-bridge-config
-                  key: OBSIDIAN_VAULT_NAME
             - name: DEVICE_NAME
               value: "homelab-notes-bridge"
             - name: CONFLICT_STRATEGY
               value: "merge"
             - name: SYNC_MODE
               value: "bidirectional"
+            - name: VAULT_NAME
+              valueFrom:
+                secretKeyRef:
+                  name: notes-bridge-secrets
+                  key: OBSIDIAN_VAULT_NAME
             - name: OBSIDIAN_AUTH_TOKEN
               valueFrom:
                 secretKeyRef:

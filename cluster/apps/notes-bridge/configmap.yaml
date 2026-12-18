@@ -21,5 +21,3 @@ data:
   EXCLUDE_FOLDERS: ".obsidian,.trash,Journal-RM,assets"
   SCAN_ALL_CHECKBOXES: "true"
   RM_SYNC_INTERVAL: "0"
-  # Exact case-sensitive remote vault name (verify via `ob sync-list-remote`)
-  OBSIDIAN_VAULT_NAME: "CHANGE_ME"
