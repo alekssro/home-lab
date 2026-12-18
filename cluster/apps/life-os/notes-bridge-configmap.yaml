@@ -1,0 +1,23 @@
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: notes-bridge-config
+  namespace: life-os
+data:
+  LISTEN_ADDR: ":8080"
+  VAULT_DIR: "/vault"
+  DAILY_DIR: "Daily"
+  INBOX_DIR: "Inbox"
+  RM_NOTES_SUBDIR: "Journal-RM"
+  STATE_DIR: "/data"
+  TZ: "Europe/Madrid"
+  LIFEOS_URL: "http://life-os-app.life-os.svc.cluster.local:80"
+  OLLAMA_URL: "https://ollama.alekssro.com"
+  OLLAMA_TEXT_MODEL: "gemma4:12b"
+  RM_VISION_MODEL: "gemma4:e4b"
+  VAULT_SCAN_INTERVAL: "2m"
+  AI_FOLDERS: "Inbox,Meetings,Daily"
+  EXCLUDE_FOLDERS: ".obsidian,.trash,Journal-RM,assets"
+  SCAN_ALL_CHECKBOXES: "true"
+  RM_SYNC_INTERVAL: "0"
