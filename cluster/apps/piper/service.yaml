@@ -5,10 +5,8 @@ metadata:
   name: piper
   namespace: piper
 spec:
-  selector:
-    app: piper
   ports:
-    - protocol: TCP
+    - name: wyoming
       port: 10200
-      targetPort: wyoming
-      name: wyoming
+      targetPort: 10200
+      protocol: TCP

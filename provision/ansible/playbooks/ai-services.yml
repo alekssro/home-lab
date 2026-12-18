@@ -73,6 +73,42 @@
       when: "'nvidia' not in docker_info.stdout"
       notify: Restart Docker
 
+    - name: Read Docker daemon configuration
+      ansible.builtin.slurp:
+        src: /etc/docker/daemon.json
+      register: docker_daemon_json_raw
+      failed_when: false
+
+    - name: Parse Docker daemon configuration
+      ansible.builtin.set_fact:
+        docker_daemon_config: >-
+          {{
+            (docker_daemon_json_raw.content | b64decode | from_json)
+            if (docker_daemon_json_raw.content is defined)
+            else {}
+          }}
+
+    - name: Configure Docker to use cgroupfs cgroup driver
+      ansible.builtin.copy:
+        content: |
+          {{
+            docker_daemon_config
+            | combine({
+                'exec-opts': (
+                  (docker_daemon_config.get('exec-opts', [])
+                    | reject('match', '^native\\.cgroupdriver=')
+                    | list)
+                  + ['native.cgroupdriver=cgroupfs']
+                )
+              })
+            | to_nice_json
+          }}
+        dest: /etc/docker/daemon.json
+        owner: root
+        group: root
+        mode: "0644"
+      notify: Restart Docker
+
     - name: Apply Docker NVIDIA runtime configuration
       ansible.builtin.meta: flush_handlers
 
@@ -250,6 +286,38 @@
         enabled: true
         daemon_reload: true
 
+    - name: Create Piper model cache directory
+      ansible.builtin.file:
+        path: /var/lib/wyoming-piper
+        state: directory
+        owner: root
+        group: root
+        mode: "0755"
+
+    - name: Pull the Wyoming Piper image
+      ansible.builtin.command:
+        argv:
+          - docker
+          - pull
+          - "{{ piper_image }}"
+      register: piper_image_pull
+      changed_when: "'Downloaded newer image' in piper_image_pull.stdout"
+      notify: Restart Wyoming Piper
+
+    - name: Install Wyoming Piper systemd unit
+      ansible.builtin.template:
+        src: templates/wyoming-piper.service.j2
+        dest: /etc/systemd/system/wyoming-piper.service
+        mode: "0644"
+      notify: Restart Wyoming Piper
+
+    - name: Start and enable Wyoming Piper
+      ansible.builtin.systemd_service:
+        name: wyoming-piper
+        state: started
+        enabled: true
+        daemon_reload: true
+
   handlers:
     - name: Restart Docker
       ansible.builtin.systemd_service:
@@ -265,5 +333,11 @@
     - name: Restart Wyoming Whisper
       ansible.builtin.systemd_service:
         name: wyoming-whisper
+        state: restarted
+        daemon_reload: true
+
+    - name: Restart Wyoming Piper
+      ansible.builtin.systemd_service:
+        name: wyoming-piper
         state: restarted
         daemon_reload: true
