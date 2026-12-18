@@ -11,3 +11,6 @@ whisper_bind_port: 10300
 whisper_image: lscr.io/linuxserver/faster-whisper:gpu
 whisper_model: medium-int8
 whisper_language: es
+piper_bind_port: 10200
+piper_image: rhasspy/wyoming-piper:2.5.6
+piper_voice: es_ES-sharvard-medium

@@ -4,8 +4,5 @@ kind: Kustomization
 namespace: piper
 resources:
   - namespace.yaml
-  - deployment.yaml
   - service.yaml
-  - pvc.yaml
-  - restic.sops.yaml
-  - volsync.yaml
+  - endpoints.yaml
