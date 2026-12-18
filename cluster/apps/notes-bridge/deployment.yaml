@@ -84,7 +84,7 @@ spec:
             limits:
               memory: 256Mi
         - name: obsidian-sync
-          image: ghcr.io/belphemur/obsidian-headless-sync-docker:latest
+          image: ghcr.io/belphemur/obsidian-headless-sync-docker:0.0.14
           imagePullPolicy: IfNotPresent
           env:
             - name: PUID
