@@ -114,6 +114,7 @@ spec:
                 secretKeyRef:
                   name: notes-bridge-secrets2
                   key: OBSIDIAN_VAULT_NAME
+                  optional: true
             - name: VAULT_PASSWORD
               valueFrom:
                 secretKeyRef:
