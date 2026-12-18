@@ -5,7 +5,8 @@ metadata:
   name: notes-bridge
   namespace: notes
   annotations:
-    reloader.stakater.com/auto: "true"
+    configmap.reloader.stakater.com/reload: "notes-bridge-config"
+    secret.reloader.stakater.com/reload: "notes-bridge-secrets"
   labels:
     app.kubernetes.io/name: notes-bridge
     app.kubernetes.io/part-of: notes-bridge
@@ -102,22 +103,22 @@ spec:
               value: "merge"
             - name: SYNC_MODE
               value: "bidirectional"
-            - name: VAULT_NAME
-              valueFrom:
-                secretKeyRef:
-                  name: notes-bridge-secrets
-                  key: OBSIDIAN_VAULT_NAME
             - name: OBSIDIAN_AUTH_TOKEN
               valueFrom:
                 secretKeyRef:
                   name: notes-bridge-secrets
                   key: OBSIDIAN_AUTH_TOKEN
                   optional: true
+            - name: VAULT_NAME
+              valueFrom:
+                secretKeyRef:
+                  name: notes-bridge-secrets2
+                  key: OBSIDIAN_VAULT_NAME
             - name: VAULT_PASSWORD
               valueFrom:
                 secretKeyRef:
                   name: notes-bridge-secrets2
-                  key: VAULT_PASSWORD
+                  key: OBSIDIAN_VAULT_PASSWORD
                   optional: true
           volumeMounts:
             - name: vault
