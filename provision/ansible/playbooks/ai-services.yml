@@ -73,6 +73,42 @@
       when: "'nvidia' not in docker_info.stdout"
       notify: Restart Docker
 
+    - name: Read Docker daemon configuration
+      ansible.builtin.slurp:
+        src: /etc/docker/daemon.json
+      register: docker_daemon_json_raw
+      failed_when: false
+
+    - name: Parse Docker daemon configuration
+      ansible.builtin.set_fact:
+        docker_daemon_config: >-
+          {{
+            (docker_daemon_json_raw.content | b64decode | from_json)
+            if (docker_daemon_json_raw.content is defined)
+            else {}
+          }}
+
+    - name: Configure Docker to use cgroupfs cgroup driver
+      ansible.builtin.copy:
+        content: |
+          {{
+            docker_daemon_config
+            | combine({
+                'exec-opts': (
+                  (docker_daemon_config.get('exec-opts', [])
+                    | reject('match', '^native\\.cgroupdriver=')
+                    | list)
+                  + ['native.cgroupdriver=cgroupfs']
+                )
+              })
+            | to_nice_json
+          }}
+        dest: /etc/docker/daemon.json
+        owner: root
+        group: root
+        mode: "0644"
+      notify: Restart Docker
+
     - name: Apply Docker NVIDIA runtime configuration
       ansible.builtin.meta: flush_handlers
 
