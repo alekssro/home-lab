@@ -8,4 +8,4 @@ resources:
   - pvc.yaml
   - deployment.yaml
   - service.yaml
-  # - secret.sops.yaml
+  - secret.sops.yaml

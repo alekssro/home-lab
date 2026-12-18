@@ -23,15 +23,15 @@ spec:
         app.kubernetes.io/part-of: notes-bridge
     spec:
       securityContext:
-        runAsNonRoot: true
-        runAsUser: 1001
-        runAsGroup: 1001
         fsGroup: 1001
       containers:
         - name: notes-bridge
           image: ghcr.io/alekssro/notes-bridge:0.1.0
           imagePullPolicy: IfNotPresent
           securityContext:
+            runAsNonRoot: true
+            runAsUser: 1001
+            runAsGroup: 1001
             allowPrivilegeEscalation: false
             capabilities:
               drop:
@@ -60,6 +60,7 @@ spec:
               mountPath: /vault
             - name: state
               mountPath: /data
+              subPath: notes-bridge
           livenessProbe:
             httpGet:
               path: /health
@@ -82,13 +83,54 @@ spec:
               memory: 64Mi
             limits:
               memory: 256Mi
-      # Optional Obsidian Sync sidecar sharing /vault (add under containers):
-      # - name: obsidian-sync
-      #   image: node:22-alpine
-      #   command: ["sh", "-c", "npx -y obsidian-headless sync --continuous --path /vault"]
-      #   volumeMounts:
-      #     - name: vault
-      #       mountPath: /vault
+        - name: obsidian-sync
+          image: ghcr.io/belphemur/obsidian-headless-sync-docker:latest
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: PUID
+              value: "1001"
+            - name: PGID
+              value: "1001"
+            - name: TZ
+              valueFrom:
+                configMapKeyRef:
+                  name: notes-bridge-config
+                  key: TZ
+            - name: VAULT_NAME
+              valueFrom:
+                configMapKeyRef:
+                  name: notes-bridge-config
+                  key: OBSIDIAN_VAULT_NAME
+            - name: DEVICE_NAME
+              value: "homelab-notes-bridge"
+            - name: CONFLICT_STRATEGY
+              value: "merge"
+            - name: SYNC_MODE
+              value: "bidirectional"
+            - name: OBSIDIAN_AUTH_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: notes-bridge-secrets
+                  key: OBSIDIAN_AUTH_TOKEN
+                  optional: true
+            - name: VAULT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: notes-bridge-secrets
+                  key: VAULT_PASSWORD
+                  optional: true
+          volumeMounts:
+            - name: vault
+              mountPath: /vault
+            - name: state
+              mountPath: /home/obsidian/.config
+              subPath: obsidian-config
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              memory: 512Mi
       volumes:
         - name: vault
           persistentVolumeClaim:
