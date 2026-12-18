@@ -32,6 +32,7 @@ resources:
   - monitoring
   - protonmail-bridge
   - life-os
+  - notes-bridge
   # - drive
   # - owncloud
   # - obsidian-sync
