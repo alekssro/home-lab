@@ -19,5 +19,5 @@ data:
   VAULT_SCAN_INTERVAL: "2m"
   AI_FOLDERS: "Inbox,Meetings,Daily"
   EXCLUDE_FOLDERS: ".obsidian,.trash,Journal-RM,assets"
-  SCAN_ALL_CHECKBOXES: "true"
+  SCAN_ALL_CHECKBOXES: "false"
   RM_SYNC_INTERVAL: "0"
