@@ -12,7 +12,3 @@ resources:
   - app-service.yaml
   - ingress.yaml
   - postgres-backup-cronjob.yaml
-  - notes-bridge-configmap.yaml
-  - notes-bridge-pvc.yaml
-  - notes-bridge-deployment.yaml
-  - notes-bridge-service.yaml

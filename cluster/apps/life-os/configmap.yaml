@@ -26,4 +26,4 @@ data:
   SUPERLIST_AUTOSYNC: "true"
   SUPERLIST_AUTOSYNC_SECONDS: "300"
   # Obsidian notes-bridge (alekssro/notes-bridge)
-  NOTES_BRIDGE_URL: "http://notes-bridge.life-os.svc.cluster.local:8080"
+  NOTES_BRIDGE_URL: "http://notes-bridge.notes.svc.cluster.local:8080"

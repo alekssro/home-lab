@@ -3,12 +3,12 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: notes-bridge
-  namespace: life-os
+  namespace: notes
   annotations:
     reloader.stakater.com/auto: "true"
   labels:
     app.kubernetes.io/name: notes-bridge
-    app.kubernetes.io/part-of: life-os
+    app.kubernetes.io/part-of: notes-bridge
 spec:
   replicas: 1
   strategy:
@@ -20,7 +20,7 @@ spec:
     metadata:
       labels:
         app.kubernetes.io/name: notes-bridge
-        app.kubernetes.io/part-of: life-os
+        app.kubernetes.io/part-of: notes-bridge
     spec:
       securityContext:
         runAsNonRoot: true
@@ -29,8 +29,8 @@ spec:
         fsGroup: 1001
       containers:
         - name: notes-bridge
-          image: ghcr.io/alekssro/notes-bridge:latest
-          imagePullPolicy: Always
+          image: ghcr.io/alekssro/notes-bridge:0.1.0
+          imagePullPolicy: IfNotPresent
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
@@ -46,13 +46,15 @@ spec:
             - name: NOTES_BRIDGE_TOKEN
               valueFrom:
                 secretKeyRef:
-                  name: life-os-secrets
-                  key: API_SECRET_KEY
+                  name: notes-bridge-secrets
+                  key: NOTES_BRIDGE_TOKEN
+                  optional: true
             - name: LIFEOS_API_KEY
               valueFrom:
                 secretKeyRef:
-                  name: life-os-secrets
-                  key: API_SECRET_KEY
+                  name: notes-bridge-secrets
+                  key: LIFEOS_API_KEY
+                  optional: true
           volumeMounts:
             - name: vault
               mountPath: /vault

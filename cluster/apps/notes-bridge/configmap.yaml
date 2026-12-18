@@ -3,7 +3,7 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: notes-bridge-config
-  namespace: life-os
+  namespace: notes
 data:
   LISTEN_ADDR: ":8080"
   VAULT_DIR: "/vault"
