@@ -48,7 +48,7 @@ spec:
             - |
               mkdir -p /config-qbit/qBittorrent
               [ ! -f /config-qbit/qBittorrent/qBittorrent.conf ] && cp /tmp/qBittorrent/qBittorrent.conf /config-qbit/qBittorrent/qBittorrent.conf
-              chown -R 1000:1000 /config-qbit /config-nzbget /config-prowlarr
+              chown -R 1000:1000 /config-qbit /config-prowlarr
           volumeMounts:
             - name: data
               mountPath: /data
@@ -58,8 +58,8 @@ spec:
               mountPath: /tmp/qBittorrent/qBittorrent.conf
               subPath: qBittorrent.conf
               readOnly: false
-            - name: nzbget-config
-              mountPath: /config-nzbget
+            # - name: nzbget-config
+            #   mountPath: /config-nzbget
             - name: prowlarr-config
               mountPath: /config-prowlarr
         - name: gluetun
@@ -95,8 +95,8 @@ spec:
               containerPort: 8888
             - name: qbittorrent
               containerPort: 8080
-            - name: nzbget
-              containerPort: 6789
+            # - name: nzbget
+            #   containerPort: 6789
             - name: prowlarr
               containerPort: 9696
             # - name: byparr
@@ -153,49 +153,49 @@ spec:
               mountPath: /config
             - name: data
               mountPath: /data
-        - name: nzbget
-          image: lscr.io/linuxserver/nzbget:26.3.20261212
-          imagePullPolicy: IfNotPresent
-          env:
-            - name: NZBGET_USER
-              valueFrom:
-                secretKeyRef:
-                  name: gluetun-conf
-                  key: NZBGET_USER
-            - name: NZBGET_PASS
-              valueFrom:
-                secretKeyRef:
-                  name: gluetun-conf
-                  key: NZBGET_PASS
-          envFrom:
-            - configMapRef:
-                name: media-config
-          lifecycle:
-            postStart:
-              exec:
-                command:
-                  - "/bin/sh"
-                  - "-c"
-                  - |
-                    # Add DestDir and InterDir if they don't already exist
-                    if ! grep -q '^DestDir=' /config/nzbget.conf; then sed -i '/^MainDir=.*/a DestDir=$${MainDir}/completed' /config/nzbget.conf; fi
-                    if ! grep -q '^InterDir=' /config/nzbget.conf; then sed -i '/^MainDir=.*/a InterDir=$${MainDir}/intermediate' /config/nzbget.conf; fi
-                    # Change config values
-                    sed -i 's#^MainDir=.*#MainDir=/data/downloads/nzbget#' /config/nzbget.conf
-                    sed -i 's#^DestDir=.*#DestDir=/data/downloads/nzbget/completed#' /config/nzbget.conf
-                    sed -i 's#^InterDir=.*#InterDir=/data/downloads/nzbget/intermediate#' /config/nzbget.conf
-                    sed -i 's#^AppendCategoryDir=.*#AppendCategoryDir=no#' /config/nzbget.conf
-          resources:
-            requests:
-              cpu: 10m
-              memory: 32Mi
-            limits:
-              memory: 32Mi
-          volumeMounts:
-            - name: nzbget-config
-              mountPath: /config
-            - name: data
-              mountPath: /data
+        # - name: nzbget
+        #   image: lscr.io/linuxserver/nzbget:26.3.20261212
+        #   imagePullPolicy: IfNotPresent
+        #   env:
+        #     - name: NZBGET_USER
+        #       valueFrom:
+        #         secretKeyRef:
+        #           name: gluetun-conf
+        #           key: NZBGET_USER
+        #     - name: NZBGET_PASS
+        #       valueFrom:
+        #         secretKeyRef:
+        #           name: gluetun-conf
+        #           key: NZBGET_PASS
+        #   envFrom:
+        #     - configMapRef:
+        #         name: media-config
+        #   lifecycle:
+        #     postStart:
+        #       exec:
+        #         command:
+        #           - "/bin/sh"
+        #           - "-c"
+        #           - |
+        #             # Add DestDir and InterDir if they don't already exist
+        #             if ! grep -q '^DestDir=' /config/nzbget.conf; then sed -i '/^MainDir=.*/a DestDir=$${MainDir}/completed' /config/nzbget.conf; fi
+        #             if ! grep -q '^InterDir=' /config/nzbget.conf; then sed -i '/^MainDir=.*/a InterDir=$${MainDir}/intermediate' /config/nzbget.conf; fi
+        #             # Change config values
+        #             sed -i 's#^MainDir=.*#MainDir=/data/downloads/nzbget#' /config/nzbget.conf
+        #             sed -i 's#^DestDir=.*#DestDir=/data/downloads/nzbget/completed#' /config/nzbget.conf
+        #             sed -i 's#^InterDir=.*#InterDir=/data/downloads/nzbget/intermediate#' /config/nzbget.conf
+        #             sed -i 's#^AppendCategoryDir=.*#AppendCategoryDir=no#' /config/nzbget.conf
+        #   resources:
+        #     requests:
+        #       cpu: 10m
+        #       memory: 32Mi
+        #     limits:
+        #       memory: 32Mi
+        #   volumeMounts:
+        #     - name: nzbget-config
+        #       mountPath: /config
+        #     - name: data
+        #       mountPath: /data
         - name: prowlarr
           image: lscr.io/linuxserver/prowlarr:3.1.0
           imagePullPolicy: IfNotPresent
@@ -318,9 +318,9 @@ spec:
         - name: qbittorrent-conf
           secret:
             secretName: gluetun-conf
-        - name: nzbget-config
-          persistentVolumeClaim:
-            claimName: nzbget-config-pvc-local
+        # - name: nzbget-config
+        #   persistentVolumeClaim:
+        #     claimName: nzbget-config-pvc-local
         - name: prowlarr-config
           persistentVolumeClaim:
             claimName: prowlarr-config-pvc-local
