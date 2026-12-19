@@ -24,7 +24,7 @@ spec:
     spec:
       containers:
         - name: open-webui
-          image: ghcr.io/open-webui/open-webui:v0.14.1-slim
+          image: ghcr.io/open-webui/open-webui:v0.14.3-slim
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
